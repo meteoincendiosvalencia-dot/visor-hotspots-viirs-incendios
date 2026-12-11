@@ -14,7 +14,7 @@ map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPan
 map.createPane('rayos');map.getPane('rayos').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageLegend=[['0–6 horas','#e7282a'],['6–24 horas','#f58b20'],['24–48 horas','#e8c43c'],['48–72 horas','#698ba4'],['72 horas–7 días','#80748c']];
-let points=[],manifest=null,fuel=null,fuelImages=new Map(),slopeConfig=null,slopeLayer=null;
+let points=[],manifest=null,fuel=null,fuelImages=new Map(),slopeManifest=null,slopeImages=new Map(),slopeLayer=null,slopeMode=null;
 let alpha=0.75,selected=[],rectangle=null,selectMode=false,firstCorner=null,fetchSeq=0;
 function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function status(t){$('status').textContent=t;}
@@ -110,6 +110,12 @@ function drawLegend(){
      '<span>'+escapeHtml(item.model)+' · '+escapeHtml(item.label)+'</span></div>';
   }
  }
+ if($('show-slope').checked){
+  markup+='<hr><div class="legend-title">Pendiente ICV 2018</div><p class="note">Hasta el 25 %: transparente</p>';
+  for(const [label,color] of [['>25 % a 30 %','#ffff00'],['>30 % a 50 %','#ff8500'],['>50 %','#910000']]){
+   markup+='<div class="legend-row"><i class="swatch" style="background:'+color+'"></i><span>'+label+'</span></div>';
+  }
+ }
  $('legend-contents').innerHTML=markup;
 }
 async function toggleFuel(){
@@ -120,20 +126,76 @@ async function toggleFuel(){
   displayFuel();drawLegend();
  }catch(e){$('show-fuel').checked=false;drawLegend();status('Combustible no disponible: '+e.message);}
 }
+// ICV 2018: la pendiente es un raster de categorías, no valores numéricos precisos.
+const SLOPE_ARCGIS='https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer/export';
+const SlopeFallback=L.TileLayer.extend({
+ getTileUrl(coords){
+  const ll=this._tileCoordsToBounds(coords);
+  const a=L.CRS.EPSG3857.projection.project(ll.getSouthWest());
+  const b=L.CRS.EPSG3857.projection.project(ll.getNorthEast());
+  return SLOPE_ARCGIS+'?f=image&bbox='+[a.x,a.y,b.x,b.y].join(',')+
+   '&bboxSR=3857&imageSR=3857&size=256%2C256&format=png32&transparent=true&layers=show%3A49';
+ }
+});
+function slopeBounds(tile){
+ const m=slopeManifest,side=m.pixel_size_m*m.tile_size_px;
+ const x=m.origin_upper_left_m[0]+tile.col*side;
+ const y=m.origin_upper_left_m[1]-tile.row*side;
+ return L.latLngBounds(L.CRS.EPSG3857.projection.unproject(L.point(x,y-side)),
+                       L.CRS.EPSG3857.projection.unproject(L.point(x+side,y)));
+}
 async function prepareSlope(){
  try{
-  const config=await getJSON('datos/pendiente/manifest.json');
-  if(!Array.isArray(config.bounds)||!config.image)throw Error('Falta georreferencia');
-  slopeConfig=config;$('show-slope').disabled=false;$('slope-note').textContent='';
- }catch(e){/* La capa se mantendrá inactiva hasta disponer de datos reales. */}
+  const m=await getJSON('datos/pendiente/manifest.json');
+  if(m.web_crs!=='EPSG:3857'||!Array.isArray(m.tiles)||m.tiles.length<1)
+   throw Error('Manifiesto no válido');
+  slopeManifest=m;slopeMode='local';
+  $('slope-note').textContent='(mosaicos propios de 25 m)';
+ }catch(e){
+  slopeMode='icv';
+  $('slope-note').textContent='(servicio ICV)';
+ }
+ $('show-slope').disabled=false;
+ displaySlope();
 }
-function updateSlope(){
+function clearSlope(){
  if(slopeLayer){map.removeLayer(slopeLayer);slopeLayer=null;}
- if($('show-slope').checked&&slopeConfig){
-  slopeLayer=L.imageOverlay('datos/pendiente/'+slopeConfig.image,slopeConfig.bounds,
-    {pane:'pendiente',opacity:alpha,interactive:false}).addTo(map);
+ for(const layer of slopeImages.values())map.removeLayer(layer);
+ slopeImages.clear();
+}
+function displaySlope(){
+ if(!$('show-slope').checked){clearSlope();return;}
+ if(slopeMode==='local'&&slopeManifest){
+  if(slopeLayer){map.removeLayer(slopeLayer);slopeLayer=null;}
+  const wanted=new Set();
+  for(const tile of slopeManifest.tiles){
+   const b=slopeBounds(tile);
+   if(!map.getBounds().intersects(b))continue;
+   wanted.add(tile.file);
+   if(!slopeImages.has(tile.file)){
+    const layer=L.imageOverlay('datos/pendiente/'+tile.file,b,
+       {pane:'pendiente',opacity:alpha,interactive:false,alt:'Clasificación de pendiente ICV'}).addTo(map);
+    slopeImages.set(tile.file,layer);
+   }
+  }
+  for(const [name,layer] of slopeImages){
+   if(!wanted.has(name)){map.removeLayer(layer);slopeImages.delete(name);}
+  }
+ }else if(slopeMode==='icv'){
+  for(const layer of slopeImages.values())map.removeLayer(layer);slopeImages.clear();
+  if(!slopeLayer){
+   slopeLayer=new SlopeFallback('',{
+    pane:'pendiente',tileSize:256,opacity:alpha,maxZoom:19,
+    attribution:'© Institut Cartogràfic Valencià · pendientes 2018'
+   }).addTo(map);
+   let errors=0;
+   slopeLayer.on('tileerror',()=>{
+    if(++errors===3)status('No se han cargado algunas teselas de pendiente del ICV. Revisa la disponibilidad del servicio.');
+   });
+  }
  }
 }
+function updateSlope(){displaySlope();drawLegend();}
 function kmlFor(items){
  function xml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
  let xmlText='<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>MetVlc · puntos calientes VIIRS</name>';
@@ -162,7 +224,7 @@ map.on('click',e=>{
  $('selection-info').textContent=selected.length+' puntos seleccionados para descargar en KML.';
  selectMode=false;firstCorner=null;$('select-area').textContent='Seleccionar área';
 });
-map.on('moveend',displayFuel);
+map.on('moveend',()=>{displayFuel();displaySlope();});
 $('period').addEventListener('change',()=>{resetSelection();loadHotspots();});
 $('reload').addEventListener('click',()=>{resetSelection();loadHotspots();});
 $('show-hotspots').addEventListener('change',drawPoints);
@@ -174,6 +236,7 @@ $('basemap').addEventListener('change',()=>{
 $('opacity').addEventListener('input',()=>{
  alpha=Number($('opacity').value)/100;$('opacity-value').textContent=$('opacity').value+' %';
  for(const image of fuelImages.values())image.setOpacity(alpha);
+ for(const image of slopeImages.values())image.setOpacity(alpha);
  if(slopeLayer)slopeLayer.setOpacity(alpha);
 });
 $('download-all').addEventListener('click',()=>download(points,'hotspots_'+$('period').value+'.kml'));
