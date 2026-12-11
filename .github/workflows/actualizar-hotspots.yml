@@ -1,7 +1,10 @@
-name: Actualizar puntos calientes VIIRS NOAA-20 y NOAA-21 (manual)
+name: VIIRS · NASA FIRMS · actualización de puntos calientes
 
 on:
   workflow_dispatch:
+  schedule:
+    # Comprobación cada hora, minuto 17 UTC. Solo activa si FIRMS_ACTIVO=1.
+    - cron: '17 * * * *'
 
 permissions:
   contents: write
@@ -12,7 +15,9 @@ concurrency:
 
 jobs:
   actualizar:
-    if: github.ref == 'refs/heads/main'
+    # La programación NO consume un runner hasta que el usuario habilite la variable.
+    # El lanzamiento manual permite verificar la clave antes de activar la programación.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.FIRMS_ACTIVO == '1')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,24 +31,30 @@ jobs:
         run: python -m pip install 'shapely>=2,<3' 'requests>=2.31,<3'
       - name: Ejecutar pruebas de interpretación antes de consultar NASA
         run: python -m unittest discover -s tests -v
-      - name: Comprobar la clave FIRMS sin mostrarla
+      - name: Comprobar presencia de la clave sin revelarla
         env:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        shell: bash
         run: |
           if [ -z "$FIRMS_MAP_KEY" ]; then
-            echo 'Falta configurar FIRMS_MAP_KEY en Repository secrets'; exit 1
+            echo 'Falta configurar FIRMS_MAP_KEY en Settings > Secrets and variables > Actions'
+            exit 1
           fi
+          echo 'Clave FIRMS configurada (valor oculto).'
       - name: Descargar y validar datos NOAA-20 y NOAA-21
         env:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: python scripts/actualizar_hotspots.py
-      - name: Guardar GeoJSON y metadatos
+      - name: Guardar GeoJSON y metadatos de la última captura
+        shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add datos/hotspots
           if git diff --cached --quiet; then
-            echo 'Sin cambios'; exit 0
+            echo 'Sin cambios en los datos publicados'
+            exit 0
           fi
-          git commit -m 'Actualizar detecciones VIIRS NOAA-20 y NOAA-21'
+          git commit -m 'Actualizar detecciones NASA FIRMS NOAA-20/21'
+          git pull --rebase
           git push

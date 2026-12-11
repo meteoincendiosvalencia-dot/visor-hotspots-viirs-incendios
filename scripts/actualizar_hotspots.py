@@ -128,6 +128,8 @@ def main():
         'captured_at':now.isoformat().replace('+00:00','Z'),
         'zona':'Comunitat Valenciana · poligono exacto',
         'counts':counts,'satellites':by_sensor,
+        'last_detection_utc':all_features[0]['properties']['fecha_utc'] if all_features else None,
+        'request_count':2*len(SENSORS),
         'notes':'Anomalias termicas; no equivalen a incendios confirmados.'}
     write_products(products,manifest)
     print('Actualizacion completada. Conteo:',counts,'sensores:',by_sensor)
