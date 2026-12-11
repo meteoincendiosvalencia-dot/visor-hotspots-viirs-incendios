@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "source": "ICV GVA 2018 · Mapa pendientes (regulación territorial)",
+  "source_crs": "EPSG:25830",
+  "source_pixel_size_m": 5,
+  "web_crs": "EPSG:3857",
+  "pixel_size_m": 25,
+  "tile_size_px": 1024,
+  "origin_upper_left_m": [
+    -179200,
+    4992000
+  ],
+  "rows": 18,
+  "cols": 11,
+  "tiles": [
+    {
+      "row": 0,
+      "col": 5,
+      "file": "r00-c05.png",
+      "visible_pixels": 47558
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "file": "r00-c06.png",
+      "visible_pixels": 379724
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "file": "r00-c07.png",
+      "visible_pixels": 248593
+    },
+    {
+      "row": 0,
+      "col": 8,
+      "file": "r00-c08.png",
+      "visible_pixels": 69399
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "file": "r01-c05.png",
+      "visible_pixels": 357374
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "file": "r01-c06.png",
+      "visible_pixels": 551388
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "file": "r01-c07.png",
+      "visible_pixels": 715260
+    },
+    {
+      "row": 1,
+      "col": 8,
+      "file": "r01-c08.png",
+      "visible_pixels": 116618
+    },
+    {
+      "row": 1,
+      "col": 9,
+      "file": "r01-c09.png",
+      "visible_pixels": 7514
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "file": "r02-c05.png",
+      "visible_pixels": 243213
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "file": "r02-c06.png",
+      "visible_pixels": 495727
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "file": "r02-c07.png",
+      "visible_pixels": 356024
+    },
+    {
+      "row": 2,
+      "col": 8,
+      "file": "r02-c08.png",
+      "visible_pixels": 232225
+    },
+    {
+      "row": 2,
+      "col": 9,
+      "file": "r02-c09.png",
+      "visible_pixels": 739
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "file": "r03-c01.png",
+      "visible_pixels": 54625
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "file": "r03-c04.png",
+      "visible_pixels": 160433
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "file": "r03-c05.png",
+      "visible_pixels": 638230
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "file": "r03-c06.png",
+      "visible_pixels": 447592
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "file": "r03-c07.png",
+      "visible_pixels": 301099
+    },
+    {
+      "row": 3,
+      "col": 8,
+      "file": "r03-c08.png",
+      "visible_pixels": 121166
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "file": "r04-c00.png",
+      "visible_pixels": 107600
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "file": "r04-c01.png",
+      "visible_pixels": 465437
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "file": "r04-c02.png",
+      "visible_pixels": 207297
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "file": "r04-c03.png",
+      "visible_pixels": 27658
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "file": "r04-c04.png",
+      "visible_pixels": 567260
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "file": "r04-c05.png",
+      "visible_pixels": 684709
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "file": "r04-c06.png",
+      "visible_pixels": 379730
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "file": "r04-c07.png",
+      "visible_pixels": 193696
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "file": "r05-c01.png",
+      "visible_pixels": 243307
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "file": "r05-c02.png",
+      "visible_pixels": 379042
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "file": "r05-c03.png",
+      "visible_pixels": 557044
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "file": "r05-c04.png",
+      "visible_pixels": 433172
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "file": "r05-c05.png",
+      "visible_pixels": 752871
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "file": "r05-c06.png",
+      "visible_pixels": 64464
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "file": "r05-c07.png",
+      "visible_pixels": 293
+    },
+    {
+      "row": 5,
+      "col": 9,
+      "file": "r05-c09.png",
+      "visible_pixels": 463
+    },
+    {
+      "row": 5,
+      "col": 10,
+      "file": "r05-c10.png",
+      "visible_pixels": 6
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "file": "r06-c00.png",
+      "visible_pixels": 9189
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "file": "r06-c01.png",
+      "visible_pixels": 151226
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "file": "r06-c02.png",
+      "visible_pixels": 604033
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "file": "r06-c03.png",
+      "visible_pixels": 361232
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "file": "r06-c04.png",
+      "visible_pixels": 400178
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "file": "r06-c05.png",
+      "visible_pixels": 390400
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "file": "r06-c06.png",
+      "visible_pixels": 12333
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "file": "r07-c00.png",
+      "visible_pixels": 151371
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "file": "r07-c01.png",
+      "visible_pixels": 69102
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "file": "r07-c02.png",
+      "visible_pixels": 445098
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "file": "r07-c03.png",
+      "visible_pixels": 476688
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "file": "r07-c04.png",
+      "visible_pixels": 81049
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "file": "r07-c05.png",
+      "visible_pixels": 15651
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "file": "r07-c06.png",
+      "visible_pixels": 10
+    },
+    {
+      "row": 8,
+      "col": 0,
+      "file": "r08-c00.png",
+      "visible_pixels": 171451
+    },
+    {
+      "row": 8,
+      "col": 1,
+      "file": "r08-c01.png",
+      "visible_pixels": 313077
+    },
+    {
+      "row": 8,
+      "col": 2,
+      "file": "r08-c02.png",
+      "visible_pixels": 449954
+    },
+    {
+      "row": 8,
+      "col": 3,
+      "file": "r08-c03.png",
+      "visible_pixels": 504050
+    },
+    {
+      "row": 8,
+      "col": 4,
+      "file": "r08-c04.png",
+      "visible_pixels": 173922
+    },
+    {
+      "row": 8,
+      "col": 5,
+      "file": "r08-c05.png",
+      "visible_pixels": 6734
+    },
+    {
+      "row": 9,
+      "col": 1,
+      "file": "r09-c01.png",
+      "visible_pixels": 105816
+    },
+    {
+      "row": 9,
+      "col": 2,
+      "file": "r09-c02.png",
+      "visible_pixels": 526739
+    },
+    {
+      "row": 9,
+      "col": 3,
+      "file": "r09-c03.png",
+      "visible_pixels": 587992
+    },
+    {
+      "row": 9,
+      "col": 4,
+      "file": "r09-c04.png",
+      "visible_pixels": 271523
+    },
+    {
+      "row": 9,
+      "col": 5,
+      "file": "r09-c05.png",
+      "visible_pixels": 114533
+    },
+    {
+      "row": 9,
+      "col": 6,
+      "file": "r09-c06.png",
+      "visible_pixels": 1548
+    },
+    {
+      "row": 10,
+      "col": 1,
+      "file": "r10-c01.png",
+      "visible_pixels": 74614
+    },
+    {
+      "row": 10,
+      "col": 2,
+      "file": "r10-c02.png",
+      "visible_pixels": 334204
+    },
+    {
+      "row": 10,
+      "col": 3,
+      "file": "r10-c03.png",
+      "visible_pixels": 438637
+    },
+    {
+      "row": 10,
+      "col": 4,
+      "file": "r10-c04.png",
+      "visible_pixels": 259292
+    },
+    {
+      "row": 10,
+      "col": 5,
+      "file": "r10-c05.png",
+      "visible_pixels": 475993
+    },
+    {
+      "row": 10,
+      "col": 6,
+      "file": "r10-c06.png",
+      "visible_pixels": 47260
+    },
+    {
+      "row": 11,
+      "col": 1,
+      "file": "r11-c01.png",
+      "visible_pixels": 2159
+    },
+    {
+      "row": 11,
+      "col": 2,
+      "file": "r11-c02.png",
+      "visible_pixels": 40087
+    },
+    {
+      "row": 11,
+      "col": 3,
+      "file": "r11-c03.png",
+      "visible_pixels": 359495
+    },
+    {
+      "row": 11,
+      "col": 4,
+      "file": "r11-c04.png",
+      "visible_pixels": 382161
+    },
+    {
+      "row": 11,
+      "col": 5,
+      "file": "r11-c05.png",
+      "visible_pixels": 511271
+    },
+    {
+      "row": 11,
+      "col": 6,
+      "file": "r11-c06.png",
+      "visible_pixels": 468827
+    },
+    {
+      "row": 11,
+      "col": 7,
+      "file": "r11-c07.png",
+      "visible_pixels": 148609
+    },
+    {
+      "row": 11,
+      "col": 8,
+      "file": "r11-c08.png",
+      "visible_pixels": 284
+    },
+    {
+      "row": 12,
+      "col": 2,
+      "file": "r12-c02.png",
+      "visible_pixels": 56427
+    },
+    {
+      "row": 12,
+      "col": 3,
+      "file": "r12-c03.png",
+      "visible_pixels": 276227
+    },
+    {
+      "row": 12,
+      "col": 4,
+      "file": "r12-c04.png",
+      "visible_pixels": 406723
+    },
+    {
+      "row": 12,
+      "col": 5,
+      "file": "r12-c05.png",
+      "visible_pixels": 669369
+    },
+    {
+      "row": 12,
+      "col": 6,
+      "file": "r12-c06.png",
+      "visible_pixels": 596067
+    },
+    {
+      "row": 12,
+      "col": 7,
+      "file": "r12-c07.png",
+      "visible_pixels": 138434
+    },
+    {
+      "row": 12,
+      "col": 8,
+      "file": "r12-c08.png",
+      "visible_pixels": 424
+    },
+    {
+      "row": 13,
+      "col": 2,
+      "file": "r13-c02.png",
+      "visible_pixels": 186160
+    },
+    {
+      "row": 13,
+      "col": 3,
+      "file": "r13-c03.png",
+      "visible_pixels": 369275
+    },
+    {
+      "row": 13,
+      "col": 4,
+      "file": "r13-c04.png",
+      "visible_pixels": 411296
+    },
+    {
+      "row": 13,
+      "col": 5,
+      "file": "r13-c05.png",
+      "visible_pixels": 317854
+    },
+    {
+      "row": 13,
+      "col": 6,
+      "file": "r13-c06.png",
+      "visible_pixels": 46216
+    },
+    {
+      "row": 14,
+      "col": 2,
+      "file": "r14-c02.png",
+      "visible_pixels": 231145
+    },
+    {
+      "row": 14,
+      "col": 3,
+      "file": "r14-c03.png",
+      "visible_pixels": 265954
+    },
+    {
+      "row": 14,
+      "col": 4,
+      "file": "r14-c04.png",
+      "visible_pixels": 85239
+    },
+    {
+      "row": 14,
+      "col": 5,
+      "file": "r14-c05.png",
+      "visible_pixels": 2540
+    },
+    {
+      "row": 15,
+      "col": 2,
+      "file": "r15-c02.png",
+      "visible_pixels": 84507
+    },
+    {
+      "row": 15,
+      "col": 3,
+      "file": "r15-c03.png",
+      "visible_pixels": 57256
+    },
+    {
+      "row": 15,
+      "col": 4,
+      "file": "r15-c04.png",
+      "visible_pixels": 10992
+    },
+    {
+      "row": 16,
+      "col": 2,
+      "file": "r16-c02.png",
+      "visible_pixels": 24134
+    },
+    {
+      "row": 16,
+      "col": 3,
+      "file": "r16-c03.png",
+      "visible_pixels": 76380
+    },
+    {
+      "row": 16,
+      "col": 4,
+      "file": "r16-c04.png",
+      "visible_pixels": 972
+    },
+    {
+      "row": 17,
+      "col": 3,
+      "file": "r17-c03.png",
+      "visible_pixels": 49
+    }
+  ],
+  "legend": [
+    {
+      "value": 0,
+      "label": "Hasta 25 % (transparente)",
+      "color": "transparent"
+    },
+    {
+      "value": 2,
+      "label": "Más del 25 % hasta 30 %",
+      "color": "#ffff00"
+    },
+    {
+      "value": 3,
+      "label": "Más del 30 % hasta 50 %",
+      "color": "#ff8500"
+    },
+    {
+      "value": 4,
+      "label": "Más del 50 %",
+      "color": "#910000"
+    }
+  ],
+  "note": "Clasificación, no porcentaje exacto. Remuestreo vecino más próximo a 25 m.",
+  "generated_utc": "2026-12-11T15:48:53.554155+00:00"
+}
