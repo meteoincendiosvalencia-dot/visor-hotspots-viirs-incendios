@@ -6,7 +6,8 @@ Visor Leaflet de anomalías térmicas para la Comunitat Valenciana, con fuentes 
 - Periodos móviles de 24, 48, 72 horas y 7 días.
 - Puntos geolocalizados, antigüedad por colores y ficha con fecha, confianza y potencia radiativa (FRP).
 - Filtro geográfico mediante el límite autonómico real, no una caja rectangular.
-- Descargar KML completo o seleccionando dos esquinas.
+- Descargar KML de detecciones completo o seleccionando dos esquinas.
+- Dibujo manual de un polígono sobre el mapa; superficie planimétrica aproximada en hectáreas y km², longitud de perímetro, vértices arrastrables, deshacer/borrar y exportación del contorno a GeoJSON y KML. Recuento de detecciones VIIRS dentro del contorno para el periodo elegido. El polígono **no equivale a un perímetro quemado verificado**.
 - Modelos de combustible Scott-Burgan 2021: mismo conjunto de mosaicos, leyenda y paleta del visor de vegetación; actualmente cubren solo la provincia de Valencia, aunque las anomalías se filtran para toda la Comunitat Valenciana.
 - Pendiente ICV 2018: 100 mosaicos propios EPSG:3857 de 25 m derivados del GeoTIFF original (5 m), con georreferenciación validada. No se usa un WMS alternativo.
 - Sin NDMI.
@@ -36,3 +37,16 @@ Si una ejecución no puede publicar cambios, revisar Settings → Actions → Ge
 
 ## Advertencia
 Una detección térmica puede corresponder a un incendio, una fuente industrial u otra anomalía; no representa un perímetro de incendio ni sustituye los canales oficiales de emergencia.
+
+
+## Delimitación manual de superficie aproximada
+
+1. En el panel derecho pulsa **Dibujar polígono**. La selección rectangular de puntos se desactiva temporalmente para evitar confusiones.
+2. Pulsa sobre el mapa para señalar los vértices del contorno (mínimo tres), evitando lados cruzados. Los vértices son arrastrables.
+3. Pulsa **Cerrar polígono**. Se calculará superficie aproximada (ha y km²), longitud del contorno (km) y número de puntos calientes del periodo seleccionado que quedan dentro.
+4. Si necesitas ajustar el área, arrastra los puntos blancos con borde rojo. Un movimiento que cruce los lados del polígono cerrado se deshace.
+5. Exporta el contorno a **GeoJSON** o **KML**. También puedes iniciar uno nuevo o borrar el existente.
+
+**Cómo se calcula:** la superficie es el área geodésica aproximada de un polígono manual sobre una esfera terrestre (radio medio 6.371.008,8 m). Se informa como superficie **planimétrica**, sin pendiente topográfica. El perímetro usa la fórmula Haversine. No requiere clave ni llamadas al servidor, y funciona incluso si se consultan detecciones VIIRS publicadas anteriormente.
+
+**Interpretación:** los puntos calientes VIIRS (375 m) localizan anomalías térmicas durante pasadas del satélite; no representan los bordes de un incendio. La medida reflejará *exclusivamente el contorno elegido por el usuario*, que puede incluir áreas no quemadas o excluir áreas afectadas. No se debe presentar como cartografía oficial de perímetro ni estimación validada de superficie quemada.

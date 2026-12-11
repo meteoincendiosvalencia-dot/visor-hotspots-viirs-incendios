@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const geo=require('../js/perimetro-utils.js');
+const eq=[{lat:0,lng:0},{lat:0,lng:1},{lat:1,lng:1},{lat:1,lng:0}];
+const square=[{lat:39,lng:-1},{lat:39,lng:0},{lat:40,lng:0},{lat:40,lng:-1}];
+const bowtie=[{lat:0,lng:0},{lat:1,lng:1},{lat:0,lng:1},{lat:1,lng:0}];
+assert.ok(Math.abs(geo.areaM2(eq)/1e6-12364)<15,'Área de 1°×1° en ecuador');
+assert.ok(Math.abs(geo.perimeterM(eq)/1000-444.76)<1,'Perímetro de 1°×1° en ecuador');
+assert.equal(geo.isSimplePolygon(square),true);
+assert.equal(geo.isSimplePolygon(bowtie),false);
+assert.equal(geo.includesPoint({lat:39.5,lng:-0.5},square),true);
+assert.equal(geo.includesPoint({lat:39.5,lng:-1},square),true,'Incluye los puntos del borde');
+assert.equal(geo.includesPoint({lat:40.8,lng:-0.5},square),false);
+assert.equal(geo.geojsonRing(square).length,5,'Cierre del anillo GeoJSON');
+assert.deepEqual(geo.geojsonRing(square)[0],geo.geojsonRing(square)[4]);
+console.log('OK: 9 pruebas geométricas de perímetro manual');

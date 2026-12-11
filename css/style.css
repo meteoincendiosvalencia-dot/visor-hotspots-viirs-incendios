@@ -14,3 +14,23 @@ select,button{font:inherit;border:1px solid #c5d3dd;background:#f7fafb;border-ra
 .manual-update .action-link:hover{background:#10496f}
 .manual-update .action-link:focus-visible{outline:2px solid #0a70b5;outline-offset:3px}
 .manual-update .tiny{margin:7px 0 0}
+
+/* Dibujo del perímetro y medición local. No requiere APIs ni automatizaciones. */
+.perimeter-tool{margin-top:14px;padding:12px 10px 8px;border:1px solid #d5dfe6;background:#f8fafc;border-radius:10px}
+.perimeter-tool h3{margin:0 0 7px;font-size:13px;font-weight:750;color:#16405b}
+.perimeter-tool .tiny{margin:6px 0 9px;line-height:1.45}
+.perimeter-tool .perimeter-buttons{margin:9px 0}
+.perimeter-tool .perimeter-downloads{margin:10px 0 5px}
+.perimeter-tool #draw-perimeter{background:#e8f4fc;border-color:#96b9d1;color:#154568}
+.perimeter-tool #draw-perimeter:hover{background:#d6eafb}
+.perimeter-tool .perimeter-instructions{min-height:28px;color:#245879}
+.perimeter-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.perimeter-metrics[hidden]{display:none}
+.perimeter-metric{background:white;border:1px solid #dce5eb;border-radius:8px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.perimeter-metric span{font-size:10.5px;color:#4b6170;line-height:1.25}
+.perimeter-metric strong{font-size:16px;font-weight:750;line-height:1.25;color:#194b69;font-variant-numeric:tabular-nums}
+#map.perimeter-drawing{cursor:crosshair}
+#map.perimeter-drawing .leaflet-grab{cursor:crosshair}
+.perimeter-vertex{width:18px;height:18px;background:#fff;border:3px solid #bc332c;border-radius:50%;box-shadow:0 1px 5px #142b3466;cursor:move}
+.perimeter-vertex:hover{background:#ffdf88}
+@media (max-width:760px){.perimeter-tool{padding:9px 7px}.perimeter-metric strong{font-size:13px}.perimeter-tool .button-grid{grid-template-columns:1fr}}

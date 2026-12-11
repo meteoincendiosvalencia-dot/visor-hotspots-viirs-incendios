@@ -65,19 +65,19 @@ async function loadHotspots(){
   if(seq!==fetchSeq)return;
   manifest=result[0];const data=result[1];
   if(manifest.status!=='published'){
-   points=[];drawPoints();
+   points=[];drawPoints();updatePolygonStatistics();
    status('Pendiente de la primera actualización real con NASA FIRMS desde GitHub.');
    return;
   }
   if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('GeoJSON no válido');
-  points=data.features;drawPoints();
+  points=data.features;drawPoints();updatePolygonStatistics();
   const t=Date.parse(manifest.captured_at||''),when=Number.isFinite(t)?new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid'}):'no disponible';
   const last=Date.parse(manifest.last_detection_utc||'');
   const latest=Number.isFinite(last)?new Date(last).toLocaleString('es-ES',{timeZone:'Europe/Madrid'}):'ninguna en los últimos 7 días';
   status(points.length+' detecciones · '+$('period').selectedOptions[0].text+' · consulta NASA: '+when+
     ' · última detección registrada: '+latest+'.'+
     (points.length===0?' No constan detecciones publicadas en este periodo; esto no descarta incendios.':''));
- }catch(e){if(seq===fetchSeq){points=[];drawPoints();status('No se pudieron leer las detecciones: '+e.message);}}
+ }catch(e){if(seq===fetchSeq){points=[];drawPoints();updatePolygonStatistics();status('No se pudieron leer las detecciones: '+e.message);}}
 }
 function fuelBounds(tile){
  const origin=fuel.origin_upper_left_m,s=fuel.pixel_size_m*fuel.tile_size_px;
@@ -217,7 +217,202 @@ function download(items,filename){
  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+
+// ─────────────────────────────────────────────────────────────
+// Perímetro manual: sólo en navegador, sin consultar FIRMS.
+// Área planimétrica geodésica aproximada; no interpreta las
+// detecciones VIIRS como perímetro real ni confirma zona quemada.
+// ─────────────────────────────────────────────────────────────
+map.createPane('perimetro-manual');
+map.getPane('perimetro-manual').style.zIndex=625;
+map.getPane('perimetro-manual').style.pointerEvents='none';
+map.createPane('perimetro-vertices');
+map.getPane('perimetro-vertices').style.zIndex=680;
+
+const polygonGeo=window.MetVlcPerimeter;
+const vertexIcon=L.divIcon({
+ className:'perimeter-vertex',
+ html:'',
+ iconSize:[18,18],
+ iconAnchor:[9,9]
+});
+const hectareFormat=new Intl.NumberFormat('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+const polygonVertices=[];
+const polygonMarkers=[];
+let polygonLine=null,polygonDrawing=false,polygonClosed=false;
+
+function polygonIsValid(){
+ return polygonVertices.length>=3&&polygonGeo.isSimplePolygon(polygonVertices);
+}
+function pointsInManualPolygon(){
+ if(!polygonIsValid()||!manifest||manifest.status!=='published')return null;
+ let count=0;
+ for(const f of points){
+  if(f.geometry?.type!=='Point')continue;
+  const [lon,lat]=f.geometry.coordinates||[];
+  if(Number.isFinite(lon)&&Number.isFinite(lat)&&polygonGeo.includesPoint({lat,lng:lon},polygonVertices))count++;
+ }
+ return count;
+}
+function updatePolygonStatistics(){
+ const valid=polygonIsValid();
+ const n=polygonVertices.length;
+ $('close-perimeter').disabled=!polygonDrawing||!valid;
+ $('undo-perimeter').disabled=!polygonDrawing||n===0;
+ $('clear-perimeter').disabled=n===0;
+ $('export-perimeter-geojson').disabled=!polygonClosed||!valid;
+ $('export-perimeter-kml').disabled=!polygonClosed||!valid;
+ $('perimeter-metrics').hidden=!valid;
+ if(valid){
+  const area=polygonGeo.areaM2(polygonVertices);
+  $('perimeter-area-label').textContent=polygonClosed?'Superficie delimitada (ha)':'Superficie provisional (ha)';
+  $('perimeter-hectares').textContent=hectareFormat.format(area/10000)+' ha';
+  $('perimeter-km2').textContent=hectareFormat.format(area/1000000)+' km²';
+  $('perimeter-length').textContent=hectareFormat.format(polygonGeo.perimeterM(polygonVertices)/1000)+' km';
+  const count=pointsInManualPolygon();
+  $('perimeter-hotspots').textContent=count===null?'Sin datos':String(count);
+  $('perimeter-points-label').textContent='Detecciones VIIRS incluidas · '+$('period').selectedOptions[0].text;
+ }
+ if(polygonDrawing){
+  $('perimeter-instructions').textContent=
+   n<3?'Marca sobre el mapa al menos tres vértices. Marcados: '+n+'.':
+   valid?'Vértices: '+n+'. Pulsa «Cerrar polígono» para guardar el contorno. Puedes mover los vértices.':
+         'Los lados se cruzan o el área es inválida. Arrastra un vértice o deshaz el último.';
+ }else if(polygonClosed){
+  $('perimeter-instructions').textContent=valid?
+   'Perímetro cerrado. Arrastra los puntos blancos con borde rojo para corregirlo.':
+   'El polígono no es válido. Ajusta sus vértices para corregir el cruce.';
+ }
+}
+function redrawManualPolygon(){
+ if(polygonLine){map.removeLayer(polygonLine);polygonLine=null;}
+ const n=polygonVertices.length;
+ if(n>=2){
+  const isValid=polygonIsValid();
+  const options={pane:'perimetro-manual',interactive:false,color:isValid?'#cc3426':'#9a2c46',
+    weight:3,opacity:1,fillColor:'#f04e40',fillOpacity:0.14,
+    dashArray:isValid?null:'6 5'};
+  polygonLine=n>=3?
+   L.polygon(polygonVertices,options).addTo(map):
+   L.polyline(polygonVertices,options).addTo(map);
+ }
+ updatePolygonStatistics();
+}
+function polygonAddVertex(latlng){
+ if(!polygonDrawing||polygonVertices.length>=500)return;
+ const i=polygonVertices.length;
+ polygonVertices.push(L.latLng(latlng));
+ const marker=L.marker(latlng,{icon:vertexIcon,pane:'perimetro-vertices',
+   draggable:true,autoPan:true,bubblingMouseEvents:false,
+   title:'Vértice '+(i+1)+' · arrastrar para ajustar el perímetro'}).addTo(map);
+ let lastGood=marker.getLatLng();
+ marker.on('dragstart',()=>{lastGood=marker.getLatLng();});
+ marker.on('drag',()=>{
+  polygonVertices[i]=marker.getLatLng();
+  redrawManualPolygon();
+ });
+ marker.on('dragend',()=>{
+  if(polygonClosed&&!polygonIsValid()){
+   marker.setLatLng(lastGood);polygonVertices[i]=lastGood;
+   redrawManualPolygon();
+   $('perimeter-instructions').textContent='El movimiento producía un polígono cruzado y se ha deshecho.';
+  }
+ });
+ polygonMarkers.push(marker);
+ redrawManualPolygon();
+}
+function polygonClear(){
+ polygonDrawing=false;polygonClosed=false;polygonVertices.length=0;
+ for(const m of polygonMarkers)map.removeLayer(m);
+ polygonMarkers.length=0;
+ if(polygonLine){map.removeLayer(polygonLine);polygonLine=null;}
+ map.getContainer().classList.remove('perimeter-drawing');
+ $('select-area').disabled=false;
+ $('draw-perimeter').textContent='Dibujar polígono';
+ $('perimeter-instructions').textContent='Activa el dibujo y marca sobre el mapa cada vértice (mínimo tres).';
+ updatePolygonStatistics();
+}
+function polygonStart(){
+ polygonClear();
+ resetSelection();
+ polygonDrawing=true;
+ $('draw-perimeter').textContent='Cancelar dibujo';
+ $('select-area').disabled=true;
+ map.getContainer().classList.add('perimeter-drawing');
+ updatePolygonStatistics();
+}
+function polygonFinish(){
+ if(!polygonDrawing||!polygonIsValid())return;
+ polygonDrawing=false;polygonClosed=true;
+ $('draw-perimeter').textContent='Dibujar nuevo polígono';
+ $('select-area').disabled=false;
+ map.getContainer().classList.remove('perimeter-drawing');
+ redrawManualPolygon();
+}
+function polygonUndo(){
+ if(!polygonDrawing||!polygonVertices.length)return;
+ polygonVertices.pop();
+ map.removeLayer(polygonMarkers.pop());
+ redrawManualPolygon();
+}
+function polygonFeature(){
+ if(!polygonClosed||!polygonIsValid())return null;
+ const area=polygonGeo.areaM2(polygonVertices);
+ return {type:'Feature',
+  properties:{
+   nombre:'Perímetro dibujado manualmente · superficie estimada',
+   tipo:'estimacion_manual_planimetrica',
+   area_m2:Math.round(area),
+   area_ha:Math.round(area/10)/1000,
+   area_km2:Math.round(area/10000)/100,
+   longitud_km:Math.round(polygonGeo.perimeterM(polygonVertices)/10)/100,
+   detecciones_viirs_en_poligono:pointsInManualPolygon(),
+   periodo_viirs:$('period').value,
+   consulta_viirs_utc:manifest?.captured_at||null,
+   creado_utc:new Date().toISOString(),
+   advertencia:'Polígono manual estimado. No es perímetro ni área quemada verificados por satélite.'
+  },
+  geometry:{type:'Polygon',coordinates:[polygonGeo.geojsonRing(polygonVertices)]}
+ };
+}
+function saveManualPolygon(text,mime,filename){
+ const blob=new Blob([text],{type:mime});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function polygonExportGeoJSON(){
+ const f=polygonFeature();if(!f)return;
+ saveManualPolygon(JSON.stringify({type:'FeatureCollection',features:[f]},null,2),
+  'application/geo+json;charset=utf-8','perimetro_manual_viirs.geojson');
+}
+function polygonExportKML(){
+ const f=polygonFeature();if(!f)return;
+ const p=f.properties;
+ const coordinates=f.geometry.coordinates[0].map(x=>x[0]+','+x[1]+',0').join(' ');
+ const kml='<?xml version="1.0" encoding="UTF-8"?>'+
+  '<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>MetVlc · Perímetro manual estimado</name>'+
+  '<Placemark><name>Superficie estimada: '+p.area_ha.toFixed(2)+' ha</name>'+
+  '<description>Perímetro trazado manualmente. No es una superficie quemada confirmada.</description>'+
+  '<ExtendedData><Data name="area_ha"><value>'+p.area_ha+'</value></Data>'+
+  '<Data name="perimetro_km"><value>'+p.longitud_km+'</value></Data>'+
+  '<Data name="detecciones_viirs"><value>'+(p.detecciones_viirs_en_poligono??'Sin datos')+'</value></Data></ExtendedData>'+
+  '<Style><LineStyle><color>ff2634cc</color><width>3</width></LineStyle>'+
+  '<PolyStyle><color>442634cc</color></PolyStyle></Style>'+
+  '<Polygon><outerBoundaryIs><LinearRing><coordinates>'+coordinates+
+  '</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>';
+ saveManualPolygon(kml,'application/vnd.google-earth.kml+xml;charset=utf-8','perimetro_manual_viirs.kml');
+}
+$('draw-perimeter').addEventListener('click',()=>{if(polygonDrawing)polygonClear();else polygonStart();});
+$('close-perimeter').addEventListener('click',polygonFinish);
+$('undo-perimeter').addEventListener('click',polygonUndo);
+$('clear-perimeter').addEventListener('click',polygonClear);
+$('export-perimeter-geojson').addEventListener('click',polygonExportGeoJSON);
+$('export-perimeter-kml').addEventListener('click',polygonExportKML);
+updatePolygonStatistics();
+
 map.on('click',e=>{
+ if(polygonDrawing){polygonAddVertex(e.latlng);return;}
  if(!selectMode)return;
  if(!firstCorner){firstCorner=e.latlng;$('selection-info').textContent='Marca la esquina opuesta.';return;}
  const bounds=L.latLngBounds(firstCorner,e.latlng);

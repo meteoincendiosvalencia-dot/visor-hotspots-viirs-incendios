@@ -39,6 +39,29 @@
 <button id="download-selected" type="button" disabled>KML selección</button>
 </div>
 <p class="tiny" id="selection-info">Selecciona un área marcando dos esquinas sobre el mapa.</p>
+<section class="perimeter-tool" aria-labelledby="perimeter-heading">
+<h3 id="perimeter-heading">Delimitar superficie estimada</h3>
+<p class="tiny">Dibuja manualmente el contorno sobre el mapa. El cálculo es planimétrico y <strong>no representa una superficie quemada verificada</strong>.</p>
+<div class="button-grid perimeter-buttons">
+<button id="draw-perimeter" type="button">Dibujar polígono</button>
+<button id="close-perimeter" type="button" disabled>Cerrar polígono</button>
+<button id="undo-perimeter" type="button" disabled>Deshacer vértice</button>
+<button id="clear-perimeter" type="button" disabled>Borrar perímetro</button>
+</div>
+<p class="tiny perimeter-instructions" id="perimeter-instructions" role="status">Activa el dibujo y pulsa sobre el mapa para marcar cada vértice (mínimo tres).</p>
+<div class="perimeter-metrics" id="perimeter-metrics" hidden>
+<div class="perimeter-metric"><span id="perimeter-area-label">Superficie aproximada</span><strong id="perimeter-hectares">—</strong></div>
+<div class="perimeter-metric"><span>Superficie (km²)</span><strong id="perimeter-km2">—</strong></div>
+<div class="perimeter-metric"><span>Perímetro (km)</span><strong id="perimeter-length">—</strong></div>
+<div class="perimeter-metric"><span id="perimeter-points-label">Detecciones VIIRS incluidas</span><strong id="perimeter-hotspots">—</strong></div>
+</div>
+<div class="button-grid perimeter-downloads">
+<button id="export-perimeter-geojson" type="button" disabled>Exportar GeoJSON</button>
+<button id="export-perimeter-kml" type="button" disabled>Exportar KML</button>
+</div>
+<p class="tiny">Puedes arrastrar los vértices para ajustar el contorno. Los puntos VIIRS son detecciones térmicas de resolución limitada, <strong>no un perímetro del incendio</strong>.</p>
+</section>
+
 <div class="manual-update" aria-label="Actualización manual de NASA FIRMS">
 <a class="action-link" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-hotspots.yml" target="_blank" rel="noopener noreferrer">Actualizar datos VIIRS · Ejecutar script</a>
 <p class="tiny">Se abre GitHub Actions. Inicia sesión y pulsa <strong>Run workflow</strong> en la rama <strong>main</strong>. Cuando termine en verde, vuelve al visor y pulsa <strong>Cargar última captura</strong>. No se hacen consultas periódicas.</p>
@@ -47,5 +70,6 @@
 </aside>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/perimetro-utils.js"></script>
 <script src="js/visor.js"></script>
 </body></html>
