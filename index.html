@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetVlc · Últimos puntos calientes VIIRS</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>Últimos puntos calientes VIIRS</h1></header>
+<main>
+<div id="map" aria-label="Mapa de puntos calientes de la Comunitat Valenciana"></div>
+<aside class="panel legend" aria-label="Leyenda"><h2>Leyenda</h2>
+<p class="note">Las anomalías térmicas son detecciones satelitales; no equivalen necesariamente a incendios confirmados.</p>
+<div id="legend-contents"></div>
+</aside>
+<aside class="panel controls" aria-label="Controles del mapa">
+<h2>Visor de puntos calientes</h2>
+<label class="control-label" for="period">Periodo</label>
+<select id="period">
+<option value="24h">Últimas 24 h</option><option value="48h">Últimas 48 h</option>
+<option value="72h">Últimas 72 h</option><option value="7d">Últimos 7 días</option>
+</select>
+<label class="check"><input id="show-hotspots" type="checkbox" checked> Puntos calientes VIIRS</label>
+<label class="check"><input id="show-fuel" type="checkbox"> Modelos de combustible Scott-Burgan</label>
+<label class="check"><input id="show-slope" type="checkbox" disabled> Pendiente <small id="slope-note">(pendiente de integrar)</small></label>
+<label class="control-label" for="basemap">Mapa base</label>
+<select id="basemap"><option value="osm">OpenStreetMap</option>
+<option value="imagery">Satélite Esri</option><option value="terrain">Relieve Esri</option></select>
+<label class="control-label" for="opacity">Opacidad de capas</label>
+<input id="opacity" type="range" min="20" max="100" value="75">
+<span id="opacity-value" class="tiny">75 %</span>
+<hr>
+<div class="button-grid">
+<button id="reload" type="button">Recargar visualización</button>
+<button id="download-all" type="button">Descargar KML</button>
+<button id="select-area" type="button">Seleccionar área</button>
+<button id="download-selected" type="button" disabled>KML selección</button>
+</div>
+<p class="tiny" id="selection-info">Selecciona un área marcando dos esquinas sobre el mapa.</p>
+<p class="tiny"><a href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-hotspots.yml" target="_blank" rel="noopener noreferrer">Actualizar datos VIIRS</a> (inicia la captura en GitHub).</p>
+<p id="status" role="status" class="status">Comprobando datos publicados...</p>
+</aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/visor.js"></script>
+</body></html>
