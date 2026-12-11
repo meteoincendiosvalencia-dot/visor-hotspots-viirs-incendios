@@ -14,7 +14,7 @@ map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPan
 map.createPane('rayos');map.getPane('rayos').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageLegend=[['0–6 horas','#e7282a'],['6–24 horas','#f58b20'],['24–48 horas','#e8c43c'],['48–72 horas','#698ba4'],['72 horas–7 días','#80748c']];
-let points=[],manifest=null,fuel=null,fuelImages=new Map(),slopeManifest=null,slopeImages=new Map(),slopeLayer=null,slopeMode=null;
+let points=[],manifest=null,fuel=null,fuelImages=new Map(),slopeManifest=null,slopeImages=new Map();
 let alpha=0.75,selected=[],rectangle=null,selectMode=false,firstCorner=null,fetchSeq=0;
 function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function status(t){$('status').textContent=t;}
@@ -126,73 +126,73 @@ async function toggleFuel(){
   displayFuel();drawLegend();
  }catch(e){$('show-fuel').checked=false;drawLegend();status('Combustible no disponible: '+e.message);}
 }
-// ICV 2018: la pendiente es un raster de categorías, no valores numéricos precisos.
-const SLOPE_ARCGIS='https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer/export';
-const SlopeFallback=L.TileLayer.extend({
- getTileUrl(coords){
-  const ll=this._tileCoordsToBounds(coords);
-  const a=L.CRS.EPSG3857.projection.project(ll.getSouthWest());
-  const b=L.CRS.EPSG3857.projection.project(ll.getNorthEast());
-  return SLOPE_ARCGIS+'?f=image&bbox='+[a.x,a.y,b.x,b.y].join(',')+
-   '&bboxSR=3857&imageSR=3857&size=256%2C256&format=png32&transparent=true&layers=show%3A49';
- }
-});
+// Pendiente ICV 2018. El GeoTIFF EPSG:25830 fue reproyectado
+// realmente a teselas EPSG:3857; solo se publica esta versión validada.
+// No utilizar WMS/ArcGIS como respaldo: su georreferencia podría diferir.
 function slopeBounds(tile){
- const m=slopeManifest,side=m.pixel_size_m*m.tile_size_px;
- const x=m.origin_upper_left_m[0]+tile.col*side;
- const y=m.origin_upper_left_m[1]-tile.row*side;
- return L.latLngBounds(L.CRS.EPSG3857.projection.unproject(L.point(x,y-side)),
-                       L.CRS.EPSG3857.projection.unproject(L.point(x+side,y)));
+ const m=slopeManifest;
+ const side=m.pixel_size_m*m.tile_size_px;
+ const west=m.origin_upper_left_m[0]+tile.col*side;
+ const east=west+side;
+ const north=m.origin_upper_left_m[1]-tile.row*side;
+ const south=north-side;
+ // Los metros EPSG:3857 se convierten a latitud/longitud antes de Leaflet.
+ const sw=L.CRS.EPSG3857.projection.unproject(L.point(west,south));
+ const ne=L.CRS.EPSG3857.projection.unproject(L.point(east,north));
+ return L.latLngBounds(sw,ne);
 }
 async function prepareSlope(){
+ $('show-slope').disabled=true;
+ $('slope-note').textContent='(validando la georreferenciación)';
  try{
   const m=await getJSON('datos/pendiente/manifest.json');
-  if(m.web_crs!=='EPSG:3857'||!Array.isArray(m.tiles)||m.tiles.length<1)
-   throw Error('Manifiesto no válido');
-  slopeManifest=m;slopeMode='local';
-  $('slope-note').textContent='(mosaicos propios de 25 m)';
+  if(m.web_crs!=='EPSG:3857'||m.source_crs!=='EPSG:25830'||
+     m.pixel_size_m!==25||m.tile_size_px!==1024||
+     !Array.isArray(m.origin_upper_left_m)||m.origin_upper_left_m.length!==2||
+     !Array.isArray(m.tiles)||m.tiles.length<90||
+     !m.tiles.every(t=>Number.isInteger(t.row)&&Number.isInteger(t.col)&&
+       /^r\d\d-c\d\d\.png$/.test(t.file)))
+   throw Error('Manifiesto de pendiente no compatible');
+  slopeManifest=m;
+  // Control geográfico con las coordenadas del TIFF original del ICV.
+  // El origen del mosaico debe estar al NO de la Comunitat Valenciana.
+  const nw=L.CRS.EPSG3857.projection.unproject(L.point(
+    m.origin_upper_left_m[0],m.origin_upper_left_m[1]));
+  if(nw.lat<40||nw.lat>42||nw.lng< -3||nw.lng>0)
+   throw Error('La georreferenciación no coincide con la Comunitat Valenciana');
+  $('show-slope').disabled=false;
+  $('slope-note').textContent='(100 mosaicos propios · 25 m)';
+  displaySlope();
  }catch(e){
-  slopeMode='icv';
-  $('slope-note').textContent='(servicio ICV)';
+  slopeManifest=null;
+  $('show-slope').checked=false;
+  $('show-slope').disabled=true;
+  clearSlope();
+  $('slope-note').textContent='(cartografía no disponible)';
+  console.warn('Pendiente ICV: no se muestra cartografía sin georreferencia validada.',e);
  }
- $('show-slope').disabled=false;
- displaySlope();
 }
 function clearSlope(){
- if(slopeLayer){map.removeLayer(slopeLayer);slopeLayer=null;}
  for(const layer of slopeImages.values())map.removeLayer(layer);
  slopeImages.clear();
 }
 function displaySlope(){
- if(!$('show-slope').checked){clearSlope();return;}
- if(slopeMode==='local'&&slopeManifest){
-  if(slopeLayer){map.removeLayer(slopeLayer);slopeLayer=null;}
-  const wanted=new Set();
-  for(const tile of slopeManifest.tiles){
-   const b=slopeBounds(tile);
-   if(!map.getBounds().intersects(b))continue;
-   wanted.add(tile.file);
-   if(!slopeImages.has(tile.file)){
-    const layer=L.imageOverlay('datos/pendiente/'+tile.file,b,
-       {pane:'pendiente',opacity:alpha,interactive:false,alt:'Clasificación de pendiente ICV'}).addTo(map);
-    slopeImages.set(tile.file,layer);
-   }
-  }
-  for(const [name,layer] of slopeImages){
-   if(!wanted.has(name)){map.removeLayer(layer);slopeImages.delete(name);}
-  }
- }else if(slopeMode==='icv'){
-  for(const layer of slopeImages.values())map.removeLayer(layer);slopeImages.clear();
-  if(!slopeLayer){
-   slopeLayer=new SlopeFallback('',{
-    pane:'pendiente',tileSize:256,opacity:alpha,maxZoom:19,
-    attribution:'© Institut Cartogràfic Valencià · pendientes 2018'
+ if(!$('show-slope').checked||!slopeManifest){clearSlope();return;}
+ const visible=new Set();
+ for(const tile of slopeManifest.tiles){
+  const bounds=slopeBounds(tile);
+  if(!bounds.isValid()||!map.getBounds().intersects(bounds))continue;
+  visible.add(tile.file);
+  if(!slopeImages.has(tile.file)){
+   const layer=L.imageOverlay('datos/pendiente/'+tile.file,bounds,{
+     pane:'pendiente',opacity:alpha,interactive:false,alt:'Pendiente ICV 2018'
    }).addTo(map);
-   let errors=0;
-   slopeLayer.on('tileerror',()=>{
-    if(++errors===3)status('No se han cargado algunas teselas de pendiente del ICV. Revisa la disponibilidad del servicio.');
-   });
+   layer.on('error',()=>status('Error cargando tesela de pendiente '+tile.file));
+   slopeImages.set(tile.file,layer);
   }
+ }
+ for(const [name,layer] of slopeImages){
+  if(!visible.has(name)){map.removeLayer(layer);slopeImages.delete(name);}
  }
 }
 function updateSlope(){displaySlope();drawLegend();}
@@ -237,7 +237,6 @@ $('opacity').addEventListener('input',()=>{
  alpha=Number($('opacity').value)/100;$('opacity-value').textContent=$('opacity').value+' %';
  for(const image of fuelImages.values())image.setOpacity(alpha);
  for(const image of slopeImages.values())image.setOpacity(alpha);
- if(slopeLayer)slopeLayer.setOpacity(alpha);
 });
 $('download-all').addEventListener('click',()=>download(points,'hotspots_'+$('period').value+'.kml'));
 $('download-selected').addEventListener('click',()=>download(selected,'hotspots_seleccion_'+$('period').value+'.kml'));
