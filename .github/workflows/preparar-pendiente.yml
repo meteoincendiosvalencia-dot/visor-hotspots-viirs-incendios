@@ -1,10 +1,6 @@
 name: Publicar pendiente ICV 2018 (ejecución puntual)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/preparar-pendiente.yml
   workflow_dispatch:
 
 permissions:

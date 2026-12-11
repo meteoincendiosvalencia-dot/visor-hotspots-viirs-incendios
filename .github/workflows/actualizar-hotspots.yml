@@ -2,9 +2,6 @@ name: VIIRS · NASA FIRMS · actualización de puntos calientes
 
 on:
   workflow_dispatch:
-  schedule:
-    # Comprobación cada hora, minuto 17 UTC. Solo activa si FIRMS_ACTIVO=1.
-    - cron: '17 * * * *'
 
 permissions:
   contents: write
@@ -15,9 +12,8 @@ concurrency:
 
 jobs:
   actualizar:
-    # La programación NO consume un runner hasta que el usuario habilite la variable.
-    # El lanzamiento manual permite verificar la clave antes de activar la programación.
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.FIRMS_ACTIVO == '1')
+    # Solo se ejecuta cuando el propietario pulsa Run workflow en GitHub.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

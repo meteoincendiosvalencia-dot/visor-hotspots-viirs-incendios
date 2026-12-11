@@ -33,13 +33,16 @@
 <span id="opacity-value" class="tiny">75 %</span>
 <hr>
 <div class="button-grid">
-<button id="reload" type="button">Recargar visualización</button>
+<button id="reload" type="button">Cargar última captura</button>
 <button id="download-all" type="button">Descargar KML</button>
 <button id="select-area" type="button">Seleccionar área</button>
 <button id="download-selected" type="button" disabled>KML selección</button>
 </div>
 <p class="tiny" id="selection-info">Selecciona un área marcando dos esquinas sobre el mapa.</p>
-<p class="tiny"><a href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-hotspots.yml" target="_blank" rel="noopener noreferrer">Actualizar datos VIIRS</a> (inicia la captura en GitHub).</p>
+<div class="manual-update" aria-label="Actualización manual de NASA FIRMS">
+<a class="action-link" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-hotspots.yml" target="_blank" rel="noopener noreferrer">Actualizar datos VIIRS · Ejecutar script</a>
+<p class="tiny">Se abre GitHub Actions. Inicia sesión y pulsa <strong>Run workflow</strong> en la rama <strong>main</strong>. Cuando termine en verde, vuelve al visor y pulsa <strong>Cargar última captura</strong>. No se hacen consultas periódicas.</p>
+</div>
 <p id="status" role="status" class="status">Comprobando datos publicados...</p>
 </aside>
 </main>
