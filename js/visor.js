@@ -56,7 +56,8 @@ function resetSelection(){
  selected=[];$('download-selected').disabled=true;
  if(rectangle){map.removeLayer(rectangle);rectangle=null;}
  firstCorner=null;selectMode=false;$('select-area').textContent='Seleccionar área';
- $('selection-info').textContent='Selecciona un área marcando dos esquinas sobre el mapa.';
+ $('selection-info').textContent='';
+ $('selection-info').hidden=true;
 }
 async function loadHotspots(){
  const seq=++fetchSeq,period=$('period').value;status('Cargando puntos calientes '+period+'...');
@@ -273,15 +274,12 @@ function updatePolygonStatistics(){
   $('perimeter-hotspots').textContent=count===null?'Sin datos':String(count);
   $('perimeter-points-label').textContent='Detecciones VIIRS incluidas · '+$('period').selectedOptions[0].text;
  }
+ $('perimeter-instructions').hidden=!polygonDrawing;
  if(polygonDrawing){
   $('perimeter-instructions').textContent=
-   n<3?'Marca sobre el mapa al menos tres vértices. Marcados: '+n+'.':
-   valid?'Vértices: '+n+'. Pulsa «Cerrar polígono» para guardar el contorno. Puedes mover los vértices.':
-         'Los lados se cruzan o el área es inválida. Arrastra un vértice o deshaz el último.';
- }else if(polygonClosed){
-  $('perimeter-instructions').textContent=valid?
-   'Perímetro cerrado. Arrastra los puntos blancos con borde rojo para corregirlo.':
-   'El polígono no es válido. Ajusta sus vértices para corregir el cruce.';
+   n<3?'Marca 3 vértices como mínimo · '+n+'/3':
+   valid?'Vértices: '+n+' · Cierra el polígono':
+         'Hay lados cruzados · corrige los vértices';
  }
 }
 function redrawManualPolygon(){
@@ -315,7 +313,8 @@ function polygonAddVertex(latlng){
   if(polygonClosed&&!polygonIsValid()){
    marker.setLatLng(lastGood);polygonVertices[i]=lastGood;
    redrawManualPolygon();
-   $('perimeter-instructions').textContent='El movimiento producía un polígono cruzado y se ha deshecho.';
+   $('perimeter-instructions').textContent='Movimiento inválido; vértice restaurado';
+   $('perimeter-instructions').hidden=false;
   }
  });
  polygonMarkers.push(marker);
@@ -329,7 +328,8 @@ function polygonClear(){
  map.getContainer().classList.remove('perimeter-drawing');
  $('select-area').disabled=false;
  $('draw-perimeter').textContent='Dibujar polígono';
- $('perimeter-instructions').textContent='Activa el dibujo y marca sobre el mapa cada vértice (mínimo tres).';
+ $('perimeter-instructions').textContent='';
+ $('perimeter-instructions').hidden=true;
  updatePolygonStatistics();
 }
 function polygonStart(){
@@ -414,12 +414,13 @@ updatePolygonStatistics();
 map.on('click',e=>{
  if(polygonDrawing){polygonAddVertex(e.latlng);return;}
  if(!selectMode)return;
- if(!firstCorner){firstCorner=e.latlng;$('selection-info').textContent='Marca la esquina opuesta.';return;}
+ if(!firstCorner){firstCorner=e.latlng;$('selection-info').textContent='Marca la segunda esquina';return;}
  const bounds=L.latLngBounds(firstCorner,e.latlng);
  rectangle=L.rectangle(bounds,{color:'#1675a6',weight:2,fillOpacity:.07}).addTo(map);
  selected=points.filter(f=>f.geometry?.type==='Point'&&bounds.contains([f.geometry.coordinates[1],f.geometry.coordinates[0]]));
  $('download-selected').disabled=selected.length===0;
- $('selection-info').textContent=selected.length+' puntos seleccionados para descargar en KML.';
+ $('selection-info').textContent=selected.length+' puntos seleccionados';
+ $('selection-info').hidden=false;
  selectMode=false;firstCorner=null;$('select-area').textContent='Seleccionar área';
 });
 map.on('moveend',()=>{displayFuel();displaySlope();});
@@ -441,7 +442,8 @@ $('download-selected').addEventListener('click',()=>download(selected,'hotspots_
 $('select-area').addEventListener('click',()=>{
  if(selectMode){resetSelection();return;}
  resetSelection();selectMode=true;$('select-area').textContent='Cancelar selección';
- $('selection-info').textContent='Pulsa sobre la primera esquina del área.';
+ $('selection-info').textContent='Marca dos esquinas';
+ $('selection-info').hidden=false;
 });
 async function loadBoundary(){
  try{

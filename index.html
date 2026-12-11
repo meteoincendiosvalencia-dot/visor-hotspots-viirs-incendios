@@ -24,7 +24,7 @@
 </select>
 <label class="check"><input id="show-hotspots" type="checkbox" checked> Puntos calientes VIIRS</label>
 <label class="check"><input id="show-fuel" type="checkbox"> Modelos de combustible Scott-Burgan</label>
-<label class="check"><input id="show-slope" type="checkbox" disabled> Pendiente ICV 2018 <small id="slope-note">(validando la georreferenciación)</small></label>
+<label class="check"><input id="show-slope" type="checkbox" disabled> Pendiente ICV 2018 <small id="slope-note" class="visually-hidden">(validando la georreferenciación)</small></label>
 <label class="control-label" for="basemap">Mapa base</label>
 <select id="basemap"><option value="osm">OpenStreetMap</option>
 <option value="imagery">Satélite Esri</option><option value="terrain">Relieve Esri</option></select>
@@ -38,17 +38,17 @@
 <button id="select-area" type="button">Seleccionar área</button>
 <button id="download-selected" type="button" disabled>KML selección</button>
 </div>
-<p class="tiny" id="selection-info">Selecciona un área marcando dos esquinas sobre el mapa.</p>
+<p class="tiny" id="selection-info" role="status" hidden></p>
 <section class="perimeter-tool" aria-labelledby="perimeter-heading">
-<h3 id="perimeter-heading">Delimitar superficie estimada</h3>
-<p class="tiny">Dibuja manualmente el contorno sobre el mapa. El cálculo es planimétrico y <strong>no representa una superficie quemada verificada</strong>.</p>
+<h3 id="perimeter-heading" title="Estimación manual planimétrica. No equivale a superficie quemada confirmada.">Delimitar superficie estimada</h3>
+
 <div class="button-grid perimeter-buttons">
 <button id="draw-perimeter" type="button">Dibujar polígono</button>
 <button id="close-perimeter" type="button" disabled>Cerrar polígono</button>
 <button id="undo-perimeter" type="button" disabled>Deshacer vértice</button>
 <button id="clear-perimeter" type="button" disabled>Borrar perímetro</button>
 </div>
-<p class="tiny perimeter-instructions" id="perimeter-instructions" role="status">Activa el dibujo y pulsa sobre el mapa para marcar cada vértice (mínimo tres).</p>
+<p class="tiny perimeter-instructions" id="perimeter-instructions" role="status" hidden></p>
 <div class="perimeter-metrics" id="perimeter-metrics" hidden>
 <div class="perimeter-metric"><span id="perimeter-area-label">Superficie aproximada</span><strong id="perimeter-hectares">—</strong></div>
 <div class="perimeter-metric"><span>Superficie (km²)</span><strong id="perimeter-km2">—</strong></div>
@@ -59,12 +59,12 @@
 <button id="export-perimeter-geojson" type="button" disabled>Exportar GeoJSON</button>
 <button id="export-perimeter-kml" type="button" disabled>Exportar KML</button>
 </div>
-<p class="tiny">Puedes arrastrar los vértices para ajustar el contorno. Los puntos VIIRS son detecciones térmicas de resolución limitada, <strong>no un perímetro del incendio</strong>.</p>
+
 </section>
 
 <div class="manual-update" aria-label="Actualización manual de NASA FIRMS">
 <a class="action-link" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-hotspots.yml" target="_blank" rel="noopener noreferrer">Actualizar datos VIIRS · Ejecutar script</a>
-<p class="tiny">Se abre GitHub Actions. Inicia sesión y pulsa <strong>Run workflow</strong> en la rama <strong>main</strong>. Cuando termine en verde, vuelve al visor y pulsa <strong>Cargar última captura</strong>. No se hacen consultas periódicas.</p>
+
 </div>
 <p id="status" role="status" class="status">Comprobando datos publicados...</p>
 </aside>

@@ -34,3 +34,12 @@ select,button{font:inherit;border:1px solid #c5d3dd;background:#f7fafb;border-ra
 .perimeter-vertex{width:18px;height:18px;background:#fff;border:3px solid #bc332c;border-radius:50%;box-shadow:0 1px 5px #142b3466;cursor:move}
 .perimeter-vertex:hover{background:#ffdf88}
 @media (max-width:760px){.perimeter-tool{padding:9px 7px}.perimeter-metric strong{font-size:13px}.perimeter-tool .button-grid{grid-template-columns:1fr}}
+
+/* Panel compacto: sin explicaciones persistentes en tipografía reducida. */
+#selection-info[hidden],#perimeter-instructions[hidden]{display:none}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.manual-update{padding:7px;margin:9px 0 3px}
+.perimeter-tool{padding:9px 10px 5px;margin-top:10px}
+.perimeter-tool .perimeter-buttons{margin:7px 0}
+.perimeter-tool .perimeter-downloads{margin:8px 0 4px}
+.perimeter-instructions{min-height:0;margin:5px 0}
