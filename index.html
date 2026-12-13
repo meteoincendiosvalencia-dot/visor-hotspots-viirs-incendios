@@ -63,7 +63,8 @@
 </section>
 
 <div class="manual-update" aria-label="Actualización manual de NASA FIRMS">
-<a class="action-link" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-hotspots.yml" target="_blank" rel="noopener noreferrer">Actualizar datos VIIRS · Ejecutar script</a>
+<button id="public-update-viirs" class="action-link" type="button" title="Solicitar una captura puntual NASA FIRMS">Actualizar datos VIIRS</button>
+<p id="public-update-viirs-status" role="status" hidden></p>
 
 </div>
 <p id="status" role="status" class="status">Comprobando datos publicados...</p>
@@ -72,4 +73,5 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/perimetro-utils.js"></script>
 <script src="js/visor.js"></script>
+<script src="js/actualizacion-publica.js"></script>
 </body></html>

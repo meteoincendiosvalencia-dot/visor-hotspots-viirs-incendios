@@ -43,3 +43,9 @@ select,button{font:inherit;border:1px solid #c5d3dd;background:#f7fafb;border-ra
 .perimeter-tool .perimeter-buttons{margin:7px 0}
 .perimeter-tool .perimeter-downloads{margin:8px 0 4px}
 .perimeter-instructions{min-height:0;margin:5px 0}
+
+/* Botón público, sin redirección a GitHub */
+.manual-update button.action-link{width:100%;font:inherit;font-weight:650;font-size:12px;cursor:pointer}
+.manual-update button.action-link:disabled{opacity:.55;cursor:progress}
+#public-update-viirs-status[hidden]{display:none}
+#public-update-viirs-status{font-size:12px;color:#234e69;margin:7px 0 0;line-height:1.35}
