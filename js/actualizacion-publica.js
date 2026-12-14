@@ -26,7 +26,7 @@
     let payload={};
     try{payload=await response.json();}catch(_error){/* Respuesta desconocida */ }
     if(response.status===202 && payload.ok===true){
-     info.textContent='Solicitud aceptada. Los nuevos datos aparecerán cuando termine la captura. No se actualizarán periódicamente.';
+     info.textContent='Solicitud aceptada. La actualización puede tardar 2–3 minutos. Después, pulsa «Cargar última captura» para ver los nuevos datos.';
     }else if(response.status===429){
      const seconds=Number(payload.retry_after_seconds);
      info.textContent=Number.isFinite(seconds)&&seconds>0
