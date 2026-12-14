@@ -72,12 +72,8 @@ async function loadHotspots(){
   }
   if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('GeoJSON no válido');
   points=data.features;drawPoints();updatePolygonStatistics();
-  const t=Date.parse(manifest.captured_at||''),when=Number.isFinite(t)?new Date(t).toLocaleString('es-ES',{timeZone:'Europe/Madrid'}):'no disponible';
-  const last=Date.parse(manifest.last_detection_utc||'');
-  const latest=Number.isFinite(last)?new Date(last).toLocaleString('es-ES',{timeZone:'Europe/Madrid'}):'ninguna en los últimos 7 días';
-  status(points.length+' detecciones · '+$('period').selectedOptions[0].text+' · consulta NASA: '+when+
-    ' · última detección registrada: '+latest+'.'+
-    (points.length===0?' No constan detecciones publicadas en este periodo; esto no descarta incendios.':''));
+  status(points.length+' detecciones · '+$('period').selectedOptions[0].text+
+    (points.length===0?'. No constan detecciones publicadas en este periodo; esto no descarta incendios.':''));
  }catch(e){if(seq===fetchSeq){points=[];drawPoints();updatePolygonStatistics();status('No se pudieron leer las detecciones: '+e.message);}}
 }
 function fuelBounds(tile){
