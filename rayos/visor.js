@@ -11,7 +11,7 @@ const bases={
 };let base=bases.osm.addTo(map);
 map.createPane('combustible');map.getPane('combustible').style.zIndex=410;map.getPane('combustible').style.pointerEvents='none';
 map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPane('pendiente').style.pointerEvents='none';
-map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=630;map.getPane('cv-outline').style.pointerEvents='none';
+map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;map.getPane('cv-outline').style.pointerEvents='none';
 map.createPane('descargas');map.getPane('descargas').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageBands=[{max:6,label:'0–6 horas',color:'#dc2a36'},{max:24,label:'6–24 horas',color:'#ef922d'},{max:48,label:'24–48 horas',color:'#d7bd38'},{max:72,label:'48–72 horas',color:'#7a889b'},{max:Infinity,label:'Más de 72 h o sin fecha',color:'#9691a0'}];
