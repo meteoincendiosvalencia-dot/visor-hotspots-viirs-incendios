@@ -17,7 +17,7 @@
    let payload={};
    try{payload=await r.json();}catch(_error){/* Respuesta no JSON */ }
    if(r.status===202&&payload.ok===true){
-    info.textContent='Solicitud aceptada. La actualización puede tardar 2–3 minutos. Después pulsa «Cargar últimos datos». Un KMZ sin impactos no genera datos nuevos.';
+    info.textContent='Solicitud aceptada. Consulta los datos en 2–3 min.';
    }else if(r.status===429){
     const sec=Number(payload.retry_after_seconds);
     info.textContent=Number.isFinite(sec)&&sec>0
