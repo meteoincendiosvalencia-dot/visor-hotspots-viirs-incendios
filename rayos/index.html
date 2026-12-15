@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetVlc · Últimos rayos</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#142d34}*{box-sizing:border-box}
+body{margin:0}header{height:55px;display:grid;place-items:center;background:white;border-bottom:1px solid #d5e0df}h1{font-size:19px;margin:0;text-align:center}
+main{position:relative}#map{height:calc(100dvh - 55px);background:#eff3ef}
+.panel{z-index:500;position:absolute;top:12px;background:#ffffffef;border:1px solid #d9e3e1;border-radius:11px;box-shadow:0 4px 16px #13252222;padding:12px;max-height:calc(100% - 24px);overflow-y:auto}
+.controls{right:13px;width:272px}.legend{left:13px;width:268px;max-width:calc(100% - 315px)}
+h2{font-size:14px;margin:0 0 10px}h3{font-size:12px;margin:10px 0 6px}
+label{display:block;margin:8px 0 4px}select,button{font:inherit;border:1px solid #b8ccc6;border-radius:7px;background:#f4f8f6;padding:7px;width:100%}button{cursor:pointer}button:hover{background:#e5eee8}
+.check{display:flex;align-items:center;gap:8px;margin:8px 0}.check input{accent-color:#28755e}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.buttons button{font-size:12px}
+#opacity{width:100%;accent-color:#28755e}.note{font-size:11px;line-height:1.35;color:#576c67;margin:7px 0}
+#status{border-top:1px solid #dce5e1;padding-top:10px;font-size:12px;line-height:1.45}
+.legend-row{display:flex;align-items:center;gap:9px;font-size:12px;margin:5px 0}.swatch{flex:none;width:24px;height:13px;border:1px solid #b2b9ba;border-radius:2px}
+.legend details{margin-top:8px}.legend summary{cursor:pointer;font-weight:650}
+#file{display:none}.data-date{font-size:11px;color:#795523;font-weight:650}
+@media(max-width:720px){header{height:47px}h1{font-size:15px}#map{height:calc(100dvh - 47px)}.controls{width:230px;right:7px;top:7px;padding:9px}.legend{width:min(235px,calc(100vw - 245px));left:7px;top:7px;padding:8px}.panel h2{font-size:12px}.note{font-size:10px}}
+</style>
+</head>
+<body>
+<header><h1>MetVlc · Últimos rayos</h1></header>
+<main>
+<div id="map" aria-label="Mapa de descargas eléctricas de la Comunitat Valenciana"></div>
+<aside class="panel legend" aria-label="Leyenda">
+<h2>Leyenda</h2><div id="legend"></div>
+<p class="note">Ubicaciones orientativas de descargas nube-tierra detectadas por SIGIF. No permiten confirmar por sí solas la existencia de un incendio.</p>
+<details id="fuel-legend"><summary>Modelos de combustible</summary><div id="fuel-legend-rows"></div></details>
+<details id="slope-legend"><summary>Pendiente</summary><div id="slope-legend-rows"></div></details>
+</aside>
+<aside class="panel controls">
+<h2>Visor de rayos</h2>
+<label for="period">Periodo</label>
+<select id="period"><option value="24">Últimas 24 h</option><option value="48">Últimas 48 h</option><option value="72" selected>Últimas 72 h</option><option value="all">Todos los registros cargados</option></select>
+<label class="check"><input id="show-rays" type="checkbox" checked> Descargas eléctricas</label>
+<label class="check"><input id="show-fuel" type="checkbox"> Combustibles Scott-Burgan</label>
+<label class="check"><input id="show-slope" type="checkbox"> Pendiente ICV 2018</label>
+<label for="basemap">Mapa base</label>
+<select id="basemap"><option value="osm">OpenStreetMap</option><option value="imagery">Satélite Esri</option><option value="relief">Relieve Esri</option></select>
+<label for="opacity">Opacidad de capas <span id="opacity-value">80 %</span></label>
+<input id="opacity" type="range" min="15" max="100" value="80">
+<div class="buttons">
+<button id="reload" type="button">Cargar últimos datos</button>
+<button id="export" type="button">Descargar KML</button>
+<button id="upload" type="button">Importar KML/KMZ</button>
+<button id="fullscreen" type="button">Pantalla completa</button>
+</div>
+<input id="file" type="file" accept=".kml,.kmz,.geojson,.json" multiple>
+<p class="note">Fuente: SIGIF · GVA. La carga local no publica datos para otros usuarios. <a href="https://meteo.prevencionincendiosgva.es/Rayos" target="_blank" rel="noopener noreferrer">Descargar KMZ oficial</a>.</p>
+<p id="source-date" class="data-date">Sin datos publicados</p>
+<p id="status" role="status">Comprobando datos de rayos publicados…</p>
+</aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+<script src="visor.js"></script>
+</body></html>
