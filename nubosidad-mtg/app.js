@@ -87,6 +87,17 @@ function redrawCloud(){
  $('legend-description').textContent=p.desc;
  $('legend-qualification').textContent=p.qualification;
  $('official-layer-link').href=p.link;
+ const img=$('legend-img');
+ img.hidden=true;
+ img.onload=()=>{
+  if(img.naturalWidth>=12&&img.naturalHeight>=12)img.hidden=false;
+ };
+ img.onerror=()=>{img.hidden=true;};
+ const q=new URLSearchParams({
+  SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetLegendGraphic',
+  FORMAT:'image/png',LAYER:p.layer
+ });
+ img.src=WMS+'?'+q.toString();
  if(cloudLayer){map.removeLayer(cloudLayer);cloudLayer=null;}
  if(!$('show-product').checked){status('Capa meteorológica oculta.');return;}
  cloudLayer=overlayWMS(p.layer,'mtg-cloud',opacity,Date.now());
