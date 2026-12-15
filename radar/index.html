@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MetVlc · Radar y Echo Top</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{font:14px system-ui,-apple-system,Segoe UI,sans-serif;color:#142d34}*{box-sizing:border-box}
+body{margin:0}header{height:54px;background:#fff;border-bottom:1px solid #d5e0df;display:grid;place-items:center}
+h1{font-size:18px;margin:0}main{position:relative}#map{height:calc(100dvh - 54px);background:#eff3ef}
+.panel{z-index:500;position:absolute;top:12px;background:#fffffff2;border:1px solid #d9e3e1;border-radius:11px;box-shadow:0 4px 16px #13252222;padding:12px;max-height:calc(100% - 24px);overflow-y:auto}
+.controls{right:12px;width:280px}.legend{left:12px;width:235px;max-width:calc(100% - 318px)}
+h2{font-size:14px;margin:0 0 9px}label{display:block;font-weight:600;font-size:12px;margin:10px 0 4px}
+select,button{width:100%;font:inherit;border:1px solid #b8ccc6;border-radius:7px;background:#f4f8f6;padding:8px;cursor:pointer}
+button:hover{background:#e5eee8}button:disabled{opacity:.5;cursor:default}
+a{color:#17665b}input[type=range]{width:100%;accent-color:#28755e}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0}
+.note{font-size:11px;color:#526960;line-height:1.45;margin:7px 0}
+#status{border-top:1px solid #dce5e1;padding-top:9px;white-space:pre-line;font-size:12px;line-height:1.45}
+.swatch{display:inline-block;height:11px;width:26px;margin-right:7px;background:linear-gradient(to right,#ffffff,#f0e300,#ff9a2c,#d51b30,#6e2584);border:1px solid #c1ccc8;vertical-align:middle}
+#file{display:none}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+#load{background:#e7f2ef;font-weight:650}#visible{accent-color:#28755e}
+#legend-name{font-weight:650}#legend-unit{color:#50665d;font-size:12px;margin:6px 0}
+@media(max-width:720px){header{height:46px}h1{font-size:15px}#map{height:calc(100dvh - 46px)}.panel{top:7px;padding:8px}.controls{right:7px;width:224px}.legend{left:7px;width:min(155px,calc(100% - 243px))}h2{font-size:12px}.note{font-size:10px}}
+</style></head>
+<body>
+<header><h1>MetVlc · Radar de precipitación y Echo Top</h1></header>
+<main>
+<div id="map" aria-label="Radar meteorológico de la Comunitat Valenciana"></div>
+<aside class="panel legend">
+<h2>Leyenda</h2>
+<div id="legend-name">Reflectividad PPI</div>
+<p id="legend-unit">dBZ</p>
+<p class="note" id="legend-description">Ecos en el barrido inferior del radar.</p>
+<p class="note">Se conserva el color del GeoTIFF de AEMET. Los intervalos exactos dependen de la escala del archivo.</p>
+</aside>
+<aside class="panel controls">
+<h2>Radar Valencia-Cullera</h2>
+<label for="product">Producto radar</label>
+<select id="product">
+<option value="ppi">Reflectividad · PPI (dBZ)</option>
+<option value="echotop">Echo Top · 12 dBZ (km)</option>
+<option value="acc1">Precipitación acumulada · 1 h (mm)</option>
+<option value="acc6">Precipitación acumulada · 6 h (mm)</option>
+</select>
+<div class="row"><label for="visible">Mostrar capa</label><input id="visible" type="checkbox" checked></div>
+<label for="opacity">Opacidad · <span id="opacity-value">75 %</span></label>
+<input id="opacity" type="range" min="10" max="100" value="75" step="5">
+<label for="basemap">Mapa base</label>
+<select id="basemap"><option value="osm">OpenStreetMap</option><option value="sat">Satélite Esri</option><option value="rel">Relieve Esri</option></select>
+<div class="buttons">
+<button id="load">Cargar GeoTIFF</button><button id="fit">Ver Comunitat</button>
+</div>
+<input id="file" type="file" accept=".tif,.tiff,.geotiff,image/tiff">
+<p class="note"><a href="https://www.aemet.es/es/eltiempo/observacion/radar?p=CLL&w=1" target="_blank" rel="noopener noreferrer">Descargar productos oficiales AEMET</a></p>
+<p class="note">Selecciona un producto y carga su GeoTIFF. No existe aún descarga automática desde este visor.</p>
+<p id="status" role="status">Sin GeoTIFF cargado. Solo se muestra el mapa base.</p>
+</aside></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.0.7/dist-browser/geotiff.js"></script>
+<script src="app.js"></script>
+</body></html>
