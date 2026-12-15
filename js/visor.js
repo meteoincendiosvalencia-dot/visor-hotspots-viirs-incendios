@@ -11,7 +11,7 @@ let activeBase=baseMaps.osm.addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 map.createPane('combustible');map.getPane('combustible').style.zIndex=410;map.getPane('combustible').style.pointerEvents='none';
 map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPane('pendiente').style.pointerEvents='none';
-map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=630;map.getPane('cv-outline').style.pointerEvents='none';
+map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;map.getPane('cv-outline').style.pointerEvents='none';
 map.createPane('rayos');map.getPane('rayos').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageLegend=[['0–6 horas','#e7282a'],['6–24 horas','#f58b20'],['24–48 horas','#e8c43c'],['48–72 horas','#698ba4'],['72 horas–7 días','#80748c']];
