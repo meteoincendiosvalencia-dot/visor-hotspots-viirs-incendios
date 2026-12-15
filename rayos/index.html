@@ -32,7 +32,7 @@ label{display:block;margin:8px 0 4px}select,button{font:inherit;border:1px solid
 <div id="map" aria-label="Mapa de descargas eléctricas de la Comunitat Valenciana"></div>
 <aside class="panel legend" aria-label="Leyenda">
 <h2>Leyenda</h2><div id="legend"></div>
-<p class="note">Ubicaciones orientativas de descargas nube-tierra detectadas por SIGIF. No permiten confirmar por sí solas la existencia de un incendio.</p>
+
 <details id="fuel-legend"><summary>Modelos de combustible</summary><div id="fuel-legend-rows"></div></details>
 <details id="slope-legend"><summary>Pendiente</summary><div id="slope-legend-rows"></div></details>
 </aside>
@@ -56,12 +56,12 @@ label{display:block;margin:8px 0 4px}select,button{font:inherit;border:1px solid
 </div>
 <button type="button" id="public-update-rayos" title="Solicitar una descarga manual de impactos SIGIF">Actualizar datos de rayos</button>
 <p id="public-update-rayos-status" role="status" hidden></p>
-<p class="note">Fuente: SIGIF · GVA. La actualización puede tardar 2–3 minutos. Si el KMZ no contiene impactos, se conservan los datos publicados.</p>
+<p class="note">Fuente: SIGIF · GVA</p>
 <a class="sigif-download" href="https://prevencionincendiosgva.es/Meteorologia/GetRayos24hKML" target="_blank" rel="noopener noreferrer">Descargar KMZ oficial · 24 h</a>
 <input id="file" type="file" accept=".kml,.kmz,.geojson,.json" multiple>
-<p class="note">1. Descarga el KMZ del SIGIF. 2. Pulsa «Importar KML/KMZ». Si no contiene impactos, el visor lo indicará. Fuente: SIGIF · GVA. La importación es local y no publica datos para otros usuarios.</p>
+
 <p id="source-date" class="data-date">Sin datos publicados</p>
-<p id="status" role="status">Comprobando datos de rayos publicados…</p>
+<p id="status" role="status">Cargando datos…</p>
 </aside>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
