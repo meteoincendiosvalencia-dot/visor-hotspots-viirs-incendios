@@ -22,7 +22,7 @@ const PRODUCTS={
   layer:'mtg_fd:rgb_geocolour',
   label:'GeoColour · MTG',
   desc:'Representación visual de la nubosidad y la superficie.',
-  qualification:'Composición visual, no un producto cuantitativo de altura o temperatura.',
+  qualification:'Composición visual, no un producto cuantitativo de altura o temperatura. Incluye el componente NASA Black Marble.',
   link:'https://view.eumetsat.int/productviewer/productDetails/mtg_fd%3Argb_geocolour'
  },
  'cth-msg':{
@@ -61,7 +61,7 @@ function overlayWMS(name,pane,alpha,sourceStamp) {
   pane,
   opacity:alpha,
   maxZoom:19,
-  attribution:'Datos e imágenes © EUMETSAT · EUMETView'
+  attribution:'Datos e imágenes © EUMETSAT · EUMETView'+(name==='mtg_fd:rgb_geocolour'?' · NASA Black Marble':'')
  });
 }
 function layerStatus(layer,id,sequence){
@@ -95,6 +95,7 @@ function redrawCloud(){
  status('Solicitando imágenes WMS a EUMETView…');
 }
 function redrawLightning(){
+ $('li-note').hidden=!$('show-lightning').checked;
  if(lightningLayer){map.removeLayer(lightningLayer);lightningLayer=null;}
  if(!$('show-lightning').checked)return;
  lightningLayer=overlayWMS('mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10),Date.now());
