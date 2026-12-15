@@ -11,11 +11,12 @@ const bases={
 };let base=bases.osm.addTo(map);
 map.createPane('combustible');map.getPane('combustible').style.zIndex=410;map.getPane('combustible').style.pointerEvents='none';
 map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPane('pendiente').style.pointerEvents='none';
+map.createPane('ndmi');map.getPane('ndmi').style.zIndex=430;map.getPane('ndmi').style.pointerEvents='none';
 map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;map.getPane('cv-outline').style.pointerEvents='none';
 map.createPane('descargas');map.getPane('descargas').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageBands=[{max:6,label:'0–6 horas',color:'#dc2a36'},{max:24,label:'6–24 horas',color:'#ef922d'},{max:48,label:'24–48 horas',color:'#d7bd38'},{max:72,label:'48–72 horas',color:'#7a889b'},{max:Infinity,label:'Más de 72 h o sin fecha',color:'#9691a0'}];
-let points=[],published=[],capture=null,fuel=null,slope=null;
+let points=[],published=[],capture=null,fuel=null,slope=null,ndmiOverlay=null,ndmiRequestId=0;
 let fuelLayers=new Map(),slopeLayers=new Map(),alpha=.8;
 const status=s=>$('status').textContent=s;
 const fmt=date=>new Date(date).toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'});
@@ -136,6 +137,48 @@ async function toggleSlope(){
   rows(slope.legend,$('slope-legend-rows'));renderOverlays();
  }catch(e){$('show-slope').checked=false;status('No se pudo cargar pendiente: '+e.message);}
 }
+// NDMI compartido con el visor de vegetación. No se generan archivos duplicados.
+async function toggleNDMI(){
+ const seq=++ndmiRequestId;
+ if(ndmiOverlay){map.removeLayer(ndmiOverlay);ndmiOverlay=null;}
+ $('ndmi-legend').hidden=true;
+ if(!$('show-ndmi').checked)return;
+ try{
+  const path=HOST+'assets/indices/ndmi/';
+  const m=await getJSON(path+'manifest.json');
+  if(seq!==ndmiRequestId||!$('show-ndmi').checked)return;
+  if(m?.id!=='ndmi'||m.status!=='published'||
+     !Array.isArray(m.bounds_wgs84)||m.bounds_wgs84.length!==4||
+     !m.bounds_wgs84.every(Number.isFinite)||
+     !Array.isArray(m.legend)||!m.legend.length||
+     !/^[a-z0-9._-]+\.png$/i.test(m.image||''))
+   throw Error('Datos NDMI no disponibles');
+  const [west,south,east,north]=m.bounds_wgs84;
+  if(west>=east||south>=north)throw Error('Extensión NDMI incorrecta');
+  const imageURL=path+m.image+'?v='+encodeURIComponent(m.generated_utc||m.data_date||'1');
+  const overlay=L.imageOverlay(imageURL,[[south,west],[north,east]],{
+   pane:'ndmi',opacity:alpha,interactive:false,alt:m.label||'NDMI Sentinel-2'
+  });
+  overlay.on('error',()=>{
+   if(seq!==ndmiRequestId)return;
+   $('show-ndmi').checked=false;
+   $('ndmi-legend').hidden=true;
+   if(map.hasLayer(overlay))map.removeLayer(overlay);
+   if(ndmiOverlay===overlay)ndmiOverlay=null;
+   status('No se pudo cargar la imagen NDMI.');
+  });
+  if(seq!==ndmiRequestId||!$('show-ndmi').checked)return;
+  ndmiOverlay=overlay.addTo(map);
+  rows(m.legend,$('ndmi-legend-rows'));
+  $('ndmi-date').textContent='Sentinel-2 · Datos: '+(m.data_date||'fecha no disponible');
+  $('ndmi-legend').hidden=false;
+ }catch(e){
+  if(seq!==ndmiRequestId)return;
+  $('show-ndmi').checked=false;
+  $('ndmi-legend').hidden=true;
+  status('No se pudo cargar NDMI: '+e.message);
+ }
+}
 async function loadPublished(){
  try{
   const [m,d]=await Promise.all([
@@ -242,12 +285,14 @@ $('period').addEventListener('change',redraw);
 $('show-rays').addEventListener('change',redraw);
 $('show-fuel').addEventListener('change',toggleFuel);
 $('show-slope').addEventListener('change',toggleSlope);
+$('show-ndmi').addEventListener('change',toggleNDMI);
 $('basemap').addEventListener('change',e=>{
  map.removeLayer(base);base=bases[e.target.value].addTo(map);
 });
 $('opacity').addEventListener('input',e=>{
  alpha=Number(e.target.value)/100;$('opacity-value').textContent=e.target.value+' %';
  for(const m of [fuelLayers,slopeLayers])for(const x of m.values())x.setOpacity(alpha);
+ if(ndmiOverlay)ndmiOverlay.setOpacity(alpha);
 });
 $('reload').addEventListener('click',loadPublished);
 $('export').addEventListener('click',exportKML);
