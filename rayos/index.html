@@ -18,7 +18,11 @@ label{display:block;margin:8px 0 4px}select,button{font:inherit;border:1px solid
 #status{border-top:1px solid #dce5e1;padding-top:10px;font-size:12px;line-height:1.45}
 .legend-row{display:flex;align-items:center;gap:9px;font-size:12px;margin:5px 0}.swatch{flex:none;width:24px;height:13px;border:1px solid #b2b9ba;border-radius:2px}
 .legend details{margin-top:8px}.legend summary{cursor:pointer;font-weight:650}
-#file{display:none}.data-date{font-size:11px;color:#795523;font-weight:650}.sigif-download{display:block;width:100%;margin-top:8px;padding:8px;text-align:center;text-decoration:none;border:1px solid #b8ccc6;background:#e8f4ef;border-radius:7px;color:#154e42;font-weight:650}.sigif-download:hover{background:#d7eae1}
+#file{display:none}.data-date{font-size:11px;color:#795523;font-weight:650}
+#public-update-rayos{background:#e8f4ef;border-color:#94bdae;font-weight:650}
+#public-update-rayos:disabled{opacity:.55;cursor:progress}
+#public-update-rayos-status{font-size:11px;color:#285d52;line-height:1.45;margin:5px 0}
+#public-update-rayos-status[hidden]{display:none}.sigif-download{display:block;width:100%;margin-top:8px;padding:8px;text-align:center;text-decoration:none;border:1px solid #b8ccc6;background:#e8f4ef;border-radius:7px;color:#154e42;font-weight:650}.sigif-download:hover{background:#d7eae1}
 @media(max-width:720px){header{height:47px}h1{font-size:15px}#map{height:calc(100dvh - 47px)}.controls{width:230px;right:7px;top:7px;padding:9px}.legend{width:min(235px,calc(100vw - 245px));left:7px;top:7px;padding:8px}.panel h2{font-size:12px}.note{font-size:10px}}
 </style>
 </head>
@@ -50,6 +54,9 @@ label{display:block;margin:8px 0 4px}select,button{font:inherit;border:1px solid
 <button id="fullscreen" type="button">Pantalla completa</button>
 <button id="geojson" type="button">Guardar GeoJSON</button>
 </div>
+<button type="button" id="public-update-rayos" title="Solicitar una descarga manual de impactos SIGIF">Actualizar datos de rayos</button>
+<p id="public-update-rayos-status" role="status" hidden></p>
+<p class="note">Fuente: SIGIF · GVA. La actualización puede tardar 2–3 minutos. Si el KMZ no contiene impactos, se conservan los datos publicados.</p>
 <a class="sigif-download" href="https://prevencionincendiosgva.es/Meteorologia/GetRayos24hKML" target="_blank" rel="noopener noreferrer">Descargar KMZ oficial · 24 h</a>
 <input id="file" type="file" accept=".kml,.kmz,.geojson,.json" multiple>
 <p class="note">1. Descarga el KMZ del SIGIF. 2. Pulsa «Importar KML/KMZ». Si no contiene impactos, el visor lo indicará. Fuente: SIGIF · GVA. La importación es local y no publica datos para otros usuarios.</p>
@@ -60,4 +67,5 @@ label{display:block;margin:8px 0 4px}select,button{font:inherit;border:1px solid
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
 <script src="visor.js"></script>
+<script src="actualizacion-publica.js"></script>
 </body></html>
