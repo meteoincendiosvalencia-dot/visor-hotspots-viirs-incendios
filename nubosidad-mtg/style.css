@@ -34,3 +34,4 @@ h2{font-size:12px}.legend p,.legend a{font-size:10px}
 .coords{left:7px;bottom:8px;font-size:10px}
 .checkrow label{font-size:11px}
 }
+#legend-img{max-width:100%;height:auto;margin:8px 0 4px;display:block;border-radius:4px}#legend-img[hidden]{display:none}
