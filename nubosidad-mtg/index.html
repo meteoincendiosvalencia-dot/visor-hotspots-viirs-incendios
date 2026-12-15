@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetVlc · Nubosidad MTG | EUMETSAT</title>
+<meta name="description" content="Visor MetVlc de composiciones nubosas MTG de EUMETSAT: Cloud Type, Cloud Phase y comparativa de altura nubosa MSG.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Nubosidad MTG <span>· EUMETSAT</span></h1></header>
+<main>
+<div id="map" aria-label="Mapa de la Comunitat Valenciana y productos nubosos de EUMETSAT"></div>
+<aside class="panel legend" aria-label="Información de la capa">
+<h2 id="legend-title">Tipo de nube · MTG RGB</h2>
+<p id="legend-description">Composición RGB de tipo de nube; no es una clasificación numérica del producto 0680.</p>
+<div class="data-source">Fuente: <strong>EUMETSAT · EUMETView</strong></div>
+<p class="small" id="legend-qualification">Colores según la composición oficial; consulta la guía del producto para interpretarlos.</p>
+<a id="official-layer-link" href="https://view.eumetsat.int/productviewer/productDetails/mtg_fd%3Argb_cloudtype" target="_blank" rel="noopener noreferrer">Ver producto oficial</a>
+</aside>
+<aside class="panel controls">
+<h2>Visor de nubosidad</h2>
+<label for="product">Capa meteorológica</label>
+<select id="product">
+<option value="cloudtype">Tipo de nube RGB · MTG</option>
+<option value="cloudphase">Fase nubosa RGB · MTG</option>
+<option value="geocolour">GeoColour · MTG</option>
+<option value="cth-msg">Altura del techo nuboso · MSG</option>
+<option value="ctth-mtg" disabled>Altura CTTH · MTG (integración pendiente)</option>
+</select>
+<div class="checkrow"><label for="show-product">Mostrar capa</label><input id="show-product" type="checkbox" checked></div>
+<div class="checkrow"><label for="show-lightning">Rayos LI · MTG</label><input id="show-lightning" type="checkbox"></div>
+<label for="basemap">Mapa base</label>
+<select id="basemap">
+<option value="osm">OpenStreetMap</option>
+<option value="sat">Satélite Esri</option>
+<option value="rel">Relieve Esri</option>
+</select>
+<label for="opacity">Opacidad · <span id="opacity-value">85 %</span></label>
+<input id="opacity" type="range" min="15" max="100" step="5" value="85">
+<div class="buttons">
+<button id="refresh" type="button" title="Solicitar de nuevo las imágenes disponibles en EUMETView">Actualizar vista</button>
+<button id="recenter" type="button">Centrar CV</button>
+</div>
+<p id="status" role="status">Conectando con EUMETView…</p>
+<p class="small">El visor consulta imágenes WMS directamente. <strong>La hora del fotograma no se verifica</strong>; actualizar la vista no inicia un GitHub Action.</p>
+<details class="sources">
+<summary>Productos y datos originales</summary>
+<a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0680" target="_blank" rel="noopener noreferrer">0680 · Cloud Type MTG (NetCDF)</a>
+<a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0681" target="_blank" rel="noopener noreferrer">0681 · Cloud Top Height MTG (NetCDF)</a>
+<a href="https://view.eumetsat.int/" target="_blank" rel="noopener noreferrer">EUMETView oficial</a>
+<p class="small">Los datos numéricos CT/CTTH requieren un procesamiento independiente. La capa MSG es solo comparativa, no reemplaza MTG 0681.</p>
+</details>
+</aside>
+<div id="coords" class="coords" aria-live="polite">Pulsa sobre el mapa para consultar coordenadas.</div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
