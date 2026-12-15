@@ -144,7 +144,11 @@ async function loadPublished(){
   if(d?.type!=='FeatureCollection'||!Array.isArray(d.features))throw Error('GeoJSON incorrecto');
   published=unique(d.features);points=published.slice();capture=m.captured_at||null;
   $('source-date').textContent=capture?'Fuente SIGIF · captura '+fmt(capture):'Fuente SIGIF · sin captura válida publicada';
-  redraw();
+  if(m.status!=='published'){
+   points=[];
+   dots.clearLayers();
+   status('Pendiente de importar datos reales de SIGIF: no hay rayos oficiales publicados en este visor.');
+  }else redraw();
  }catch(e){points=[];capture=null;redraw();status('No hay datos SIGIF publicados para el visor. Descarga un KML/KMZ oficial e impórtalo manualmente.');}
 }
 function normalizeDate(s){
