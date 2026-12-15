@@ -61,7 +61,21 @@ jobs:
             git pull --rebase
             git push origin HEAD:main
           fi
-      - name: Aviso de publicación
+      - name: Solicitar publicación de Pages (solo si cambió el GeoJSON)
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          echo "La actualización de archivos se ha guardado en main."
-          echo "Si GitHub Pages no publica cambios hechos con GITHUB_TOKEN, lanzar un despliegue de Pages desde su configuración."
+          # Los commits realizados con GITHUB_TOKEN no disparan por sí mismos
+          # una publicación de GitHub Pages. Lanzamos el build explícitamente.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+      - name: Resumen de captura
+        env:
+          CHANGED: ${{ steps.save.outputs.changed }}
+        run: |
+          if [ "$CHANGED" = "true" ]; then
+            echo "Datos SIGIF guardados y publicación de Pages solicitada."
+          else
+            echo "Fuente SIGIF válida sin cambios para publicar."
+          fi
