@@ -167,6 +167,10 @@ function normalizeDate(s){
 function parseKML(text){
  const dom=new DOMParser().parseFromString(text,'application/xml');
  if(dom.querySelector('parsererror'))throw Error('El XML KML es inválido');
+ // SIGIF entrega un <Document> KML como raíz, incluso con cero Placemarks.
+ if(!['kml','Document','Folder'].includes(dom.documentElement?.localName)||
+    dom.documentElement?.namespaceURI!=='http://www.opengis.net/kml/2.2')
+   throw Error('El archivo no contiene un documento KML válido de SIGIF');
  const local=(el,name)=>Array.from(el.getElementsByTagName('*')).find(x=>x.localName===name);
  const placemarks=Array.from(dom.getElementsByTagName('*')).filter(x=>x.localName==='Placemark');
  const features=[];
@@ -209,8 +213,9 @@ async function importFiles(files){
  const before=points.length;
  points=unique(points.concat(added));
  redraw();
- status('Importación local finalizada: '+(points.length-before)+' registros nuevos. '+
-  'Estos datos solo están en este navegador; no se publican en GitHub.');
+ status(added.length===0
+  ?'KMZ/KML válido, sin impactos en los archivos seleccionados. Esto no confirma que la red SIGIF esté actualizada.'
+  :'Importación local finalizada: '+(points.length-before)+' registros nuevos. Estos datos solo están en este navegador; no se publican en GitHub.');
 }
 function download(name,content,type){
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));
