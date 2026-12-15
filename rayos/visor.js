@@ -144,13 +144,13 @@ async function loadPublished(){
   ]);
   if(d?.type!=='FeatureCollection'||!Array.isArray(d.features))throw Error('GeoJSON incorrecto');
   published=unique(d.features);points=published.slice();capture=m.captured_at||null;
-  $('source-date').textContent=capture?'Fuente SIGIF · captura '+fmt(capture):'Fuente SIGIF · sin captura válida publicada';
+  $('source-date').textContent=capture?'Captura: '+fmt(capture):'Sin captura publicada';
   if(m.status!=='published'){
    points=[];
    dots.clearLayers();
-   status('Pendiente de importar datos reales de SIGIF: no hay rayos oficiales publicados en este visor.');
+   status('Sin impactos publicados.');
   }else redraw();
- }catch(e){points=[];capture=null;redraw();status('No hay datos SIGIF publicados para el visor. Descarga un KML/KMZ oficial e impórtalo manualmente.');}
+ }catch(e){points=[];capture=null;redraw();status('No se pudieron cargar los datos SIGIF.');}
 }
 function normalizeDate(s){
  if(!s)return null;
@@ -215,8 +215,8 @@ async function importFiles(files){
  points=unique(points.concat(added));
  redraw();
  status(added.length===0
-  ?'KMZ/KML válido, sin impactos en los archivos seleccionados. Esto no confirma que la red SIGIF esté actualizada.'
-  :'Importación local finalizada: '+(points.length-before)+' registros nuevos. Estos datos solo están en este navegador; no se publican en GitHub.');
+  ?'KMZ/KML válido · 0 impactos. Datos de la red no verificados.'
+  :'Importación local: '+(points.length-before)+' impactos nuevos (solo este navegador).');
 }
 function download(name,content,type){
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));
