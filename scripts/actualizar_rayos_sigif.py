@@ -69,8 +69,11 @@ def datetime_utc(value):
 
 def parse_kml(content):
     root = ET.fromstring(content)
-    if root.tag.split("}")[-1] != "kml":
-        raise ValueError("Documento XML recibido no es KML")
+    # SIGIF entrega un Document KML como raíz, sin envoltorio <kml>.
+    # Es válido para la fuente; cuando no hay Placemarks hay cero impactos.
+    tag = root.tag.split("}")[-1]
+    if tag not in ("kml", "Document", "Folder") or not root.tag.startswith("{http://www.opengis.net/kml/2.2}"):
+        raise ValueError("Documento XML recibido no es KML SIGIF válido")
     features = []
     for mark in children_named(root, "Placemark"):
         pts = children_named(mark, "Point")
@@ -132,7 +135,7 @@ def main():
         collected.extend(parts)
         print(f"Fuente validada: {urllib.parse.urlsplit(url).hostname}, {len(parts)} puntos")
     if total_downloaded == 0 and not args.allow_empty:
-        raise ValueError("Fuentes sin puntos; se preserva el estado anterior hasta validar ausencia real de descargas")
+        raise ValueError("KMZ/KML oficial válido, pero sin impactos. Para publicar una captura vacía confirmada, selecciona allow_empty.")
     unique = {}
     for item in collected:
         p = item.get("properties") or {}
@@ -157,7 +160,8 @@ def main():
         "captured_at": now.isoformat().replace("+00:00", "Z"),
         "last_observation_at": latest, "n": len(items),
         "downloaded_points": total_downloaded,
-        "notes": "Importación manual oficial KML/KMZ. Ventana móvil 72 h. Sin registros ficticios. Fuentes sin fecha UTC fiable se excluyen."
+        "empty_kml_confirmed": total_downloaded == 0,
+        "notes": "Importación manual oficial KML/KMZ. Ventana móvil 72 h. Un KML sin puntos no prueba que la red de detección esté operativa. Sin registros ficticios."
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "rayos_historico.geojson").write_text(json.dumps(geo, ensure_ascii=False, separators=(",", ":"))+"\n", encoding="utf-8")
