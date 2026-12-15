@@ -240,6 +240,7 @@ $('opacity').addEventListener('input',e=>{
 });
 $('reload').addEventListener('click',loadPublished);
 $('export').addEventListener('click',exportKML);
+$('geojson').addEventListener('click',downloadGeo);
 $('upload').addEventListener('click',()=>$('file').click());
 $('file').addEventListener('change',e=>importFiles([...e.target.files]).catch(x=>status('Error de importación: '+x.message)).finally(()=>e.target.value=''));
 $('fullscreen').addEventListener('click',()=>{
