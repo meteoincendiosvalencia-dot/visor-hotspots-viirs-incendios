@@ -49,7 +49,7 @@ function showSelected(){
  }
  const current=loaded.get(id);
  status(current?
-  p.label+' cargado · '+current.name+'\nArchivo local; fecha del dato no verificada.':
+  'Archivo cargado: '+current.name+'\nProducto elegido manualmente: '+p.label+'. Tipo y fecha sin verificar.':
   'Sin archivo para '+p.label+'. Descarga el GeoTIFF AEMET y pulsa «Cargar GeoTIFF».');
 }
 function rgbaToCanvas(image,rgba){
