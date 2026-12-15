@@ -1,0 +1,66 @@
+name: SIGIF · Rayos · importar KMZ/KML (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      source_urls:
+        description: "URLs HTTPS oficiales del SIGIF (KML/KMZ), 1-7 enlaces separados por comas o saltos"
+        required: true
+        type: string
+      allow_empty:
+        description: "Autorizar archivos sin rayos tras comprobación manual"
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: sigif-import-manual
+  cancel-in-progress: false
+jobs:
+  importar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar script
+        run: python -m py_compile scripts/actualizar_rayos_sigif.py
+      - name: Importar KML/KMZ oficiales y validar registros
+        env:
+          SIGIF_URLS: ${{ inputs.source_urls }}
+          ALLOW_EMPTY: ${{ inputs.allow_empty }}
+        shell: bash
+        run: |
+          if [ "$ALLOW_EMPTY" = "true" ]; then
+            python scripts/actualizar_rayos_sigif.py --urls "$SIGIF_URLS" --allow-empty
+          else
+            python scripts/actualizar_rayos_sigif.py --urls "$SIGIF_URLS"
+          fi
+      - name: Guardar última captura validada
+        id: save
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rayos/datos
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios; no se hace commit."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git commit -m "SIGIF: importar manualmente últimas descargas de rayos"
+            git pull --rebase
+            git push origin HEAD:main
+          fi
+      - name: Aviso de publicación
+        run: |
+          echo "La actualización de archivos se ha guardado en main."
+          echo "Si GitHub Pages no publica cambios hechos con GITHUB_TOKEN, lanzar un despliegue de Pages desde su configuración."
