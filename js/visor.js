@@ -11,6 +11,7 @@ let activeBase=baseMaps.osm.addTo(map);
 L.control.scale({imperial:false}).addTo(map);
 map.createPane('combustible');map.getPane('combustible').style.zIndex=410;map.getPane('combustible').style.pointerEvents='none';
 map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPane('pendiente').style.pointerEvents='none';
+map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=630;map.getPane('cv-outline').style.pointerEvents='none';
 map.createPane('rayos');map.getPane('rayos').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageLegend=[['0–6 horas','#e7282a'],['6–24 horas','#f58b20'],['24–48 horas','#e8c43c'],['48–72 horas','#698ba4'],['72 horas–7 días','#80748c']];
@@ -444,7 +445,8 @@ $('select-area').addEventListener('click',()=>{
 async function loadBoundary(){
  try{
   const geo=await getJSON('datos/comunitat_valenciana.geojson');
-  const border=L.geoJSON(geo,{interactive:false,style:{color:'#194f79',weight:1.7,fillOpacity:0}}).addTo(map);
+  L.geoJSON(geo,{pane:'cv-outline',interactive:false,style:{color:'#ffffff',weight:5,opacity:.9,fill:false}}).addTo(map);
+  const border=L.geoJSON(geo,{pane:'cv-outline',interactive:false,style:{color:'#14557e',weight:2.5,opacity:1,fill:false}}).addTo(map);
   const bounds=border.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.03));
  }catch(e){status('No se pudo cargar límite geográfico: '+e.message);}
 }
