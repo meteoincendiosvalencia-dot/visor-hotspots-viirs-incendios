@@ -10,7 +10,7 @@ Este visor está alojado provisionalmente en \`/rayos/\` del repositorio de VIIR
 - No hay trabajos programados ni rayos de prueba. Si no existen datos, el visor lo informa.
 
 ## Fuente y estado
-La referencia oficial es [SIGIF/GVA](https://meteo.prevencionincendiosgva.es/Rayos), que ofrece KMZ diarios de los últimos siete días. La interfaz pública del SIGIF está accesible, pero no se ha podido verificar una URL de descarga directa estable desde este entorno. La última descarga comunicada por SIGIF en su propia web (consultada el 15/12/2026) es del 06/12/2026, por lo que NO se presentan registros como actuales.
+La referencia oficial es [SIGIF/GVA](https://meteo.prevencionincendiosgva.es/Rayos), que ofrece KMZ diarios de los últimos siete días. El usuario ha descargado manualmente el KMZ `kmz24_202612151005.kmz` usando `https://prevencionincendiosgva.es/Meteorologia/GetRayos24hKML` (15/12/2026). El archivo es válido: contiene un `doc.kml` con raíz `<Document xmlns="http://www.opengis.net/kml/2.2">`, seis estilos y cero `Placemark`. Se confirma que el enlace puede entregar KMZ, pero aún no se ha verificado su accesibilidad desde GitHub Actions ni la estructura de impactos de un KMZ no vacío. La última descarga comunicada por SIGIF en su propia web (consultada el 15/12/2026) es del 06/12/2026, por lo que NO se presentan registros como actuales.
 
 La capa pública se carga de \`rayos/datos/rayos_historico.geojson\` con su manifiesto \`rayos/datos/manifest_rayos.json\`. Actualmente no contiene puntos reales importados. Los archivos KML/KMZ seleccionados por un visitante se procesan solo en su navegador; **no** actualizan el repositorio ni se comparten con otros usuarios.
 
@@ -25,7 +25,7 @@ Para publicar datos compartidos, el administrador debe disponer de URLs HTTPS de
 Script: \`scripts/actualizar_rayos_sigif.py\`, sin dependencias externas de Python.
 
 ## Limitaciones importantes
-- SIGIF y su formato de descarga pueden cambiar. El workflow no se ha ejecutado todavía con KMZ reales actuales; no está verificada la descarga de extremo a extremo.
-- No se ha configurado un botón público Cloudflare para disparar este workflow porque la URL oficial de datos no está validada y las ejecuciones sin datos solo desperdiciarían recursos. Los usuarios pueden visualizar los datos publicados e importar KMZ sin cuenta GitHub.
+- SIGIF y su formato de descarga pueden cambiar. El KML adjunto en diciembre de 2026 no contenía descargas, pero validó el formato de archivo vacío. El workflow aún no se ha probado de extremo a extremo en GitHub Actions con rayos reales.
+- El visor incluye enlace directo de descarga KMZ de 24 h y botón para importarlo localmente, sin cuenta GitHub. Todavía no hay botón público Cloudflare que ejecute el workflow y publique los puntos; requiere verificar el acceso desde GitHub Actions y adaptar el Worker.
 - La coordenada de una descarga tiene incertidumbre de detección. La proximidad espacial de un rayo a un incendio no prueba su causalidad.
 - Cuando se cree un repositorio dedicado \`meteoincendiosvalencia-dot/visor-rayos-incendios\`, trasladar \`rayos/\` y ajustar las rutas a combustibles/pendiente; mantener un único lugar oficial.
