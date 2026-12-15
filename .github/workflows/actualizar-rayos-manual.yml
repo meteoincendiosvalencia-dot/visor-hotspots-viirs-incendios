@@ -3,9 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       source_urls:
-        description: "URLs HTTPS oficiales del SIGIF (KML/KMZ), 1-7 enlaces separados por comas o saltos"
+        description: "Descarga SIGIF: usa el enlace histórico o sustituye por una URL KMZ/KML oficial"
         required: true
         type: string
+        default: "https://prevencionincendiosgva.es/Meteorologia/GetRayos24hKML"
       allow_empty:
         description: "Autorizar archivos sin rayos tras comprobación manual"
         required: false
