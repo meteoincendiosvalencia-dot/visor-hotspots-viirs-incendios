@@ -135,7 +135,12 @@ def main():
         collected.extend(parts)
         print(f"Fuente validada: {urllib.parse.urlsplit(url).hostname}, {len(parts)} puntos")
     if total_downloaded == 0 and not args.allow_empty:
-        raise ValueError("KMZ/KML oficial válido, pero sin impactos. Para publicar una captura vacía confirmada, selecciona allow_empty.")
+        print(
+            "AVISO: descarga SIGIF correcta; KML/KMZ válido con 0 impactos. "
+            "No se publica una nueva captura ni se eliminan los datos anteriores. "
+            "Para confirmar y publicar una captura vacía, activa allow_empty."
+        )
+        return
     unique = {}
     for item in collected:
         p = item.get("properties") or {}
