@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "status": "pending",
+  "source": "SIGIF / GVA",
+  "source_url": "https://meteo.prevencionincendiosgva.es/Rayos",
+  "captured_at": null,
+  "last_observation_at": null,
+  "n": 0,
+  "notes": "No hay datos geolocalizados publicados. No se muestran detecciones ficticias."
+}
