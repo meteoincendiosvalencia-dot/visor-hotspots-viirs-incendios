@@ -191,6 +191,7 @@ async function importFiles(files){
  let added=[];
  for(const f of files){
   const name=f.name.toLowerCase();
+  if(f.size>15_000_000)throw Error('Archivo demasiado grande (máximo 15 MB): '+f.name);
   if(name.endsWith('.kmz')){
    if(typeof JSZip==='undefined')throw Error('No se pudo cargar el lector KMZ. Revisa la conexión.');
    const zip=await JSZip.loadAsync(await f.arrayBuffer());
