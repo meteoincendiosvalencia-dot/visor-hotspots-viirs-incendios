@@ -76,12 +76,13 @@ function getMapURL(name,view,crs,observationTime=null){
   const ne=L.CRS.EPSG3857.project(b.getNorthEast());
   coords=[sw.x,sw.y,ne.x,ne.y];
  }else{
-  coords=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+  // WMS 1.3.0 EPSG:4326: latitud, longitud (orden de ejes).
+  coords=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()];
  }
  const q=new URLSearchParams({
-  SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetMap',
+  SERVICE:'WMS',VERSION:'1.3.0',REQUEST:'GetMap',
   LAYERS:name,STYLES:'',FORMAT:'image/png',TRANSPARENT:'TRUE',
-  SRS:crs,BBOX:coords.join(','),
+  CRS:crs,BBOX:coords.join(','),
   WIDTH:String(view.width),HEIGHT:String(view.height)
  });
  if(observationTime)q.set('TIME',observationTime);
@@ -130,7 +131,8 @@ function requestWMS(which,name,pane,alpha,observationTime=null){
     // Compatibilidad si el servicio rechaza reproyección a Mercator.
     attempt('EPSG:4326');
    }else if(which==='cloud'){
-    status('Imagen WMS no disponible para esta zona. Revisa EUMETView.');
+    window.MetVlcObservation?.unverified();
+    status('EUMETView no devolvió la imagen fechada. Comprueba el servicio y la fecha disponible.');
    }else{
     console.warn('EUMETView no entregó la capa LI.');
    }
@@ -154,7 +156,7 @@ function redrawCloud(){
  };
  img.onerror=()=>{img.hidden=true;};
  const q=new URLSearchParams({
-  SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetLegendGraphic',
+  SERVICE:'WMS',VERSION:'1.3.0',REQUEST:'GetLegendGraphic',
   FORMAT:'image/png',LAYER:p.layer
  });
  img.src=WMS+'?'+q.toString();
@@ -165,9 +167,9 @@ function redrawCloud(){
  }
  selectedObservationTime=null;
  window.MetVlcObservation?.verifyPending();
- requestWMS('cloud',p.layer,'mtg-cloud',opacity);
+ clearRendering('cloud');
+ status('Comprobando la última fecha publicada…');
  window.MetVlcObservation?.refreshLayer();
- status('Cargando imagen satelital completa…');
 }
 function redrawLightning(){
  $('li-note').hidden=!$('show-lightning').checked;
@@ -186,7 +188,8 @@ function refreshOnMove(){
   viewRefreshTimer=null;
   const id=$('product').value;
   if($('show-product').checked&&PRODUCTS[id]){
-   requestWMS('cloud',PRODUCTS[id].layer,'mtg-cloud',opacity,selectedObservationTime);
+   if(selectedObservationTime)
+    requestWMS('cloud',PRODUCTS[id].layer,'mtg-cloud',opacity,selectedObservationTime);
   }
   if($('show-lightning').checked){
    requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10));
