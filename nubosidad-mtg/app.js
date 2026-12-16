@@ -48,7 +48,7 @@ map.getPane('mtg-lightning').style.pointerEvents='none';
 map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;
 map.getPane('cv-outline').style.pointerEvents='none';
 let cvBounds=null,opacity=.85,manualRefreshKey=0,viewRefreshTimer=null;
-let selectedObservationTime=null;
+let selectedObservationTime=null,selectedLightningTime=null;
 const renderState={
  cloud:{layer:null,pending:null,token:0,name:null},
  lightning:{layer:null,pending:null,token:0,name:null}
@@ -121,6 +121,8 @@ function requestWMS(which,name,pane,alpha,observationTime=null){
     if(observationTime)window.MetVlcObservation?.loaded(observationTime);
     else window.MetVlcObservation?.unverified();
     status(observationTime?'Imagen fechada cargada.':'Capa cargada.');
+   }else if(which==='lightning'&&observationTime){
+    window.MetVlcObservation?.loadedLightning(observationTime);
    }
   });
   layer.on('error',()=>{
@@ -134,6 +136,7 @@ function requestWMS(which,name,pane,alpha,observationTime=null){
     window.MetVlcObservation?.unverified();
     status('EUMETView no devolvió la imagen fechada. Comprueba el servicio y la fecha disponible.');
    }else{
+    window.MetVlcObservation?.failedLightning();
     console.warn('EUMETView no entregó la capa LI.');
    }
   });
@@ -172,9 +175,17 @@ function redrawCloud(){
  window.MetVlcObservation?.refreshLayer();
 }
 function redrawLightning(){
- $('li-note').hidden=!$('show-lightning').checked;
- if(!$('show-lightning').checked){clearRendering('lightning');return;}
- requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10));
+ const checked=$('show-lightning').checked;
+ $('li-note').hidden=!checked;
+ $('li-time').hidden=!checked;
+ selectedLightningTime=null;
+ clearRendering('lightning');
+ if(!checked){
+  window.MetVlcObservation?.hideLightning();
+  return;
+ }
+ $('li-time').textContent='Rayos LI: comprobando fecha…';
+ window.MetVlcObservation?.refreshLightning();
 }
 function refresh(){
  manualRefreshKey=Date.now();
@@ -192,7 +203,8 @@ function refreshOnMove(){
     requestWMS('cloud',PRODUCTS[id].layer,'mtg-cloud',opacity,selectedObservationTime);
   }
   if($('show-lightning').checked){
-   requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10));
+   if(selectedLightningTime)
+    requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10),selectedLightningTime);
   }
  },280);
 }
