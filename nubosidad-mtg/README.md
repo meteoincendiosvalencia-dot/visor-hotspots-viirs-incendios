@@ -38,6 +38,13 @@ La descarga y el tratamiento de estos NetCDF requieren una cadena adicional de i
 - Se utiliza EPSG:3857 para encajar en Leaflet y se reintenta con EPSG:4326 si falla el primero. El fallback EPSG:4326 es aproximado por la proyección y se reserva para compatibilidad.
 - El servidor puede seguir ofreciendo huecos por falta de datos o fallos de su servicio; la visualización debe verificarse desde el navegador.
 
+## Fecha y hora del fotograma
+- `fecha-imagen.js` consulta `GetCapabilities` de EUMETView desde el navegador y lee los instantes ofrecidos por la dimensión WMS `TIME` de la capa seleccionada.
+- La fecha se presenta en horario `Europe/Madrid` solo **después de cargar correctamente la imagen con ese instante solicitado en `GetMap&TIME=...`**. Así no se confunde la hora de consulta con la hora de observación.
+- Si no se puede leer `GetCapabilities` por CORS, bloqueo de red, ausencia de tiempos válidos o error del servicio, se muestra claramente que la fecha no está disponible. Se mantiene la imagen sin fecha, sin inventar el dato.
+- El botón «Actualizar vista» vuelve a leer los metadatos temporales. El zoom mantiene el mismo fotograma identificado hasta que se solicite uno nuevo.
+- La posibilidad de consultar metadatos de EUMETView desde el navegador sigue pendiente de verificación visual en el sitio publicado.
+
 ## Próximos pasos técnicos
 1. Validar visualmente GetMap WMS desde un navegador y la disponibilidad/actualidad del fotograma.
 2. Consultar GetCapabilities para descubrir las marcas temporales disponibles, horarios y estilos reales; incorporar un control de animación solo cuando sean verificables.
