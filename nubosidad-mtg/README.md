@@ -47,6 +47,7 @@ La descarga y el tratamiento de estos NetCDF requieren una cadena adicional de i
 - Si no hay metadatos verificables, **no se muestra una imagen sin fecha**. Esto evita que se interprete como observación actual una capa de antigüedad desconocida.
 - En «Productos y datos originales» puede descargarse/importarse manualmente el XML WMS 1.3.0 para sortear los bloqueos CORS del navegador. La importación se analiza únicamente en el navegador; no se publica ni crea automatizaciones.
 - El visor muestra un aviso cuando la fecha tiene un retraso superior a 60 minutos. El botón «Actualizar vista» vuelve a intentar obtener metadatos recientes, sin reutilizar un XML manual antiguo.
+- La capa opcional Lightning Imager MTG LI utiliza su **propia** dimensión TIME, independiente del producto de nubosidad, y no se representa si no se verifica su fecha.
 - La carga de una imagen con fecha no permite por sí sola comprobar su contenido físico, ni la disponibilidad real del mosaico; se requiere probar la respuesta \`GetMap\` en la web desplegada.
 
 ## Conexión de la hora de imagen a Cloudflare
