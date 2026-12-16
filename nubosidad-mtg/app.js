@@ -48,6 +48,7 @@ map.getPane('mtg-lightning').style.pointerEvents='none';
 map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;
 map.getPane('cv-outline').style.pointerEvents='none';
 let cvBounds=null,opacity=.85,manualRefreshKey=0,viewRefreshTimer=null;
+let selectedObservationTime=null;
 const renderState={
  cloud:{layer:null,pending:null,token:0,name:null},
  lightning:{layer:null,pending:null,token:0,name:null}
@@ -67,7 +68,7 @@ function bufferedView(){
   height:Math.max(256,Math.min(1600,Math.round(size.y*1.6)))
  };
 }
-function getMapURL(name,view,crs){
+function getMapURL(name,view,crs,observationTime=null){
  const b=view.bounds;
  let coords;
  if(crs==='EPSG:3857'){
@@ -83,6 +84,7 @@ function getMapURL(name,view,crs){
   SRS:crs,BBOX:coords.join(','),
   WIDTH:String(view.width),HEIGHT:String(view.height)
  });
+ if(observationTime)q.set('TIME',observationTime);
  // Solo el botón de actualización fuerza una nueva consulta sin caché.
  if(manualRefreshKey)q.set('_refresh',String(manualRefreshKey));
  return WMS+'?'+q.toString();
@@ -94,7 +96,7 @@ function clearRendering(which,removeCurrent=true){
  if(removeCurrent&&s.layer){map.removeLayer(s.layer);s.layer=null;}
  if(removeCurrent)s.name=null;
 }
-function requestWMS(which,name,pane,alpha){
+function requestWMS(which,name,pane,alpha,observationTime=null){
  const s=renderState[which];
  const token=++s.token;
  if(s.pending){map.removeLayer(s.pending);s.pending=null;}
@@ -102,7 +104,7 @@ function requestWMS(which,name,pane,alpha){
  s.name=name;
  const view=bufferedView();
  function attempt(crs){
-  const source=getMapURL(name,view,crs);
+  const source=getMapURL(name,view,crs,observationTime);
   const layer=L.imageOverlay(source,view.bounds,{
    pane,opacity:alpha,interactive:false,
    alt:'Imagen meteorológica '+name,
@@ -114,7 +116,11 @@ function requestWMS(which,name,pane,alpha){
    if(token!==s.token){map.removeLayer(layer);return;}
    if(s.layer&&s.layer!==layer)map.removeLayer(s.layer);
    s.layer=layer;s.pending=null;
-   if(which==='cloud')status('Capa cargada. Hora de adquisición no verificada.');
+   if(which==='cloud'){
+    if(observationTime)window.MetVlcObservation?.loaded(observationTime);
+    else window.MetVlcObservation?.unverified();
+    status(observationTime?'Imagen fechada cargada.':'Capa cargada.');
+   }
   });
   layer.on('error',()=>{
    if(token!==s.token)return;
@@ -153,9 +159,14 @@ function redrawCloud(){
  });
  img.src=WMS+'?'+q.toString();
  if(!$('show-product').checked){
+  selectedObservationTime=null;
+  window.MetVlcObservation?.hidden();
   clearRendering('cloud');status('Capa meteorológica oculta.');return;
  }
+ selectedObservationTime=null;
+ window.MetVlcObservation?.verifyPending();
  requestWMS('cloud',p.layer,'mtg-cloud',opacity);
+ window.MetVlcObservation?.refreshLayer();
  status('Cargando imagen satelital completa…');
 }
 function redrawLightning(){
@@ -165,6 +176,7 @@ function redrawLightning(){
 }
 function refresh(){
  manualRefreshKey=Date.now();
+ window.MetVlcObservation?.reset();
  redrawCloud();
  redrawLightning();
 }
@@ -174,7 +186,7 @@ function refreshOnMove(){
   viewRefreshTimer=null;
   const id=$('product').value;
   if($('show-product').checked&&PRODUCTS[id]){
-   requestWMS('cloud',PRODUCTS[id].layer,'mtg-cloud',opacity);
+   requestWMS('cloud',PRODUCTS[id].layer,'mtg-cloud',opacity,selectedObservationTime);
   }
   if($('show-lightning').checked){
    requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10));
