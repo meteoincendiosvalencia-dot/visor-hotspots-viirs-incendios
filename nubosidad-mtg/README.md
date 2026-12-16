@@ -32,6 +32,12 @@ La descarga y el tratamiento de estos NetCDF requieren una cadena adicional de i
 - Datos satelitales orientativos; no son radar Echo Top ni deben emplearse como única fuente para decisiones operativas de emergencia.
 - La capa de relámpagos \`li_afa\` representa radiación óptica asociada a actividad eléctrica en nubes y no equivale a descargas nube-tierra SIGIF.
 
+## Renderizado y zoom (corrección)
+- Las imágenes WMS se solicitan como un único **GetMap por extensión visible** (con margen de un 30 %) y se colocan como imagen georreferenciada. Esto evita la carga fragmentada de teselas WMS durante zoom y desplazamiento.
+- La imagen previa se conserva mientras llega la nueva y se reemplaza después de cargarse, sin introducir una programación automática.
+- Se utiliza EPSG:3857 para encajar en Leaflet y se reintenta con EPSG:4326 si falla el primero. El fallback EPSG:4326 es aproximado por la proyección y se reserva para compatibilidad.
+- El servidor puede seguir ofreciendo huecos por falta de datos o fallos de su servicio; la visualización debe verificarse desde el navegador.
+
 ## Próximos pasos técnicos
 1. Validar visualmente GetMap WMS desde un navegador y la disponibilidad/actualidad del fotograma.
 2. Consultar GetCapabilities para descubrir las marcas temporales disponibles, horarios y estilos reales; incorporar un control de animación solo cuando sean verificables.
