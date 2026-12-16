@@ -5,6 +5,7 @@
  'use strict';
  const el=document.getElementById('observation-time');
  const capabilityURL='https://view.eumetsat.int/geoserver/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities';
+ const workerTimeURL='https://metvlc-avamet-update.miguegolas.workers.dev/api/eumetview/time';
  const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/i;
  let doc=null,promise=null,lastAttempt=0,sequence=0;
  const setText=t=>{if(el)el.textContent=t;};
@@ -73,6 +74,18 @@
   })();
   return promise;
  }
+ async function workerTime(name){
+  const r=await fetch(workerTimeURL+'?layer='+encodeURIComponent(name),{
+   method:'GET',mode:'cors',cache:'no-store'
+  });
+  if(!r.ok)throw Error('Worker HTTP '+r.status);
+  const data=await r.json();
+  if(!data.ok||data.layer!==name||typeof data.observation_utc!=='string'||
+     !ISO.test(data.observation_utc))throw Error('TIME del Worker inválido');
+  const ms=Date.parse(data.observation_utc);
+  if(!Number.isFinite(ms)||ms>Date.now()+5*60000)throw Error('TIME fuera de rango');
+  return data.observation_utc;
+ }
  async function refreshLayer(){
   const productId=document.getElementById('product')?.value;
   const product=PRODUCTS[productId];
@@ -81,16 +94,27 @@
    setText('Capa oculta');return;
   }
   setText('Fecha de imagen: verificando…');
-  const xml=await capabilities();
+  let time=null;
+  let workerError=null;
+  try{
+   time=await workerTime(product.layer);
+  }catch(error){workerError=error;console.warn('Worker de TIME no disponible:',error);}
+  // Compatibilidad: intentar EUMETView directo si el Worker no está publicado.
+  if(!time){
+   const xml=await capabilities();
+   time=selectLatest(xml,product.layer);
+  }
   if(check!==sequence||document.getElementById('product')?.value!==productId||
      !document.getElementById('show-product')?.checked)return;
-  const time=selectLatest(xml,product.layer);
   if(!time){
    selectedObservationTime=null;
-   setText('Fecha de imagen no disponible · metadatos WMS no verificables');
+   const pendingWorker=/HTTP (404|405)/.test(String(workerError));
+   setText(pendingWorker
+    ?'Fecha no disponible · pendiente de publicar la ruta de Cloudflare'
+    :'Fecha de imagen no disponible · sin metadatos temporales verificables');
    return;
   }
-  // Pin TIME in GetMap. La fecha solo aparece tras cargar esta imagen.
+  // Fijar TIME en GetMap. Mostrar la fecha solo tras cargar la imagen.
   selectedObservationTime=time;
   requestWMS('cloud',product.layer,'mtg-cloud',opacity,time);
   setText('Imagen fechada: cargando…');
