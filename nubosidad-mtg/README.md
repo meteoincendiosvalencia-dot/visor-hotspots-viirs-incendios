@@ -38,12 +38,16 @@ La descarga y el tratamiento de estos NetCDF requieren una cadena adicional de i
 - Se utiliza EPSG:3857 para encajar en Leaflet y se reintenta con EPSG:4326 si falla el primero. El fallback EPSG:4326 es aproximado por la proyección y se reserva para compatibilidad.
 - El servidor puede seguir ofreciendo huecos por falta de datos o fallos de su servicio; la visualización debe verificarse desde el navegador.
 
-## Fecha y hora del fotograma
-- `fecha-imagen.js` consulta `GetCapabilities` de EUMETView desde el navegador y lee los instantes ofrecidos por la dimensión WMS `TIME` de la capa seleccionada.
-- La fecha se presenta en horario `Europe/Madrid` solo **después de cargar correctamente la imagen con ese instante solicitado en `GetMap&TIME=...`**. Así no se confunde la hora de consulta con la hora de observación.
-- Si no se puede leer `GetCapabilities` por CORS, bloqueo de red, ausencia de tiempos válidos o error del servicio, se muestra claramente que la fecha no está disponible. Se mantiene la imagen sin fecha, sin inventar el dato.
-- El botón «Actualizar vista» vuelve a leer los metadatos temporales. El zoom mantiene el mismo fotograma identificado hasta que se solicite uno nuevo.
-- La posibilidad de consultar metadatos de EUMETView desde el navegador sigue pendiente de verificación visual en el sitio publicado.
+## Fecha y hora de imagen (WMS 1.3.0)
+- Fuente: \`https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetCapabilities\`.
+- El catálogo declara una dimensión \`<Dimension name="time" default="...">inicio/fin/paso</Dimension>\` por capa.
+- El visor selecciona un instante declarado, y solicita \`GetMap\` WMS 1.3.0 con \`TIME\` explícito, \`CRS=EPSG:3857\` y extensión BBOX.
+- WMS 1.3.0 utiliza los ejes **latitud, longitud** para \`EPSG:4326\`, a diferencia de WMS 1.1.1. La proyección principal es \`EPSG:3857\`, comprobada entre los CRS anunciados.
+- La fecha se presenta en horario \`Europe/Madrid\` solo **después de cargarse correctamente la imagen solicitada con \`TIME\`**.
+- Si no hay metadatos verificables, **no se muestra una imagen sin fecha**. Esto evita que se interprete como observación actual una capa de antigüedad desconocida.
+- En «Productos y datos originales» puede descargarse/importarse manualmente el XML WMS 1.3.0 para sortear los bloqueos CORS del navegador. La importación se analiza únicamente en el navegador; no se publica ni crea automatizaciones.
+- El visor muestra un aviso cuando la fecha tiene un retraso superior a 60 minutos. El botón «Actualizar vista» vuelve a intentar obtener metadatos recientes, sin reutilizar un XML manual antiguo.
+- La carga de una imagen con fecha no permite por sí sola comprobar su contenido físico, ni la disponibilidad real del mosaico; se requiere probar la respuesta \`GetMap\` en la web desplegada.
 
 ## Conexión de la hora de imagen a Cloudflare
 La lectura directa de GetCapabilities puede fallar por CORS o por un XML excesivo. El visor consulta prioritariamente:
