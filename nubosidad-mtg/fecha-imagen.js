@@ -11,7 +11,7 @@
  const workerTimeURL='https://metvlc-avamet-update.miguegolas.workers.dev/api/eumetview/time';
  const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/i;
  const clock=()=>Date.now();
- let xmlCache=null,xmlPromise=null,checkedAt=0,seq=0,manualXML=null;
+ let xmlCache=null,xmlPromise=null,checkedAt=0,seq=0,liSeq=0,manualXML=null;
  let timeSource='WMS';
  const setText=t=>{if(el)el.textContent=t;};
  const child=(node,name)=>Array.from(node?.children||[]).find(x=>x.localName===name)||null;
@@ -112,6 +112,49 @@
    return result.observation_utc;
   }finally{clearTimeout(timer);}
  }
+ async function refreshLightning(){
+  const stamp=++liSeq;
+  const label=document.getElementById('li-time');
+  const enabled=()=>document.getElementById('show-lightning')?.checked;
+  if(!enabled())return;
+  if(label)label.textContent='Rayos LI: consultando TIME…';
+  let time=null;
+  if(manualXML)time=selectLatest(manualXML,'mtg_fd:li_afa');
+  else{
+   try{time=await workerTime('mtg_fd:li_afa');}
+   catch(error){console.warn('LI: Worker TIME no disponible',error);}
+   if(!time)time=selectLatest(await capabilities(),'mtg_fd:li_afa');
+  }
+  if(stamp!==liSeq||!enabled())return;
+  if(!time){
+   selectedLightningTime=null;
+   clearRendering('lightning');
+   if(label)label.textContent='Rayos LI: fecha no verificable · capa oculta';
+   return;
+  }
+  selectedLightningTime=time;
+  if(label)label.textContent='Rayos LI: cargando imagen de '+time+'…';
+  requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',
+   Math.min(1,opacity+.10),time);
+ }
+ function hideLightning(){liSeq++;}
+ function loadedLightning(time){
+  const label=document.getElementById('li-time');
+  if(!label||!time)return;
+  const dt=new Date(time);
+  if(!Number.isFinite(dt.getTime()))return;
+  const local=dt.toLocaleString('es-ES',{
+   timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'numeric',
+   hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+  });
+  const min=Math.max(0,Math.floor((clock()-dt.getTime())/60000));
+  label.textContent='Rayos LI: '+local+' h (España)'+
+   (min>=120?' · ANTIGUA ('+Math.floor(min/60)+' h)':'');
+ }
+ function failedLightning(){
+  const label=document.getElementById('li-time');
+  if(label)label.textContent='Rayos LI: no se pudo cargar el fotograma fechado';
+ }
  async function refreshLayer(){
   const productId=document.getElementById('product')?.value;
   const product=PRODUCTS[productId];
@@ -170,6 +213,7 @@
    throw Error('El XML no incluye una fecha TIME válida para esta capa');
   }
   refreshLayer();
+  if(document.getElementById('show-lightning')?.checked)refreshLightning();
  }
  if(fileEl)fileEl.addEventListener('change',e=>{
   importXML(e.target.files?.[0]).catch(error=>{
@@ -177,7 +221,7 @@
   }).finally(()=>{fileEl.value='';});
  });
  window.MetVlcObservation={
-  refreshLayer,reset,
+  refreshLayer,refreshLightning,hideLightning,loadedLightning,failedLightning,reset,
   hidden(){seq++;setText('Capa oculta');},
   verifyPending(){seq++;setText('Consultando fecha de observación…');},
   loaded(time){if(time)setText(formatDate(time));},
