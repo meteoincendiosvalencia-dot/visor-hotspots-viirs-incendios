@@ -45,6 +45,20 @@ La descarga y el tratamiento de estos NetCDF requieren una cadena adicional de i
 - El botón «Actualizar vista» vuelve a leer los metadatos temporales. El zoom mantiene el mismo fotograma identificado hasta que se solicite uno nuevo.
 - La posibilidad de consultar metadatos de EUMETView desde el navegador sigue pendiente de verificación visual en el sitio publicado.
 
+## Conexión de la hora de imagen a Cloudflare
+La lectura directa de GetCapabilities puede fallar por CORS o por un XML excesivo. El visor consulta prioritariamente:
+\`GET https://metvlc-avamet-update.miguegolas.workers.dev/api/eumetview/time?layer=mtg_fd%3Argb_cloudtype\`
+
+La ruta debe incorporarse y desplegarse manualmente en el **Worker Cloudflare existente**. El código de la web ya está adaptado, pero un commit en GitHub **no despliega** Cloudflare Workers. El Worker:
+- Acepta únicamente cinco capas fijas de EUMETView; no permite URL arbitrarias.
+- Lee GetCapabilities WMS para el namespace de la capa y, si falta el tiempo, prueba las capacidades generales.
+- Devuelve solo la última marca TIME publicada por EUMETView.
+- Conserva las rutas AVAMET/VIIRS/SIGIF y el uso de KV.
+- Usa caché de 180 segundos y **no inicia GitHub Actions**.
+- Si no puede obtener TIME, devuelve un error y el visor no inventa la fecha.
+
+La integración no se puede considerar probada de extremo a extremo hasta desplegar el Worker y verificar la respuesta real de EUMETView.
+
 ## Próximos pasos técnicos
 1. Validar visualmente GetMap WMS desde un navegador y la disponibilidad/actualidad del fotograma.
 2. Consultar GetCapabilities para descubrir las marcas temporales disponibles, horarios y estilos reales; incorporar un control de animación solo cuando sean verificables.
