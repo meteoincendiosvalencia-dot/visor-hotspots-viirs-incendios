@@ -47,12 +47,15 @@
 </div>
 <p id="observation-time" role="status" aria-live="polite">Fecha de imagen: verificando…</p>
 <p id="status" role="status">Conectando con EUMETView…</p>
-<p class="small">Fecha y hora según el metadato TIME de EUMETView, cuando esté disponible. La capa se solicita para ese instante. No se crean GitHub Actions.</p>
+<p class="small">La imagen se solicita con la fecha TIME publicada por EUMETSAT. Si no puede verificarse, la capa se oculta. Sin actualizaciones programadas.</p>
 <details class="sources">
 <summary>Productos y datos originales</summary>
 <a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0680" target="_blank" rel="noopener noreferrer">0680 · Cloud Type MTG (NetCDF)</a>
 <a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0681" target="_blank" rel="noopener noreferrer">0681 · Cloud Top Height MTG (NetCDF)</a>
 <a href="https://view.eumetsat.int/" target="_blank" rel="noopener noreferrer">EUMETView oficial</a>
+<a href="https://view.eumetsat.int/geoserver/wms?service=WMS&amp;version=1.3.0&amp;request=GetCapabilities" target="_blank" rel="noopener noreferrer">Descargar catálogo WMS 1.3.0</a>
+<label for="capabilities-file" class="small">Importar XML WMS si no se verifica la fecha</label>
+<input id="capabilities-file" type="file" accept=".xml,.txt,text/xml,application/xml">
 <p class="small">Los datos numéricos CT/CTTH requieren un procesamiento independiente. La capa MSG es solo comparativa, no reemplaza MTG 0681.</p>
 </details>
 </aside>
