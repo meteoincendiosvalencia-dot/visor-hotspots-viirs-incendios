@@ -45,8 +45,9 @@
 <button id="refresh" type="button" title="Solicitar de nuevo las imágenes disponibles en EUMETView">Actualizar vista</button>
 <button id="recenter" type="button">Centrar CV</button>
 </div>
+<p id="observation-time" role="status" aria-live="polite">Fecha de imagen: verificando…</p>
 <p id="status" role="status">Conectando con EUMETView…</p>
-<p class="small">El visor consulta imágenes WMS directamente. <strong>La hora del fotograma no se verifica</strong>; actualizar la vista no inicia un GitHub Action.</p>
+<p class="small">Fecha y hora según el metadato TIME de EUMETView, cuando esté disponible. La capa se solicita para ese instante. No se crean GitHub Actions.</p>
 <details class="sources">
 <summary>Productos y datos originales</summary>
 <a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0680" target="_blank" rel="noopener noreferrer">0680 · Cloud Type MTG (NetCDF)</a>
@@ -59,5 +60,6 @@
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="app.js"></script>
+<script src="fecha-imagen.js"></script>
 </body>
 </html>
