@@ -35,3 +35,5 @@ h2{font-size:12px}.legend p,.legend a{font-size:10px}
 .checkrow label{font-size:11px}
 }
 #legend-img{max-width:100%;height:auto;margin:8px 0 4px;display:block;border-radius:4px}#legend-img[hidden]{display:none}
+
+#observation-time{font-size:12px;font-weight:650;line-height:1.45;color:#1b5165;margin:10px 0 6px;padding:8px 9px;background:#eef5f7;border:1px solid #d5e5e9;border-radius:7px}
