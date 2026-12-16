@@ -47,42 +47,96 @@ map.createPane('mtg-lightning');map.getPane('mtg-lightning').style.zIndex=540;
 map.getPane('mtg-lightning').style.pointerEvents='none';
 map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;
 map.getPane('cv-outline').style.pointerEvents='none';
-let cloudLayer=null,lightningLayer=null,cvBounds=null,opacity=.85,refreshSeq=0;
+let cvBounds=null,opacity=.85,manualRefreshKey=0,viewRefreshTimer=null;
+const renderState={
+ cloud:{layer:null,pending:null,token:0,name:null},
+ lightning:{layer:null,pending:null,token:0,name:null}
+};
 const status=message=>{$('status').textContent=message;};
-function overlayWMS(name,pane,alpha,sourceStamp) {
- const service=WMS+'?cache='+encodeURIComponent(sourceStamp);
- return L.tileLayer.wms(service,{
-  layers:name,
-  styles:'',
-  format:'image/png',
-  transparent:true,
-  version:'1.1.1',
-  tiled:true,
-  pane,
-  opacity:alpha,
-  maxZoom:19,
-  attribution:'Datos e imágenes © EUMETSAT · EUMETView'+(name==='mtg_fd:rgb_geocolour'?' · NASA Black Marble':'')
- });
+
+// Solicitar una sola imagen WMS por extensión visible, no 20-40 teselas
+// independientes. Conservamos la imagen anterior mientras carga la nueva.
+function bufferedView(){
+ const size=map.getSize();
+ const dx=Math.round(size.x*.30),dy=Math.round(size.y*.30);
+ const sw=map.containerPointToLatLng([-dx,size.y+dy]);
+ const ne=map.containerPointToLatLng([size.x+dx,-dy]);
+ return {
+  bounds:L.latLngBounds(sw,ne),
+  width:Math.max(256,Math.min(1600,Math.round(size.x*1.6))),
+  height:Math.max(256,Math.min(1600,Math.round(size.y*1.6)))
+ };
 }
-function layerStatus(layer,id,sequence){
- let errors=0,loads=0;
- layer.on('tileload',()=>{
-  loads++;
-  if(sequence!==refreshSeq||$('product').value!==id||!$('show-product').checked)return;
-  if(loads===1)status('Imagen WMS recibida. Hora de adquisición no verificada; comprueba el producto oficial.');
+function getMapURL(name,view,crs){
+ const b=view.bounds;
+ let coords;
+ if(crs==='EPSG:3857'){
+  const sw=L.CRS.EPSG3857.project(b.getSouthWest());
+  const ne=L.CRS.EPSG3857.project(b.getNorthEast());
+  coords=[sw.x,sw.y,ne.x,ne.y];
+ }else{
+  coords=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+ }
+ const q=new URLSearchParams({
+  SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetMap',
+  LAYERS:name,STYLES:'',FORMAT:'image/png',TRANSPARENT:'TRUE',
+  SRS:crs,BBOX:coords.join(','),
+  WIDTH:String(view.width),HEIGHT:String(view.height)
  });
- layer.on('tileerror',()=>{
-  errors++;
-  if(sequence!==refreshSeq||$('product').value!==id||!$('show-product').checked)return;
-  if(errors>=2&&loads===0)status('EUMETView no está entregando imágenes para esta capa. Prueba «Actualizar vista» o ábrela en EUMETView.');
- });
+ // Solo el botón de actualización fuerza una nueva consulta sin caché.
+ if(manualRefreshKey)q.set('_refresh',String(manualRefreshKey));
+ return WMS+'?'+q.toString();
+}
+function clearRendering(which,removeCurrent=true){
+ const s=renderState[which];
+ s.token++;
+ if(s.pending){map.removeLayer(s.pending);s.pending=null;}
+ if(removeCurrent&&s.layer){map.removeLayer(s.layer);s.layer=null;}
+ if(removeCurrent)s.name=null;
+}
+function requestWMS(which,name,pane,alpha){
+ const s=renderState[which];
+ const token=++s.token;
+ if(s.pending){map.removeLayer(s.pending);s.pending=null;}
+ if(s.name!==name&&s.layer){map.removeLayer(s.layer);s.layer=null;}
+ s.name=name;
+ const view=bufferedView();
+ function attempt(crs){
+  const source=getMapURL(name,view,crs);
+  const layer=L.imageOverlay(source,view.bounds,{
+   pane,opacity:alpha,interactive:false,
+   alt:'Imagen meteorológica '+name,
+   attribution:'Datos e imágenes © EUMETSAT · EUMETView'+
+    (name==='mtg_fd:rgb_geocolour'?' · NASA Black Marble':'')
+  });
+  s.pending=layer;
+  layer.on('load',()=>{
+   if(token!==s.token){map.removeLayer(layer);return;}
+   if(s.layer&&s.layer!==layer)map.removeLayer(s.layer);
+   s.layer=layer;s.pending=null;
+   if(which==='cloud')status('Capa cargada. Hora de adquisición no verificada.');
+  });
+  layer.on('error',()=>{
+   if(token!==s.token)return;
+   map.removeLayer(layer);
+   if(s.pending===layer)s.pending=null;
+   if(crs==='EPSG:3857'){
+    // Compatibilidad si el servicio rechaza reproyección a Mercator.
+    attempt('EPSG:4326');
+   }else if(which==='cloud'){
+    status('Imagen WMS no disponible para esta zona. Revisa EUMETView.');
+   }else{
+    console.warn('EUMETView no entregó la capa LI.');
+   }
+  });
+  layer.addTo(map);
+ }
+ attempt('EPSG:3857');
 }
 function redrawCloud(){
- refreshSeq++;
- const sequence=refreshSeq;
  const id=$('product').value;
  const p=PRODUCTS[id];
- if(!p){status('Producto no disponible.');return;}
+ if(!p){clearRendering('cloud');status('Producto no disponible.');return;}
  $('legend-title').textContent=p.label;
  $('legend-description').textContent=p.desc;
  $('legend-qualification').textContent=p.qualification;
@@ -98,28 +152,34 @@ function redrawCloud(){
   FORMAT:'image/png',LAYER:p.layer
  });
  img.src=WMS+'?'+q.toString();
- if(cloudLayer){map.removeLayer(cloudLayer);cloudLayer=null;}
- if(!$('show-product').checked){status('Capa meteorológica oculta.');return;}
- cloudLayer=overlayWMS(p.layer,'mtg-cloud',opacity,Date.now());
- layerStatus(cloudLayer,id,sequence);
- cloudLayer.addTo(map);
- status('Solicitando imágenes WMS a EUMETView…');
+ if(!$('show-product').checked){
+  clearRendering('cloud');status('Capa meteorológica oculta.');return;
+ }
+ requestWMS('cloud',p.layer,'mtg-cloud',opacity);
+ status('Cargando imagen satelital completa…');
 }
 function redrawLightning(){
  $('li-note').hidden=!$('show-lightning').checked;
- if(lightningLayer){map.removeLayer(lightningLayer);lightningLayer=null;}
- if(!$('show-lightning').checked)return;
- lightningLayer=overlayWMS('mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10),Date.now());
- let failed=false;
- lightningLayer.on('tileerror',()=>{
-  if(failed)return;failed=true;
-  console.warn('EUMETView no entregó la capa LI AFA.');
- });
- lightningLayer.addTo(map);
+ if(!$('show-lightning').checked){clearRendering('lightning');return;}
+ requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10));
 }
 function refresh(){
+ manualRefreshKey=Date.now();
  redrawCloud();
  redrawLightning();
+}
+function refreshOnMove(){
+ if(viewRefreshTimer!==null)clearTimeout(viewRefreshTimer);
+ viewRefreshTimer=setTimeout(()=>{
+  viewRefreshTimer=null;
+  const id=$('product').value;
+  if($('show-product').checked&&PRODUCTS[id]){
+   requestWMS('cloud',PRODUCTS[id].layer,'mtg-cloud',opacity);
+  }
+  if($('show-lightning').checked){
+   requestWMS('lightning','mtg_fd:li_afa','mtg-lightning',Math.min(1,opacity+.10));
+  }
+ },280);
 }
 function fitCV(){
  if(cvBounds?.isValid())map.fitBounds(cvBounds.pad(.04),{maxZoom:9});
@@ -151,13 +211,18 @@ $('basemap').addEventListener('change',e=>{
 $('opacity').addEventListener('input',e=>{
  opacity=Number(e.target.value)/100;
  $('opacity-value').textContent=e.target.value+' %';
- if(cloudLayer)cloudLayer.setOpacity(opacity);
- if(lightningLayer)lightningLayer.setOpacity(Math.min(1,opacity+.10));
+ for(const key of ['cloud','lightning']){
+  const s=renderState[key];
+  const value=key==='cloud'?opacity:Math.min(1,opacity+.10);
+  if(s.layer)s.layer.setOpacity(value);
+  if(s.pending)s.pending.setOpacity(value);
+ }
 });
 $('refresh').addEventListener('click',refresh);
 $('recenter').addEventListener('click',fitCV);
 map.on('click',e=>{
  $('coords').textContent=e.latlng.lat.toFixed(5)+'° N · '+e.latlng.lng.toFixed(5)+'° E';
 });
+map.on('moveend',refreshOnMove);
 loadContour();
 redrawCloud();
