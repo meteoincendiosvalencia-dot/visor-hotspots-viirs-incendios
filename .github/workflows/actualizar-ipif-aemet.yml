@@ -54,5 +54,7 @@ jobs:
             exit 0
           fi
           git commit -m 'Actualizar IPIF AEMET · emisión diaria validada'
+          # El ZIP/GeoTIFF se descarga ahora en un directorio temporal.
+          git status --short
           git pull --rebase origin main
           git push origin HEAD:main

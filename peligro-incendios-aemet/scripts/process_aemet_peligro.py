@@ -435,7 +435,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
 
-        download_path = DATA_DIR / "aemet_incendios_download.bin"
+        # Guardar la descarga bruta en temporal: no ensuciar el árbol Git.
+        download_path = tmp_dir / "aemet_incendios_download.bin"
 
         print("Descargando datos AEMET...")
         download_file(URL_AEMET, download_path)
