@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meteogramas meteorológicos para la provincia de Valencia.">
+  <title>Meteogramas MetVlc · Valencia</title>
+
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="estilos-v684.css?v=6.9.3">
+  <link rel="stylesheet" href="vegetacion-v1.css?v=1.0.0">
+</head>
+<body>
+  <header class="cabecera">
+    <div>
+      <p class="marca">METVLC</p>
+      <h1>Meteogramas de la provincia de Valencia</h1>
+      <p class="subtitulo">Predicción horaria y lectura operativa del punto seleccionado</p>
+    </div>
+    <div class="estado-fuente">
+      <span class="punto-estado" aria-hidden="true"></span>
+      <span id="estadoApi">Preparado para consultar</span>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel controles" aria-label="Selección de ubicación y periodo">
+      <form id="formBusqueda" class="busqueda">
+        <label for="buscador">Buscar localidad</label>
+        <div class="fila-busqueda">
+          <input id="buscador" name="buscador" type="search" placeholder="Ej.: Requena, Xàtiva, Ayora…" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </div>
+        <div id="resultadosBusqueda" class="resultados-busqueda" hidden></div>
+      </form>
+
+      <div class="control">
+        <label for="periodo">Periodo</label>
+        <select id="periodo">
+          <option value="2">48 horas</option>
+          <option value="3">72 horas</option>
+          <option value="7" selected>7 días</option>
+          <option value="10">10 días</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="modelo">Modelo meteorológico</label>
+        <select id="modelo">
+          <option value="ncep_gfs_seamless" selected>Comparativa · GFS + ECMWF + ICON-EU</option>
+          <option value="meteofrance_seamless">AROME · 2,5 km (48 h)</option>
+          <option value="meteofrance_arome_france_hd">AROME HD · 1,3 km (48 h)</option>
+        </select>
+        <small id="ayudaModelo">GFS, ECMWF IFS 0,25° (~25 km) e ICON-EU (~6,5 km, solo 5 días). El resumen operativo utiliza GFS como referencia.</small>
+      </div>
+
+      <button id="btnUbicacion" class="boton-secundario" type="button">Usar mi ubicación</button>
+    </section>
+
+    <section class="rejilla-superior">
+      <article class="panel mapa-panel">
+        <div class="cabecera-panel">
+          <div>
+            <p class="etiqueta">PUNTO DE PREDICCIÓN</p>
+            <h2 id="nombreLugar">València</h2>
+          </div>
+          <div class="coordenadas">
+            <span id="coordenadas">39.4699, -0.3763</span>
+            <span id="altitud">Altitud: —</span>
+          </div>
+        </div>
+        <div id="mapa" role="application" aria-label="Mapa para seleccionar un punto de la provincia de Valencia"></div>
+        <p class="ayuda-mapa">Haz clic dentro de la provincia para actualizar todos los meteogramas.</p>
+      </article>
+
+      <article class="panel resumen-panel">
+        <div class="cabecera-panel">
+          <div>
+            <p class="etiqueta">RESUMEN OPERATIVO</p>
+            <h2>Pronóstico principales variables meteorológicas para hoy</h2>
+          </div>
+        </div>
+
+        <div class="tarjetas" id="tarjetasResumen">
+          <div class="tarjeta"><span>Temperatura de hoy</span><strong id="resTemperaturaHoy">—</strong><small>Mínima / máxima prevista</small></div>
+          <div class="tarjeta"><span>Humedad de hoy</span><strong id="resHumedadHoy">—</strong><small>Mínima / máxima prevista</small></div>
+          <div class="tarjeta"><span>Racha máxima de hoy</span><strong id="resRachaHoy">—</strong><small id="resRachaHoyHora">—</small></div>
+          <div class="tarjeta"><span>Viento predominante de hoy</span><strong id="resVientoHoy">—</strong><small id="resVientoHoyDetalle">—</small></div>
+          <div class="tarjeta"><span>Próxima recuperación nocturna</span><strong id="resRecuperacion">—</strong><small id="resRecuperacionDetalle">—</small></div>
+          <div class="tarjeta tarjeta-destacada"><span>DPV máximo previsto</span><strong id="resDpvMax">—</strong><small id="resDpvCondiciones">—</small></div>
+        </div>
+
+        <div class="informe" id="informeOperativo">
+          Selecciona un punto para generar el resumen meteorológico.
+        </div>
+      </article>
+    </section>
+
+    <section class="panel vegetacion-panel" aria-label="Índices numéricos de vegetación y sequedad">
+      <div class="cabecera-panel cabecera-vegetacion">
+        <div>
+          <p class="etiqueta">CONDICIONES FORESTALES</p>
+          <h2>Vegetación y sequedad de los combustibles</h2>
+          <p class="descripcion-seccion">Valores numéricos de la celda que contiene el punto seleccionado. Sin nuevas imágenes ni mapas.</p>
+        </div>
+        <span class="vegetacion-coordenadas" id="veg-coordenadas">—</span>
+      </div>
+      <div class="vegetacion-bloques">
+        <div>
+          <h3>Índices satelitales de vegetación</h3>
+          <div class="vegetacion-tarjetas">
+            <article class="vegetacion-indicador">
+              <span class="vegetacion-nombre">NDMI</span>
+              <strong class="vegetacion-valor" id="veg-ndmi-valor">—</strong>
+              <span class="vegetacion-nivel" id="veg-ndmi-nivel">Consultando…</span>
+              <small>Contenido relativo de agua de la vegetación</small>
+            </article>
+            <article class="vegetacion-indicador">
+              <span class="vegetacion-nombre">NDVI</span>
+              <strong class="vegetacion-valor" id="veg-ndvi-valor">—</strong>
+              <span class="vegetacion-nivel" id="veg-ndvi-nivel">Consultando…</span>
+              <small>Verdor y vigor de la cubierta vegetal</small>
+            </article>
+          </div>
+          <p class="vegetacion-meta" id="veg-meta-sat" aria-live="polite">Buscando datos de Sentinel-2…</p>
+        </div>
+        <div>
+          <h3>Códigos de humedad de combustibles · Sistema FWI</h3>
+          <div class="vegetacion-tarjetas">
+            <article class="vegetacion-indicador">
+              <span class="vegetacion-nombre">FFMC</span>
+              <strong class="vegetacion-valor" id="veg-ffmc-valor">—</strong>
+              <span class="vegetacion-nivel" id="veg-ffmc-nivel">Consultando…</span>
+              <small>Combustibles finos superficiales</small>
+            </article>
+            <article class="vegetacion-indicador">
+              <span class="vegetacion-nombre">DMC</span>
+              <strong class="vegetacion-valor" id="veg-dmc-valor">—</strong>
+              <span class="vegetacion-nivel" id="veg-dmc-nivel">Consultando…</span>
+              <small>Capas orgánicas intermedias</small>
+            </article>
+            <article class="vegetacion-indicador">
+              <span class="vegetacion-nombre">DC</span>
+              <strong class="vegetacion-valor" id="veg-dc-valor">—</strong>
+              <span class="vegetacion-nivel" id="veg-dc-nivel">Consultando…</span>
+              <small>Capas orgánicas profundas y sequía acumulada</small>
+            </article>
+          </div>
+          <p class="vegetacion-meta" id="veg-meta-effis" aria-live="polite">Buscando datos de EFFIS…</p>
+        </div>
+      </div>
+      <p class="vegetacion-advertencia">
+        NDVI y NDMI son índices espectrales, no medidas directas de la humedad de combustibles.
+        FFMC, DMC y DC son códigos meteorológicos (a mayor valor, mayor sequedad), no porcentajes;
+        sus clases cualitativas son orientativas según umbrales de EFFIS y no equivalen a peligro global de incendio.
+        Un dato ausente se muestra como «—», nunca como cero.
+      </p>
+    </section>
+
+    <section class="panel observaciones-panel" aria-label="Observaciones meteorológicas actuales">
+      <div class="cabecera-panel cabecera-observaciones">
+        <div>
+          <p class="etiqueta">OBSERVACIONES ACTUALES</p>
+          <h2>Estaciones próximas al punto seleccionado</h2>
+          <p class="descripcion-seccion">Datos medidos por estaciones AEMET y SiAR. La selección combina proximidad y diferencia de altitud para priorizar las estaciones más representativas.</p>
+        </div>
+        <span id="estadoObservaciones" class="insignia insignia-observaciones">Buscando estaciones…</span>
+      </div>
+
+      <div class="observacion-destacada" id="observacionDestacada">
+        <div class="tarjeta-observacion"><span>Estación más representativa</span><strong id="obsNombre">—</strong><small id="obsDistancia">—</small></div>
+        <div class="tarjeta-observacion"><span>Temperatura / HR</span><strong id="obsTempHr">—</strong><small id="obsRocio">Punto de rocío: —</small></div>
+        <div class="tarjeta-observacion"><span>Viento / racha</span><strong id="obsViento">—</strong><small id="obsDireccion">—</small></div>
+        <div class="tarjeta-observacion"><span>DPV observado</span><strong id="obsDpv">—</strong><small id="obsHora">—</small></div>
+      </div>
+
+      <div class="tabla-desplazable">
+        <table class="tabla-observaciones">
+          <thead>
+            <tr>
+              <th>Estación</th><th>Distancia</th><th>Altitud</th><th>Hora</th><th>T</th><th>HR</th><th>Td</th><th>Viento</th><th>Racha</th><th>DPV</th>
+            </tr>
+          </thead>
+          <tbody id="tablaObservaciones"><tr><td colspan="10">Cargando observaciones…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="fallbackObservaciones" class="aviso-observaciones" hidden></div>
+      <p class="nota-metodo">Una estación lejana, situada a distinta altitud o en otro entorno topográfico puede no representar el punto seleccionado. AEMET y SiAR se identifican por separado. El viento de SiAR se publica en m/s y se muestra convertido a km/h. Cuando no hay datos de estación utilizamos únicamente una estimación de modelo, marcada expresamente como no observada.</p>
+    </section>
+
+    <section class="panel graficos-panel" aria-label="Meteogramas horarios">
+      <div class="cabecera-panel cabecera-graficos">
+        <div>
+          <p class="etiqueta">EVOLUCIÓN HORARIA</p>
+          <h2>Meteogramas</h2>
+        </div>
+        <div class="metadatos-graficos">
+          <p id="modeloTexto">Comparativa · GFS, ECMWF e ICON-EU</p>
+          <p id="periodoTexto">Próximos 7 días · Hora local peninsular</p>
+        </div>
+      </div>
+
+      <div id="mensajeError" class="mensaje-error" hidden></div>
+      <div id="cargando" class="cargando" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        Consultando el modelo meteorológico…
+      </div>
+
+      <div class="meteo-controles-umbrales">
+        <label class="interruptor-umbrales">
+          <input id="mostrarBandasMeteo" type="checkbox" checked>
+          Mostrar franjas y líneas de atención meteorológica
+        </label>
+        <details class="meteo-ajustes">
+          <summary>Personalizar umbrales</summary>
+          <div class="meteo-ajustes-grid">
+            <fieldset>
+              <legend>Temperatura a 2 m (°C)</legend>
+              <label>Atención <input type="number" data-umbral-meteo="temp2m" data-limite="atencion" value="30" min="0" max="60" step="1"></label>
+              <label>Destacado <input type="number" data-umbral-meteo="temp2m" data-limite="marcada" value="35" min="0" max="60" step="1"></label>
+            </fieldset>
+            <fieldset>
+              <legend>Humedad a 2 m (%)</legend>
+              <label>Atención (inferior) <input type="number" data-umbral-meteo="hr2m" data-limite="atencion" value="30" min="0" max="100" step="1"></label>
+              <label>Muy seca (inferior) <input type="number" data-umbral-meteo="hr2m" data-limite="marcada" value="20" min="0" max="100" step="1"></label>
+            </fieldset>
+            <fieldset>
+              <legend>Viento sostenido (km/h)</legend>
+              <label>Atención <input type="number" data-umbral-meteo="viento" data-limite="atencion" value="25" min="0" max="180" step="1"></label>
+              <label>Destacado <input type="number" data-umbral-meteo="viento" data-limite="marcada" value="40" min="0" max="180" step="1"></label>
+            </fieldset>
+            <fieldset>
+              <legend>Rachas (km/h)</legend>
+              <label>Atención <input type="number" data-umbral-meteo="rachas" data-limite="atencion" value="40" min="0" max="220" step="1"></label>
+              <label>Destacado <input type="number" data-umbral-meteo="rachas" data-limite="marcada" value="60" min="0" max="220" step="1"></label>
+            </fieldset>
+            <fieldset>
+              <legend>DPV AROME (kPa)</legend>
+              <label>Atención <input type="number" data-umbral-meteo="dpv" data-limite="atencion" value="2" min="0" max="12" step=".1"></label>
+              <label>Destacado <input type="number" data-umbral-meteo="dpv" data-limite="marcada" value="3" min="0" max="12" step=".1"></label>
+            </fieldset>
+          </div>
+          <p id="estadoUmbralesMeteo" class="nota-variable" aria-live="polite">
+            Umbrales exploratorios, no oficiales. Los cambios se mantienen durante esta sesión de la página.
+          </p>
+        </details>
+        <p class="meteo-nota-umbrales">Las bandas identifican condiciones individuales, no un nivel oficial de peligro de incendios. T850 mantiene sus franjas térmicas; para ver las de temperatura a 2 m, oculta las curvas de 850 hPa. En viento, el fondo corresponde al viento sostenido y las líneas discontinuas a las rachas.</p>
+      </div>
+
+      <div class="rejilla-graficos">
+        <article class="grafico grafico-comparativo">
+          <div class="titulo-grafico">
+            <h3>1.1 Temperatura a 2 m, 850 hPa y 500 hPa</h3>
+            <p>Por defecto se muestra T850 en la comparación global y en AROME 2,5 km; en AROME HD se muestra T2m propia del modelo. Las franjas T850 (20–24, 24–28 y ≥28 °C) son orientativas. GFS continuo, ECMWF discontinuo e ICON-EU punteado en modo comparativo. En modo HD, T850 y T500 proceden del perfil AROME 2,5 km, identificadas por separado y activables desde la leyenda.</p>
+          </div>
+          <div class="lienzo"><canvas id="graficoTermico"></canvas></div>
+          <p id="estadoTemp850" class="nota-variable" hidden></p>
+          <p id="notaMasa850" class="nota-variable" aria-live="polite">
+            Bandas orientativas exclusivas de T850: 20–24, 24–28 y ≥28 °C.
+            No identifican por sí solas el origen sahariano de una masa de aire.
+          </p>
+        </article>
+
+        <article class="grafico grafico-comparativo">
+          <div class="titulo-grafico">
+            <h3>1.2 Humedad relativa en superficie y a 700 hPa</h3>
+            <p>Por defecto se muestra solo la humedad relativa a 2 m. Activa 700 hPa desde la leyenda cuando quieras compararla.</p>
+          </div>
+          <div class="lienzo"><canvas id="graficoHumedad"></canvas></div>
+          <p id="notaHumedad700" class="nota-variable" aria-live="polite">HR a 700 hPa: consultando los modelos, sin clasificación automática de peligro.</p>
+        </article>
+
+        <p id="estadoComparacion" class="nota-variable" aria-live="polite">Consultando modelos comparativos…</p>
+
+        <article class="grafico grafico-comparativo">
+          <div class="titulo-grafico">
+            <h3>2. Viento a 10 m y rachas</h3>
+            <p>Comparación GFS–ECMWF–ICON-EU o serie nativa del AROME seleccionado para velocidad del viento y rachas (km/h). La dirección procede de GFS en modo global y del AROME seleccionado en los otros modos.</p>
+          </div>
+          <div class="lienzo"><canvas id="graficoViento"></canvas></div>
+          <div id="tiraDireccionViento" class="tira-direccion-viento" aria-label="Dirección prevista del viento"></div>
+          <p class="nota-direccion" id="notaDireccionModelo">La dirección del viento procede de GFS o AROME, según el modo seleccionado.</p>
+        </article>
+
+        <article class="grafico grafico-comparativo">
+          <div class="titulo-grafico">
+            <h3>3. Precipitación comparativa</h3>
+            <p>Acumulado horario en mm: barras GFS, ECMWF e ICON-EU lado a lado (ICON-EU hasta 5 días). Con AROME 2,5 km o AROME HD 1,3 km se muestra únicamente la precipitación propia del modelo elegido.</p>
+          </div>
+          <div class="lienzo"><canvas id="graficoPrecipitacion"></canvas></div>
+          <p id="acumuladosLluvia24h" class="nota-variable" aria-live="polite">
+            Calculando acumulados de lluvia previstos para las próximas 24 horas…
+          </p>
+        </article>
+
+        <article class="grafico">
+          <div class="titulo-grafico">
+            <h3>4. Déficit de presión de vapor · AROME</h3>
+            <p>DPV calculado hora a hora: en AROME HD, con temperatura y humedad propias de HD 1,3 km; en AROME 2,5 km y en la comparación global, con datos de AROME 2,5 km. En ningún caso se sustituye por GFS, ECMWF o ICON-EU. Horizonte de 48 horas.</p>
+          </div>
+          <div class="lienzo"><canvas id="graficoDpv"></canvas><div id="sinDatosDpv" class="sin-datos" hidden></div></div>
+        </article>
+
+        <aside class="meteo-coincidencias" aria-label="Coincidencia orientativa de condiciones meteorológicas">
+          <h3>Coincidencia de condiciones desfavorables · próximas 48 horas</h3>
+          <p id="coincidenciasMeteo" aria-live="polite">Analizando temperatura, humedad relativa, viento y DPV disponibles…</p>
+          <small>Diagnóstico exploratorio para incendios forestales: exige simultaneidad horaria y compara cada modelo por separado. No sustituye a los avisos ni al índice oficial de peligro de AEMET.</small>
+        </aside>
+
+        <div class="separador-seccion">
+          <p class="etiqueta">INESTABILIDAD Y CAPA LÍMITE</p>
+          <h3>5. Parámetros de inestabilidad</h3>
+          <p>CAPE nativo exclusivamente del modelo elegido: AROME HD 1,3 km cuando se selecciona HD, o AROME 2,5 km en los demás modos. En modo AROME HD se mantiene CAPE nativo del HD, mientras que CIN y LI se calculan con el perfil AROME 2,5 km (indicados como complemento). La PBL del modo HD es una estimación con Richardson 0,25 desde el perfil 2,5 km, no una salida nativa. Los parámetros no disponibles se indican sin inventar datos.</p>
+          <p id="estadoVariablesAvanzadas" class="estado-variables">Comprobando variables disponibles…</p>
+        </div>
+
+        <article class="grafico">
+          <div class="titulo-grafico">
+            <h3>5.1 CAPE</h3>
+            <p>CAPE nativo de AROME HD o AROME 2,5 km según el modelo seleccionado, en J/kg</p>
+          </div>
+          <div class="lienzo">
+            <canvas id="graficoCape"></canvas>
+            <div id="sinDatosCape" class="sin-datos" hidden></div>
+          </div>
+          <p id="fuenteCape" class="nota-variable">Fuente CAPE nativo: AROME HD 1,3 km o AROME 2,5 km según el modelo seleccionado.</p>
+          <p class="escala-operativa">Escala operativa MetVlc para la Comunitat Valenciana: muy baja 0–100, baja 100–300, moderada 300–700, alta 700–1200, muy alta 1200–2000 y extrema &gt;2000 J/kg.</p>
+        </article>
+
+        <article class="grafico">
+          <div class="titulo-grafico">
+            <h3>5.2 CIN</h3>
+            <p>Inhibición convectiva, en J/kg; valores más negativos indican una tapadera más intensa</p>
+          </div>
+          <div class="lienzo">
+            <canvas id="graficoCin"></canvas>
+            <div id="sinDatosCin" class="sin-datos" hidden></div>
+          </div>
+          <p id="fuenteCin" class="nota-variable">CIN derivado del perfil AROME 2,5 km. En modo HD, el CAPE se mantiene independiente y procede del HD 1,3 km.</p>
+          <p class="escala-operativa">Escala operativa MetVlc: inhibición escasa 0 a −15, débil −15 a −35, moderada −35 a −75, fuerte −75 a −125 y muy fuerte &lt;−125 J/kg.</p>
+        </article>
+
+        <article class="grafico">
+          <div class="titulo-grafico">
+            <h3>5.3 Lifted Index (LI)</h3>
+            <p>Índice de estabilidad; los valores negativos indican mayor inestabilidad</p>
+          </div>
+          <div class="lienzo">
+            <canvas id="graficoLi"></canvas>
+            <div id="sinDatosLi" class="sin-datos" hidden></div>
+          </div>
+          <p class="escala-operativa">Escala orientativa MetVlc: estable &gt;+2; casi neutro 0 a +2; inestabilidad baja 0 a −2; moderada −2 a −4; alta −4 a −6; muy alta &lt;−6.</p>
+        </article>
+
+        <article class="grafico">
+          <div class="titulo-grafico">
+            <h3>5.4 Altura de la capa límite (PBL)</h3>
+            <p>En modo HD: estimación orientativa a partir del perfil AROME 2,5 km mediante Richardson volumétrico (umbral 0,25), no una salida nativa del modelo. Si no existen niveles suficientes, se indica sin datos.</p>
+          </div>
+          <div class="lienzo">
+            <canvas id="graficoPbl"></canvas>
+            <div id="sinDatosPbl" class="sin-datos" hidden></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel perfil-panel" aria-label="Perfil vertical previsto del modelo">
+      <div class="cabecera-panel cabecera-perfil">
+        <div>
+          <p class="etiqueta">PERFIL VERTICAL DEL MODELO</p>
+          <h2>6. Perfil tipo radiosondeo</h2>
+          <p id="descripcionPerfil" class="descripcion-seccion">El perfil vertical utiliza GFS en modo global y AROME 2,5 km en el modo correspondiente. Al seleccionar AROME HD 1,3 km, el Skew-T y la hodógrafa se ofrecen desde AROME 2,5 km como complemento explícito (no son perfiles HD); CAPE del meteograma permanece HD.</p>
+        </div>
+        <div class="control control-hora-perfil">
+          <label for="horaPerfil">Fecha y hora del perfil</label>
+          <input id="horaPerfil" class="barra-hora-perfil" type="range" min="0" max="0" step="1" value="0" disabled>
+          <output id="horaPerfilTexto" class="hora-perfil-texto" for="horaPerfil">Cargando perfil…</output>
+          <small id="estadoPerfil">Consultando niveles de presión…</small>
+        </div>
+      </div>
+
+      <article class="grafico skewt-grafico">
+        <div class="titulo-grafico titulo-skewt">
+          <div>
+            <h3>6.1 Skew-T / log-P avanzado</h3>
+            <p>Temperatura, punto de rocío, parcela superficial, adiabáticas secas y húmedas, líneas de mezcla, temperatura de disparo y áreas de CAPE/CIN.</p>
+          </div>
+          <span id="insigniaModeloPerfil" class="insignia insignia-modelo">Parcela superficial</span>
+        </div>
+        <div class="lienzo lienzo-skewt">
+          <canvas id="graficoSkewT"></canvas>
+          <div id="sinDatosSkewT" class="sin-datos" hidden></div>
+        </div>
+        <div class="leyenda-skewt" aria-label="Leyenda del diagrama Skew-T">
+          <span><i class="muestra muestra-temp"></i>Temperatura ambiental</span>
+          <span><i class="muestra muestra-rocio"></i>Punto de rocío</span>
+          <span><i class="muestra muestra-parcela"></i>Parcela</span>
+          <span><i class="muestra muestra-cape"></i>SBCAPE calculado</span>
+          <span><i class="muestra muestra-cin"></i>CIN calculado</span>
+          <span><i class="muestra muestra-disparo"></i>Construcción CCL / T de disparo</span>
+          <span><i class="muestra muestra-mixing"></i>Mezcla seca hasta la PBL</span>
+        </div>
+        <p id="estadoSkewT" class="nota-metodo">Calculando trayectoria de la parcela y niveles característicos…</p>
+      </article>
+
+      <article class="grafico mixing-grafico">
+        <div class="titulo-grafico">
+          <div>
+            <h3>6.2 Potencial de mezcla descendente</h3>
+            <p>Diagnóstico orientativo de conexión entre la superficie, la PBL y el viento/aire seco situado dentro de la capa mezclada.</p>
+          </div>
+          <span id="mixingCategoria" class="insignia insignia-mixing">—</span>
+        </div>
+        <div class="mixing-resumen">
+          <div><span>Temperatura de disparo</span><strong id="perfilTempDisparo">—</strong><small>Para alcanzar el CCL por calentamiento</small></div>
+          <div><span>Temperatura para mezclar hasta PBL</span><strong id="perfilTempMezcla">—</strong><small id="perfilTempMezclaDetalle">—</small></div>
+          <div><span>Viento disponible en la PBL</span><strong id="perfilVientoPbl">—</strong><small id="perfilVientoPblDetalle">—</small></div>
+          <div><span>Sequedad en techo de PBL</span><strong id="perfilSequedadPbl">—</strong><small id="perfilSequedadPblDetalle">—</small></div>
+        </div>
+        <div id="diagnosticoMixing" class="informe informe-mixing">Selecciona una hora del perfil para evaluar la mezcla descendente.</div>
+        <p class="nota-metodo">Indicador experimental MetVlc. No predice una racha exacta: combina profundidad de PBL, calentamiento, inversión, viento y sequedad dentro de la capa mezclada.</p>
+      </article>
+
+      <div class="rejilla-graficos perfil-graficos">
+
+
+        <article class="grafico">
+          <div class="titulo-grafico">
+            <h3 id="tituloHodografa">6.3 Hodógrafa</h3>
+            <p>Variación vectorial del viento con la altura, en m/s.</p>
+          </div>
+          <div class="lienzo lienzo-hodografa">
+            <canvas id="graficoHodografa"></canvas>
+            <div id="sinDatosHodografa" class="sin-datos" hidden></div>
+          </div>
+        </article>
+      </div>
+
+      <article class="grafico tabla-perfil-grafico">
+        <div class="titulo-grafico">
+          <h3>6.4 Datos por nivel</h3>
+          <p>Comprobación numérica de temperatura, punto de rocío, humedad y viento en cada nivel válido.</p>
+        </div>
+        <div class="tabla-desplazable tabla-perfil-desplazable">
+          <table class="tabla-perfil-niveles">
+            <thead>
+              <tr>
+                <th>Presión<br>(hPa)</th>
+                <th>Altura<br>(m s.n.m.)</th>
+                <th>T<br>(°C)</th>
+                <th>Td<br>(°C)</th>
+                <th>HR<br>(%)</th>
+                <th>Viento</th>
+                <th>Altura AGL<br>(m)</th>
+              </tr>
+            </thead>
+            <tbody id="tablaPerfilNiveles">
+              <tr><td colspan="7">Cargando niveles del modelo…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota-metodo">Los niveles situados por debajo del terreno pueden no existir para puntos elevados. Cuando el modelo no entrega Td directamente, se calcula con la temperatura y la humedad relativa del mismo nivel.</p>
+      </article>
+
+      <div class="perfil-resumen perfil-resumen-termo" id="perfilResumenTermo">
+        <div class="tarjeta-perfil tarjeta-cape"><span>SB-CAPE calculado</span><strong id="perfilCapeCalc">—</strong><small>Parcela superficial</small></div>
+        <div class="tarjeta-perfil tarjeta-cin"><span>SB-CIN calculado</span><strong id="perfilCinCalc">—</strong><small>Hasta el LFC/NCA</small></div>
+        <div class="tarjeta-perfil"><span>LCL / NCL</span><strong id="perfilLcl">—</strong><small>Nivel de condensación</small></div>
+        <div class="tarjeta-perfil"><span>LFC / NCA</span><strong id="perfilLfc">—</strong><small>Convección libre</small></div>
+        <div class="tarjeta-perfil"><span>EL / NE</span><strong id="perfilEl">—</strong><small>Nivel de equilibrio</small></div>
+        <div class="tarjeta-perfil"><span>CCL / NCC</span><strong id="perfilCcl">—</strong><small>Condensación convectiva</small></div>
+        <div class="tarjeta-perfil"><span>Nivel de 0 °C</span><strong id="perfilCero">—</strong><small>Altura sobre el terreno</small></div>
+        <div class="tarjeta-perfil"><span>PBL</span><strong id="perfilPblNivel">—</strong><small>Altura y presión estimadas</small></div>
+        <div class="tarjeta-perfil"><span>Temperatura de disparo</span><strong id="perfilTempDisparoCard">—</strong><small>Convective temperature</small></div>
+      </div>
+
+      <div class="perfil-resumen" id="perfilResumen">
+        <div class="tarjeta-perfil"><span>Haines bajo</span><strong id="perfilHainesBajo">—</strong><small>950–850 hPa</small></div>
+        <div class="tarjeta-perfil"><span>Haines medio</span><strong id="perfilHainesMedio">—</strong><small>850–700 hPa</small></div>
+        <div class="tarjeta-perfil"><span>Haines alto</span><strong id="perfilHainesAlto">—</strong><small>700–500 hPa</small></div>
+        <div class="tarjeta-perfil"><span>Cizalladura 0–6 km</span><strong id="perfilShear6">—</strong><small>Vector total</small></div>
+        <div class="tarjeta-perfil"><span>Cizalladura 0–3 km</span><strong id="perfilShear3">—</strong><small>Vector total</small></div>
+        <div class="tarjeta-perfil"><span>Inversión baja</span><strong id="perfilInversion">—</strong><small>Hasta 3 km AGL</small></div>
+      </div>
+      <p class="nota-metodo">En el meteograma, CAPE es el valor nativo de AROME. Dentro del Skew-T se mantiene un SBCAPE y CIN calculados en el navegador con una parcela superficial para diagnosticar el perfil. Los niveles termodinámicos se muestran en hPa y también en metros AGL. Los índices Haines son orientativos.</p>
+    </section>
+
+    <section class="panel tabla-panel tabla-nocturna-panel">
+      <div class="cabecera-panel">
+        <div>
+          <p class="etiqueta">VIGILANCIA NOCTURNA</p>
+          <h2>Noches cálidas y recuperación de humedad</h2>
+          <p class="descripcion-seccion">Cálculo entre la puesta de sol y el amanecer siguiente.</p>
+        </div>
+      </div>
+      <div class="tabla-desplazable">
+        <table>
+          <thead>
+            <tr>
+              <th>Noche</th>
+              <th>T. mínima nocturna</th>
+              <th>Clasificación</th>
+              <th>HR máxima nocturna</th>
+              <th>Recuperación</th>
+              <th>DPV máximo nocturno</th>
+              <th>Señal</th>
+            </tr>
+          </thead>
+          <tbody id="tablaNocturna">
+            <tr><td colspan="7">Cargando análisis nocturno…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota-metodo">Tropical: mínima ≥20 °C · Ecuatorial: ≥25 °C · Tórrida: ≥30 °C · Recuperación baja: HR máxima nocturna &lt;50 %.</p>
+    </section>
+
+    <section class="panel tabla-panel">
+      <div class="cabecera-panel">
+        <div>
+          <p class="etiqueta">SÍNTESIS DIARIA</p>
+          <h2>Resumen por días</h2>
+        </div>
+      </div>
+      <div class="tabla-desplazable">
+        <table>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>T. mín./máx.</th>
+              <th>HR mín./máx.</th>
+              <th>DPV máx.</th>
+              <th>Racha máx.</th>
+              <th>Dirección</th>
+              <th>Precip.</th>
+              <th>CAPE máx.</th>
+            </tr>
+          </thead>
+          <tbody id="tablaDiaria">
+            <tr><td colspan="8">Cargando predicción inicial…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Predicción automática:</strong> <span id="modeloFuente">Auto · resolución variable</span>, suministrada mediante Open-Meteo.</p>
+    <p><strong>Cartografía:</strong> OpenStreetMap / OpenTopoMap. Límite provincial mediante servicio cartográfico público.</p>
+    <p>Las cuatro gráficas comparativas (temperaturas, humedad, viento y precipitaciones) utilizan GFS, ECMWF IFS 0,25° (~25 km) e ICON-EU (~6,5 km; pronóstico limitado a 5 días), con resoluciones espaciales distintas. Hay dos opciones AROME independientes: AROME 2,5 km y AROME HD 1,3 km (malla API ~1,5 km), ambas limitadas a 48 horas. Con AROME HD, las variables de superficie, el DPV calculado y el CAPE nativo proceden de HD 0,01°. CIN, LI, T850, T500, HR700, Skew-T y hodógrafa se obtienen del perfil AROME 2,5 km y se identifican claramente. La PBL es una estimación de Richardson volumétrico 0,25 con viento y termodinámica del perfil AROME 2,5 km, no una PBL nativa; en ausencia de datos suficientes no se representa. En modo global, el resumen operativo y la dirección del viento utilizan GFS como referencia; el DPV se calcula con AROME 2,5 km, sin sustituir sus datos por otros modelos. En modo HD el CAPE del meteograma es nativo de AROME HD; en los demás modos utiliza AROME 2,5 km. CIN y LI se calculan siempre con el perfil AROME 2,5 km, también cuando se ha seleccionado HD, sin modificar el CAPE HD. Dentro del Skew-T, el SBCAPE/CIN y los niveles termodinámicos se calculan desde el perfil y estos niveles se expresan en hPa y metros AGL. El perfil vertical y el Skew-T usan <span id="fuentePerfilPie">el modelo correspondiente</span>: GFS en modo global y AROME France en modo AROME.</p>
+    <p>Observaciones de estaciones: AEMET OpenData y SiAR-MAPA cuando los archivos actualizados están disponibles. Información orientativa; los avisos y predicciones oficiales corresponden a AEMET.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app-v684.js?v=6.9.7"></script>
+  <script src="comparativas-v1.js?v=1.7.0"></script>
+  <script src="umbrales-v1.js?v=1.2.0"></script>
+  <script src="vegetacion-v1.js?v=1.0.0"></script>
+</body>
+</html>

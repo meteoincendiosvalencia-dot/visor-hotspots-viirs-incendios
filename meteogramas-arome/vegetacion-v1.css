@@ -1,0 +1,22 @@
+/* Ampliación acotada: no modifica los estilos del meteograma v6.8.4. */
+.vegetacion-panel { margin: 20px 0; overflow: hidden; }
+.vegetacion-panel .cabecera-vegetacion { background: #e7f2e9; border-bottom: 1px solid #cfe0d1; }
+.vegetacion-panel .cabecera-vegetacion h2 { color: #1d5e3b; }
+.vegetacion-coordenadas { color: #466c57; font-size: .79rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vegetacion-bloques { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px; padding: 18px; }
+.vegetacion-bloques > div { min-width: 0; }
+.vegetacion-bloques h3 { margin: 0 0 10px; font-size: .97rem; color: #275b40; }
+.vegetacion-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 10px; }
+.vegetacion-indicador { display: flex; flex-direction: column; min-width: 0; padding: 12px; border: 1px solid #cfded5; border-radius: 12px; background: #f7fbf8; }
+.vegetacion-indicador .vegetacion-nombre { font-size: .81rem; font-weight: 850; color: #256048; letter-spacing: .03em; }
+.vegetacion-valor { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; margin: 5px 0; color: #193a2b; font-variant-numeric: tabular-nums; }
+.vegetacion-nivel { min-height: 2em; color: #295e49; font-weight: 750; font-size: .77rem; }
+.vegetacion-indicador small { margin-top: 5px; font-size: .74rem; line-height: 1.4; color: #5b7066; }
+.vegetacion-meta { color: #637568; font-size: .74rem; line-height: 1.5; margin: 9px 0 0; }
+.vegetacion-advertencia { margin: 0; padding: 10px 18px 15px; color: #607066; font-size: .75rem; line-height: 1.55; border-top: 1px solid #e0e9e3; }
+@media (max-width: 820px) {
+  .vegetacion-bloques { grid-template-columns: 1fr; padding: 12px; }
+  .vegetacion-tarjetas { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+  .vegetacion-coordenadas { white-space: normal; }
+  .vegetacion-advertencia { padding: 10px 12px 14px; }
+}

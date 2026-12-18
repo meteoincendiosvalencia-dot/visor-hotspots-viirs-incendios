@@ -1,0 +1,29 @@
+{
+  "fuente": "Copernicus EFFIS, sistema canadiense FWI",
+  "modelo": "Météo-France",
+  "resolucion_fuente": "~10 km",
+  "fecha_dato": "2026-12-08",
+  "tipo_fecha": "pronóstico diario EFFIS para la fecha indicada",
+  "consultado_utc": "2026-12-08T20:52:42+00:00",
+  "bounds": [
+    [
+      38.534098589468,
+      -1.679271175927163
+    ],
+    [
+      40.363559526968,
+      0.1249959139165868
+    ]
+  ],
+  "width": 240,
+  "height": 240,
+  "tipo": "float32-le-gzip",
+  "nodata": "NaN",
+  "archivos": {
+    "ffmc": "ffmc.f32.gz",
+    "dmc": "dmc.f32.gz",
+    "dc": "dc.f32.gz"
+  },
+  "validos": 52915,
+  "advertencia": "Índices meteorológicos por celda de modelo, no mediciones puntuales."
+}
