@@ -1,0 +1,161 @@
+{
+  "product": "Peligro de incendios forestales AEMET",
+  "source": "AEMET",
+  "updated_utc": "2026-12-08T21:09:06.903224+00:00",
+  "base_date_aemet": "20261208",
+  "base_date_note": "D00 se calcula a partir de la fecha incluida en el nombre de los TIFF de AEMET.",
+  "layers": [
+    {
+      "day": "D00",
+      "date": "20261208",
+      "source_file": "down_20261208_peligro_p_D00.tif",
+      "png": "peligro_D00.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D01",
+      "date": "20261209",
+      "source_file": "down_20261208_peligro_p_D01.tif",
+      "png": "peligro_D01.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D02",
+      "date": "20261210",
+      "source_file": "down_20261208_peligro_p_D02.tif",
+      "png": "peligro_D02.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D03",
+      "date": "20261211",
+      "source_file": "down_20261208_peligro_p_D03.tif",
+      "png": "peligro_D03.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D04",
+      "date": "20261212",
+      "source_file": "down_20261208_peligro_p_D04.tif",
+      "png": "peligro_D04.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D05",
+      "date": "20261213",
+      "source_file": "down_20261208_peligro_p_D05.tif",
+      "png": "peligro_D05.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D06",
+      "date": "20261214",
+      "source_file": "down_20261208_peligro_p_D06.tif",
+      "png": "peligro_D06.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    },
+    {
+      "day": "D07",
+      "date": "20261215",
+      "source_file": "down_20261208_peligro_p_D07.tif",
+      "png": "peligro_D07.png",
+      "bounds": {
+        "west": -1.535000000000183,
+        "south": 37.83499999999944,
+        "east": 0.6949999999997694,
+        "north": 40.79499999999885
+      },
+      "crs": "EPSG:4326",
+      "width": 223,
+      "height": 296
+    }
+  ],
+  "legend": [
+    {
+      "value": 1,
+      "label": "Muy bajo",
+      "color": "#4B96E3"
+    },
+    {
+      "value": 2,
+      "label": "Bajo",
+      "color": "#51D1F6"
+    },
+    {
+      "value": 3,
+      "label": "Moderado",
+      "color": "#57E520"
+    },
+    {
+      "value": 4,
+      "label": "Alto",
+      "color": "#F9FB2F"
+    },
+    {
+      "value": 5,
+      "label": "Muy alto",
+      "color": "#EF8504"
+    },
+    {
+      "value": 6,
+      "label": "Extremo",
+      "color": "#F52300"
+    }
+  ]
+}
