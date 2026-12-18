@@ -390,52 +390,82 @@
     map.createPane("boundaryPane");
     map.getPane("boundaryPane").style.zIndex = 360;
 
-    function updateDataStatus(data) {
-      const element = document.getElementById("ipif-data-status");
-      const dateCode = String(data?.base_date_aemet || "");
-      const dateOk = /^\d{8}$/.test(dateCode);
-      if (!dateOk) {
-        element.textContent = "⚠️ No se ha podido verificar la fecha de emisión de AEMET.";
-        return;
-      }
-
-      // Fecha civil peninsular para evitar desfases cerca de medianoche.
-      const fields = Object.fromEntries(
+    // La fecha enviada por GitHub Pages (cabecera HTTP Date) evita relojes
+    // locales mal configurados. D00 es emisión; D07 es validez, no son iguales.
+    function getPeninsularToday(referenceDate) {
+      const parts = Object.fromEntries(
         new Intl.DateTimeFormat("es-ES", {
           timeZone: "Europe/Madrid",
           year: "numeric", month: "2-digit", day: "2-digit"
-        }).formatToParts(new Date()).filter(x => x.type !== "literal")
+        }).formatToParts(referenceDate).filter(x => x.type !== "literal")
           .map(x => [x.type, Number(x.value)])
       );
-      const today = Date.UTC(fields.year, fields.month - 1, fields.day);
-      const issued = Date.UTC(+dateCode.slice(0, 4), +dateCode.slice(4, 6), +dateCode.slice(6, 8));
-      const age = Math.round((today - issued) / 86400000);
-      const dateDisplay = dateCode.slice(6, 8) + "/" + dateCode.slice(4, 6) +
-        "/" + dateCode.slice(0, 4);
-      const valid = Array.isArray(data.layers) && data.layers.length
-        ? data.layers.map(x => String(x.date || "")).sort().at(-1)
-        : null;
-      const validDisplay = valid && /^\d{8}$/.test(valid)
-        ? valid.slice(6, 8) + "/" + valid.slice(4, 6) + "/" + valid.slice(0, 4)
-        : "sin verificar";
+      return Date.UTC(parts.year, parts.month - 1, parts.day);
+    }
 
-      if (!Number.isFinite(age) || age < -1 || age >= 2) {
-        element.textContent = "⚠️ IPIF NO ACTUALIZADO. Emisión: " + dateDisplay +
-          " · Última fecha de validez: " + validDisplay +
-          ". No utilizar como información operativa actual.";
+    function getCodeDate(code) {
+      if (!/^\d{8}$/.test(String(code || ""))) return NaN;
+      const str = String(code);
+      const year = +str.slice(0, 4), month = +str.slice(4, 6), day = +str.slice(6, 8);
+      const result = Date.UTC(year, month - 1, day);
+      const check = new Date(result);
+      return check.getUTCFullYear() === year &&
+        check.getUTCMonth() === month - 1 && check.getUTCDate() === day
+          ? result : NaN;
+    }
+
+    function formatCode(code) {
+      return code.slice(6, 8) + "/" + code.slice(4, 6) + "/" + code.slice(0, 4);
+    }
+
+    function updateDataStatus(data, serverDate) {
+      const element = document.getElementById("ipif-data-status");
+      const dateCode = String(data?.base_date_aemet || "");
+      const layers = Array.isArray(data?.layers) ? data.layers : [];
+      const dates = layers.map(layer => String(layer?.date || ""));
+      const issued = getCodeDate(dateCode);
+      const validCode = dates.every(d => Number.isFinite(getCodeDate(d))) && dates.length
+        ? dates.slice().sort().at(-1) : "";
+      const validEnd = getCodeDate(validCode);
+
+      if (!Number.isFinite(issued) || !Number.isFinite(validEnd)) {
+        element.textContent = "⚠️ No se ha podido verificar la fecha de emisión o validez del IPIF AEMET.";
         element.style.borderColor = "#c0392b";
         element.style.background = "#ffe5e5";
         element.style.color = "#8b1720";
+        return;
+      }
+
+      const responseTime = new Date(serverDate || "");
+      const trustedTime = Number.isFinite(responseTime.getTime()) ? responseTime : new Date();
+      const today = getPeninsularToday(trustedTime);
+      const age = Math.round((today - issued) / 86400000);
+      const issueText = "Emisión AEMET: " + formatCode(dateCode) +
+        " · Mapas disponibles hasta: " + formatCode(validCode) + ".";
+      element.dataset.referenceDate = new Date(today).toISOString().slice(0, 10);
+
+      if (today > validEnd || age < -1) {
+        element.textContent = "⚠️ IPIF CADUCADO O FECHA INCOHERENTE. " +
+          issueText + " No utilizar estas capas para decisiones operativas actuales.";
+        element.style.borderColor = "#c0392b";
+        element.style.background = "#ffe5e5";
+        element.style.color = "#8b1720";
+      } else if (age >= 2) {
+        element.textContent = "⚠️ IPIF SIN EMISIÓN RECIENTE. " + issueText +
+          " Las fechas de validez no significan que se haya publicado una emisión nueva. " +
+          " Comprobar la última actualización antes de uso operativo.";
+        element.style.borderColor = "#b97712";
+        element.style.background = "#fff2cf";
+        element.style.color = "#6b4600";
       } else {
-        element.textContent = "IPIF AEMET · Emisión: " + dateDisplay +
-          " · Mapas disponibles hasta: " + validDisplay + ".";
+        element.textContent = "✓ IPIF AEMET con emisión reciente. " + issueText;
         element.style.borderColor = "#558465";
         element.style.background = "#e8f4eb";
         element.style.color = "#214b2e";
       }
     }
 
-    function formatPeninsularTime(isoString) {
+        function formatPeninsularTime(isoString) {
       if (!isoString) return "—";
 
       const date = new Date(isoString);
@@ -653,18 +683,20 @@
     Promise.all([
       fetch("layers.json?v=" + new Date().getTime()).then(r => {
         if (!r.ok) throw new Error("No se pudo cargar layers.json");
-        return r.json();
+        const responseDate = r.headers.get("Date");
+        return r.json().then(data => ({data, responseDate}));
       }),
       fetch("cv.geojson?v=" + new Date().getTime()).then(r => {
         if (!r.ok) throw new Error("No se pudo cargar cv.geojson");
         return r.json();
       })
     ])
-    .then(([layersData, cvData]) => {
+    .then(([layersResult, cvData]) => {
+      const layersData = layersResult.data;
       layersInfo = layersData;
       cvGeoJson = cvData;
       updatedUTC = layersData.updated_utc || "";
-      updateDataStatus(layersData);
+      updateDataStatus(layersData, layersResult.responseDate);
 
       if (!layersData.layers || layersData.layers.length === 0) {
         throw new Error("layers.json no contiene capas");
