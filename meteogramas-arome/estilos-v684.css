@@ -773,3 +773,23 @@ th { border-bottom-color: rgba(255,255,255,.18); }
   .meteo-controles-umbrales { padding: 9px 10px; }
   .meteo-coincidencias { padding: 10px 11px; }
 }
+
+/* MetVlc · Contornos de cajas para mejorar la lectura (18/12/2026).
+   Los bordes superiores de color siguen identificando cada sección. */
+.panel {
+  border-left-color: #334155;
+  border-right-color: #334155;
+  border-bottom-color: #334155;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .08);
+}
+.controles { border-top-color: #334155; }
+
+/* Contorno secundario en gráficas, resúmenes y tarjetas, sin alterar sus colores. */
+.grafico,
+.tarjeta,
+.tarjeta-observacion,
+.tarjeta-perfil,
+.mixing-resumen > div,
+.vegetacion-indicador {
+  border-color: rgba(15, 23, 42, .35);
+}
