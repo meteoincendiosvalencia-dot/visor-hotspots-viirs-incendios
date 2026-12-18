@@ -240,9 +240,8 @@
       <p>
         Producto georreferenciado oficial · Fuente: AEMET · Comunitat Valenciana
       </p>
-      <p role="alert" style="border:2px solid #d88a00;background:#fff2c2;color:#593900;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;line-height:1.45;">
-        ⚠️ COPIA HISTÓRICA — Datos AEMET emitidos el 8 de diciembre de 2026 (D00–D07: 8–15 de diciembre).
-        No se actualizan automáticamente y NO deben utilizarse para decisiones operativas actuales.
+      <p id="ipif-data-status" role="status" aria-live="polite" style="border:2px solid #d88a00;background:#fff2c2;color:#593900;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;line-height:1.45;">
+        Comprobando la fecha de emisión del IPIF de AEMET…
       </p>
     </section>
 
@@ -390,6 +389,51 @@
 
     map.createPane("boundaryPane");
     map.getPane("boundaryPane").style.zIndex = 360;
+
+    function updateDataStatus(data) {
+      const element = document.getElementById("ipif-data-status");
+      const dateCode = String(data?.base_date_aemet || "");
+      const dateOk = /^\d{8}$/.test(dateCode);
+      if (!dateOk) {
+        element.textContent = "⚠️ No se ha podido verificar la fecha de emisión de AEMET.";
+        return;
+      }
+
+      // Fecha civil peninsular para evitar desfases cerca de medianoche.
+      const fields = Object.fromEntries(
+        new Intl.DateTimeFormat("es-ES", {
+          timeZone: "Europe/Madrid",
+          year: "numeric", month: "2-digit", day: "2-digit"
+        }).formatToParts(new Date()).filter(x => x.type !== "literal")
+          .map(x => [x.type, Number(x.value)])
+      );
+      const today = Date.UTC(fields.year, fields.month - 1, fields.day);
+      const issued = Date.UTC(+dateCode.slice(0, 4), +dateCode.slice(4, 6), +dateCode.slice(6, 8));
+      const age = Math.round((today - issued) / 86400000);
+      const dateDisplay = dateCode.slice(6, 8) + "/" + dateCode.slice(4, 6) +
+        "/" + dateCode.slice(0, 4);
+      const valid = Array.isArray(data.layers) && data.layers.length
+        ? data.layers.map(x => String(x.date || "")).sort().at(-1)
+        : null;
+      const validDisplay = valid && /^\d{8}$/.test(valid)
+        ? valid.slice(6, 8) + "/" + valid.slice(4, 6) + "/" + valid.slice(0, 4)
+        : "sin verificar";
+
+      if (!Number.isFinite(age) || age < -1 || age >= 2) {
+        element.textContent = "⚠️ IPIF NO ACTUALIZADO. Emisión: " + dateDisplay +
+          " · Última fecha de validez: " + validDisplay +
+          ". No utilizar como información operativa actual.";
+        element.style.borderColor = "#c0392b";
+        element.style.background = "#ffe5e5";
+        element.style.color = "#8b1720";
+      } else {
+        element.textContent = "IPIF AEMET · Emisión: " + dateDisplay +
+          " · Mapas disponibles hasta: " + validDisplay + ".";
+        element.style.borderColor = "#558465";
+        element.style.background = "#e8f4eb";
+        element.style.color = "#214b2e";
+      }
+    }
 
     function formatPeninsularTime(isoString) {
       if (!isoString) return "—";
@@ -620,6 +664,7 @@
       layersInfo = layersData;
       cvGeoJson = cvData;
       updatedUTC = layersData.updated_utc || "";
+      updateDataStatus(layersData);
 
       if (!layersData.layers || layersData.layers.length === 0) {
         throw new Error("layers.json no contiene capas");
@@ -641,6 +686,8 @@
 
       document.getElementById("metadata").innerHTML =
         "Error al cargar el producto de peligro de incendios AEMET.";
+      document.getElementById("ipif-data-status").textContent =
+        "⚠️ No es posible verificar datos actuales. No usar operacionalmente.";
 
       console.error(error);
     });

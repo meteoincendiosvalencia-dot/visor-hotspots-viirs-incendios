@@ -145,7 +145,7 @@ def get_day_code(path: Path) -> str:
     if match:
         return f"D{match.group(1)}"
 
-    return "D00"
+    raise ValueError(f"GeoTIFF sin código D00..D07: {path.name}")
 
 
 def get_day_offset(day_code: str) -> int:
@@ -209,12 +209,11 @@ def get_base_date_from_tifs(tifs):
 
     unique_dates = sorted(set(dates))
 
-    if len(unique_dates) > 1:
-        print("Aviso: se han encontrado varias fechas base en los TIFF:")
-        for d in unique_dates:
-            print(" -", d)
-
-        print("Se usará la fecha más antigua como D00:", unique_dates[0])
+    if len(unique_dates) != 1:
+        raise RuntimeError(
+            "AEMET devolvió TIFF de distintas fechas base; se aborta para no "
+            "mezclar predicciones de emisiones diferentes: " + repr(unique_dates)
+        )
 
     return unique_dates[0]
 
@@ -404,9 +403,9 @@ def raster_to_png(tif_path: Path, png_path: Path, cv_geometries):
         print("Píxeles visibles en PNG:", alpha_pixels)
 
         if alpha_pixels == 0:
-            print(
-                "Aviso: el PNG no tiene píxeles visibles. "
-                "Puede que el TIFF no tenga valores 1-6 dentro de la CV."
+            raise RuntimeError(
+                "GeoTIFF sin píxeles de peligro válidos en la Comunitat Valenciana. "
+                "No se publicarán mapas vacíos."
             )
 
         img = Image.fromarray(rgba, mode="RGBA")
@@ -470,6 +469,16 @@ def main():
         base_date = get_base_date_from_tifs(tifs)
 
         print("Fecha base AEMET para D00:", base_date)
+        today_utc = datetime.now(timezone.utc).date()
+        if base_date < today_utc - timedelta(days=2):
+            raise RuntimeError(
+                f"Los GeoTIFF de AEMET son antiguos: {base_date}; hoy UTC es {today_utc}. "
+                "Se conserva la versión publicada y no se finge una actualización."
+            )
+        if base_date > today_utc + timedelta(days=1):
+            raise RuntimeError(
+                f"Fecha de emisión futura inesperada: {base_date}; hoy UTC es {today_utc}."
+            )
 
         for old_png in DOCS_DIR.glob("peligro_D*.png"):
             print("Eliminando capa antigua:", old_png.name)
