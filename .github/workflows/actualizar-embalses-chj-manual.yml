@@ -1,10 +1,6 @@
 name: SAIH Júcar · importar parte semanal CHJ (manual)
 on:
   workflow_dispatch:
-  # Verificación puntual de la corrección del importador. No hay cron.
-  push:
-    paths:
-      - '.github/workflows/actualizar-embalses-chj-manual.yml'
 
 permissions:
   contents: write
