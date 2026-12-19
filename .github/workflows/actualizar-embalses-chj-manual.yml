@@ -27,8 +27,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Comprobar extractor PDF
-        run: command -v pdftotext
+      - name: Preparar lector de PDF
+        run: python -m pip install 'pypdf>=6,<7'
       - name: Importar parte CHJ, validar fechas y valores
         run: python hidrologia-saih/scripts/actualizar_embalses_chj.py
       - name: Publicar SOLO el JSON semanal validado

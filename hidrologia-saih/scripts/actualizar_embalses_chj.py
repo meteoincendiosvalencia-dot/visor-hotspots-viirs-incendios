@@ -7,7 +7,8 @@ si la extracción es coherente y el parte es reciente.
 """
 import json
 import re
-import subprocess
+import io
+from pypdf import PdfReader
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
@@ -74,13 +75,12 @@ ROW = re.compile(
 def parse_report(pdf):
     if not pdf.startswith(b"%PDF"):
         raise RuntimeError("La CHJ no devolvió un PDF")
-    run = subprocess.run(
-        ["pdftotext", "-f", "1", "-l", "1", "-layout", "-nopgbrk", "-", "-"],
-        input=pdf, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=25
-    )
-    if run.returncode:
-        raise RuntimeError(f"pdftotext falló: {run.stderr[:300]!r}")
-    txt=run.stdout.decode("utf-8",errors="replace")
+    reader = PdfReader(io.BytesIO(pdf))
+    if not reader.pages:
+        raise RuntimeError("PDF sin páginas")
+    txt = reader.pages[0].extract_text(extraction_mode="layout", layout_mode_space_vertically=False) or ""
+    if len(txt) < 400:
+        raise RuntimeError("PDF sin texto extraíble en la primera página")
     # PDF original publicado en la web: sin OCR y sin transcribir valores.
     values=[]
     for line in txt.splitlines():
