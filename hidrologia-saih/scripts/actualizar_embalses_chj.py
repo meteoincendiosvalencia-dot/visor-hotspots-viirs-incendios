@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Actualización manual de embalses desde el último parte semanal oficial CHJ.
 
-No es un API SAIH tiempo real. Fuente XML oficial = índice de PDF;
+No es un API SAIH tiempo real. La fuente XML oficial es solo un índice antiguo de PDF;
 los volúmenes solo se extraen del PDF fechado. Publica JSON únicamente
 si la extracción es coherente y el parte es reciente.
 """
@@ -33,34 +33,31 @@ def read(url, limit=MAX_SIZE):
             raise RuntimeError("Respuesta CHJ mayor que límite permitido")
         return data
 
-def latest_pdf(index_xml, today):
-    root = ElementTree.fromstring(index_xml)
-    if root.tag != "Tema":
-        raise RuntimeError("XML de la CHJ con estructura desconocida")
-    candidates = []
-    for node in root.iter("Dato"):
-        s = (node.text or "").strip()
-        unquoted = urllib.parse.unquote(s)
-        found = re.findall(r"(?<!\d)((?:19|20)\d{6})(?!\d)", unquoted)
-        if not found or not unquoted.lower().endswith(".pdf"):
-            continue
+def latest_pdf(today):
+    """El XML de reutilización está atrasado (hasta 2017).
+
+    Las publicaciones actuales siguen la convención oficial CHJ
+    ParteEmbalses YYYYMMDD.pdf, comprobada con partes de 2026.
+    Se consultan como máximo las tres últimas fechas de lunes.
+    """
+    from datetime import timedelta
+    last_monday=today-timedelta(days=today.weekday())
+    for i in range(3):
+        day=last_monday-timedelta(days=7*i)
+        if (today-day).days > 16:
+            break
+        path=(f"/es-es/medioambiente/estadoembalses/Documents/"
+              f"Partes año {day.year}/ParteEmbalses {day:%Y%m%d}.pdf")
+        url="https://www.chj.es"+urllib.parse.quote(path, safe="/")
         try:
-            day = datetime.strptime(found[-1], "%Y%m%d").date()
-        except ValueError:
+            pdf=read(url)
+        except Exception as exc:
+            print("Parte no disponible:",day,type(exc).__name__,str(exc)[:180])
             continue
-        if day > today:
-            continue
-        parsed = urllib.parse.urlparse(s.replace("http://", "https://", 1))
-        if parsed.hostname not in {"www.chj.es", "chj.es"}:
-            continue
-        candidates.append((day, s.replace("http://", "https://", 1)))
-    if not candidates:
-        raise RuntimeError("El XML no incluye partes oficiales fechados")
-    candidates.sort(key=lambda x: x[0], reverse=True)
-    day,url=candidates[0]
-    if (today-day).days > 16:
-        raise RuntimeError(f"El último parte es antiguo ({day}); se conserva el JSON anterior")
-    return day,url
+        if pdf.startswith(b"%PDF"):
+            return day,url,pdf
+        print("Descarga CHJ sin firma PDF:",day)
+    raise RuntimeError("No se encontró un parte semanal oficial reciente. Se conservan datos anteriores.")
 
 def parse_number(s):
     return float(s.replace(".", "").replace(",", "."))
@@ -105,13 +102,15 @@ def parse_report(pdf):
 
 def main():
     today=datetime.now(ZoneInfo("Europe/Madrid")).date()
-    index=read(INDEX, 2_500_000)
-    if not index.lstrip().startswith(b"<"):
-        raise RuntimeError("La fuente oficial ha dejado de responder con XML")
-    report_day,url=latest_pdf(index,today)
+    report_day,url,pdf=latest_pdf(today)
     print("Parte CHJ:",report_day,"URL:",url)
-    pdf=read(url)
-    rows,_=parse_report(pdf)
+    rows,pdf_text=parse_report(pdf)
+    expected=report_day.strftime("%d-%m-%Y")
+    if expected not in pdf_text:
+        raise RuntimeError(
+            f"La fecha impresa en el PDF no coincide con la ruta ({expected}). "
+            "No se publicarán datos sin verificación de fecha."
+        )
     doc={
         "source":"Confederación Hidrográfica del Júcar (CHJ)",
         "source_type":"parte semanal oficial (NO tiempo real SAIH)",
