@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Comprobar extractor PDF
-        run: pdftotext -v
+        run: command -v pdftotext
       - name: Importar parte CHJ, validar fechas y valores
         run: python hidrologia-saih/scripts/actualizar_embalses_chj.py
       - name: Publicar SOLO el JSON semanal validado
