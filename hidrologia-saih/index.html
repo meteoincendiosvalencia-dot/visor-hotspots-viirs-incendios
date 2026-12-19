@@ -100,14 +100,15 @@
       <div class="count" id="listCount">Cargando catálogo…</div>
       <div class="station-scroll" id="stationList" role="list"></div>
       <div class="section" style="margin-top:auto;border-bottom:0;border-top:1px solid #dde5ec">
-        <h2>Lecturas hidrológicas</h2>
-        <div id="dataStatus" role="status" aria-live="polite">Comprobando datos publicados…</div>
+        <h2>Datos hidrológicos</h2>
+        <div id="weeklyStatus" role="status" aria-live="polite" style="margin-bottom:10px;font-size:12px;padding:10px 12px;border:1px solid #d9e3ea;border-radius:9px;background:#f8fafc">Comprobando parte semanal de embalses CHJ…</div>
+        <div id="dataStatus" role="status" aria-live="polite">Comprobando lecturas SAIH recientes…</div>
         <button id="btnData" class="button" type="button" style="width:100%;margin-top:10px">Cargar últimos datos publicados</button>
-        <p class="muted" style="margin:8px 0 0">Este botón solo relee datos ya publicados. No dispara GitHub Actions ni accede a credenciales.</p>
+        <p class="muted" style="margin:8px 0 0">El botón solo relee archivos publicados: no ejecuta GitHub Actions ni consulta servicios protegidos. Los volúmenes CHJ son semanales; los caudales en tiempo real necesitan una fuente autorizada.</p>
       </div>
     </aside>
   </div>
-  <p class="sources">Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
+  <p class="sources">Parte semanal de embalses: <a href="https://www.chj.es/es-es/medioambiente/estadoembalses/Paginas/Estadoembalses.aspx" target="_blank" rel="noopener noreferrer">CHJ · Estado de embalses</a>. Las cifras se toman del PDF oficial y se identifican por fecha (no son observaciones SAIH en tiempo real). Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -117,7 +118,7 @@
 var COLORS={embalse:"#16856b",aforo:"#246cbd",pluviometro:"#c07c22"};
 var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro"};
 var types=["embalse","aforo","pluviometro"];
-var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,selected=new Set(types),search="",cvBoundary=null;
+var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,weeklyByName=new Map(),weeklyReport=null,selected=new Set(types),search="",cvBoundary=null;
 function el(id){return document.getElementById(id)}
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
 function normalize(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
@@ -129,9 +130,33 @@ var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){va
 map.addControl(new Legend());
 types.forEach(function(t){layers[t]=typeof L.markerClusterGroup==="function"?L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,spiderfyOnMaxZoom:true}):L.layerGroup();layers[t].addTo(map)});
 function asDate(iso){var t=Date.parse(iso||"");return Number.isFinite(t)?t:NaN}
+// Los embalses tienen un parte SEMANAL separado; no se confunde con un SAIH tiempo real.
+function embalseKey(name){
+  var key=normalize(name).replace(/^embalse\s+/,"").replace(/^(de|del)\s+/,"").replace(/^la\s+/,"");
+  var aliases={"sitjar":"sichar","tous":"tous-la ribera"};
+  return aliases[key]||key;
+}
+function weeklyValue(feature){
+  if(feature.properties.tipo!=="embalse")return null;
+  var record=weeklyByName.get(embalseKey(feature.properties.nombre));
+  return record&&Number.isFinite(record.volume_hm3)&&Number.isFinite(record.percent)?record:null;
+}
 function stationValue(feature){var p=feature.properties,reading=readings[p.variable];if(!reading||!Number.isFinite(Number(reading.value)))return null;var when=asDate(reading.measured_at_utc);if(!Number.isFinite(when)||when>Date.now()+5*60000||Date.now()-when>90*60000)return null;return {value:Number(reading.value),time:new Date(when).toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"})}}
 function content(f){var p=f.properties,r=stationValue(f),out='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">'+esc(LABELS[p.tipo])+' · '+esc(p.municipio||"Municipio no indicado")+'</div><div class="popmuted">Código: '+esc(p.id)+' · Variable: '+esc(p.variable)+'</div>';
 out+='<div class="popdata">'+(r?'<strong>'+esc(r.value.toLocaleString("es-ES",{maximumFractionDigits:2}))+' '+esc(p.unidad)+'</strong><div>Lectura: '+esc(r.time)+' (provisional)</div>':'<strong>Sin lectura actual verificada</strong><div>Consultar datos oficiales en SAIH Júcar.</div>')+'</div>';
+var w=weeklyValue(f);
+if(w&&weeklyReport){
+  var dt=weeklyReport.report_date;
+  var number=function(v){return Number(v).toLocaleString("es-ES",{maximumFractionDigits:2})};
+  out+='<div class="popdata"><div class="popmuted" style="margin:0 0 5px">PARTE SEMANAL CHJ · '+esc(dt.split("-").reverse().join("/"))+'</div>'+
+    '<strong>'+esc(number(w.volume_hm3))+' hm³</strong> de '+esc(number(w.capacity_hm3))+' hm³'+
+    '<div style="margin:6px 0 2px"><b>'+esc(number(w.percent))+' %</b> de llenado · variación semanal '+
+    esc((w.change_week_hm3>=0?"+":"")+number(w.change_week_hm3))+' hm³</div>'+
+    '<div style="height:7px;border-radius:4px;background:#d7e3ed;margin:6px 0 6px;overflow:hidden"><div style="height:100%;width:'+
+    Math.max(0,Math.min(100,w.percent))+'%;background:#16856b"></div></div>'+
+    '<div class="popmuted">No es lectura en tiempo real. Informe oficial fechado.</div></div>'+
+    '<a href="'+esc(weeklyReport.source_url)+'" target="_blank" rel="noopener noreferrer">Ver parte semanal CHJ ↗</a><br>';
+}
 return out+'<a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">Abrir SAIH oficial ↗</a>'}
 function markerIcon(t){return L.divIcon({className:"",html:'<div class="marker-pin" style="background:'+COLORS[t]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
 function filtered(){return all.filter(function(f){var p=f.properties;return selected.has(p.tipo)&&(!search||normalize(p.nombre+" "+p.municipio+" "+p.variable).includes(search))})}
@@ -148,15 +173,53 @@ if(n===0){status("Sin fuente de lecturas en tiempo real autorizada. Mapa disponi
 else{var stamp=asDate(data.updated_at_utc);var age=Date.now()-stamp;var source=String(data.source||"Fuente no identificada");if(!Number.isFinite(stamp)||age<0||age>90*60000){status("Las lecturas publicadas no tienen una actualización reciente verificada. No se mostrarán como actuales. Fuente: "+source+".","warn");readings={}}
 else{status("Lecturas publicadas: "+n+" · "+new Date(stamp).toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"})+" · Fuente: "+source+". Datos provisionales.","good")}}draw();
 }catch(err){readings={};status("No se pudieron cargar las lecturas publicadas. El mapa de estaciones continúa disponible. "+err.message,"warn");draw()}finally{el("btnData").disabled=false}}
+async function reloadWeekly(){
+  var statusEl=el("weeklyStatus");
+  statusEl.textContent="Comprobando el último parte semanal CHJ…";
+  try{
+    var response=await fetch("datos/embalses_semanales.json?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    var data=await response.json();
+    var entries=Array.isArray(data.entries)?data.entries:[];
+    var validDate=/^\d{4}-\d{2}-\d{2}$/.test(data.report_date||"")?Date.parse(data.report_date+"T08:00:00+01:00"):NaN;
+    if(!entries.length||!Number.isFinite(validDate)||!/^https:\/\/www\.chj\.es\//.test(data.source_url||""))
+      throw Error("parte semanal sin datos o fecha oficial validada");
+    weeklyByName=new Map();
+    entries.forEach(function(r){
+      if(typeof r.name!=="string"||!Number.isFinite(r.volume_hm3)||!Number.isFinite(r.capacity_hm3)||!Number.isFinite(r.percent))return;
+      weeklyByName.set(embalseKey(r.name),r);
+    });
+    weeklyReport={report_date:data.report_date,source_url:data.source_url};
+    var age=Math.floor((Date.now()-validDate)/86400000);
+    var matched=all.filter(function(f){return !!weeklyValue(f)}).length;
+    statusEl.textContent="Parte semanal CHJ · "+data.report_date.split("-").reverse().join("/")+
+      " · "+matched+" embalses vinculados al mapa"+
+      (age>10?" · Parte antiguo: comprobar publicación más reciente.":" · No son lecturas en tiempo real.");
+    statusEl.style.background=age>10?"#fff1d9":"#e7f4ed";
+    statusEl.style.borderColor=age>10?"#dbb57c":"#a6d3b9";
+    statusEl.style.color=age>10?"#74470d":"#226146";
+    draw();
+  }catch(e){
+    weeklyByName.clear();
+    weeklyReport=null;
+    statusEl.textContent="Sin parte semanal válido publicado. "+e.message+". Consulta la CHJ.";
+    statusEl.style.background="#fff1df";
+    statusEl.style.borderColor="#d8b27b";
+    draw();
+  }
+}
+function reloadPublished(){
+  return Promise.all([reloadReadings(),reloadWeekly()]);
+}
 function focusCV(){if(cvBoundary&&cvBoundary.getBounds().isValid())map.fitBounds(cvBoundary.getBounds(),{padding:[15,15]});else map.fitBounds([[37.9,-1.65],[40.8,0.45]],{padding:[18,18]})}
 el("btnCV").addEventListener("click",focusCV);
 el("btnAll").addEventListener("click",function(){if(all.length)map.fitBounds(L.latLngBounds(all.map(function(f){return [f.geometry.coordinates[1],f.geometry.coordinates[0]]})),{padding:[25,25]})});
-el("btnData").addEventListener("click",reloadReadings);
+el("btnData").addEventListener("click",reloadPublished);
 document.querySelectorAll("input[data-type]").forEach(function(input){input.addEventListener("change",function(){if(input.checked)selected.add(input.dataset.type);else selected.delete(input.dataset.type);draw()})});
 el("stationSearch").addEventListener("input",function(e){search=normalize(e.target.value);draw()});
 fetch("../datos/comunitat_valenciana.geojson").then(function(r){if(!r.ok)throw Error("Sin contorno");return r.json()}).then(function(g){cvBoundary=L.geoJSON(g,{style:{color:"#334155",weight:2,fill:false,opacity:.8},interactive:false}).addTo(map)}).catch(function(){/* El mapa no depende del contorno */});
 fetch("datos/estaciones.geojson").then(function(r){if(!r.ok)throw Error("Catálogo no disponible ("+r.status+")");return r.json()}).then(function(g){if(g.type!=="FeatureCollection"||!Array.isArray(g.features))throw Error("Formato de estaciones inválido");all=g.features.filter(function(f){return f&&f.geometry&&f.geometry.type==="Point"&&f.properties&&types.includes(f.properties.tipo)&&Number.isFinite(f.geometry.coordinates[0])&&Number.isFinite(f.geometry.coordinates[1])});
-var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadReadings();
+var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadPublished();
 }).catch(function(e){el("listCount").textContent="Error de cartografía: "+e.message;status("No se puede utilizar el mapa sin catálogo de estaciones.","warn")});
 })();
 </script>
