@@ -68,8 +68,9 @@ jobs:
                       with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as t:
                           items = [i for i in t.getmembers() if i.isfile() and i.name.lower().endswith((".tif",".tiff")) and i.size <= LIMIT]
                           print(f"  GeoTIFF en TAR: {len(items)}")
-                              print("  Miembros GeoTIFF:", [i.name for i in items])
-                          for i in items[:8]:
+                          print("  Miembros GeoTIFF:", [i.name for i in items])
+                          selected = [i for i in items if any(k in i.name.lower() for k in ("cll","val","mur","for","va_","mu_"))]
+                          for i in (selected[-12:] or items[-8:]):
                               n += raster(t.extractfile(i).read(), os.path.basename(i.name))
                   except tarfile.TarError:
                       if data[:4] in (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"):
