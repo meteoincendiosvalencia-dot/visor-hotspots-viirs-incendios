@@ -1,4 +1,4 @@
 {
-  "enabled": false,
-  "reason": "Pendiente de configurar AEMET_API_KEY y ruta de Cloudflare"
+  "enabled": true,
+  "reason": "Ruta AEMET desplegada en Cloudflare; actualización manual, intervalo de 30 minutos y límite diario de 12."
 }
