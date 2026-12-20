@@ -124,7 +124,8 @@
           <p id="siarMessage" role="status" aria-live="polite">Pendiente de activar la ruta de actualización.</p>
           <a id="siarActions" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-precipitacion-siar-manual.yml" target="_blank" rel="noopener noreferrer">Primera captura SIAR (administrador)</a>
           <p id="embnetStatus" role="status" aria-live="polite">Comprobando Embalses.net…</p>
-          <a href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-precipitacion-embalses-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar Embalses.net (administrador)</a>
+          <button id="embnetUpdate" class="button primary" type="button">Actualizar Embalses.net</button>
+          <p id="embnetMessage" role="status" aria-live="polite"></p>
         </div>
         <input id="stationSearch" class="search" type="search" placeholder="Buscar estación o municipio..." aria-label="Buscar estación" style="margin-top:11px">
       </div>
@@ -408,6 +409,17 @@ async function reloadEmbnet(){
     draw();
   }catch(e){el("embnetStatus").textContent="No se pudo cargar Embalses.net. "+(embSnapshot?"Se conserva la captura anterior.":"Sin datos.")+" "+e.message;}
 }
+el("embnetUpdate").addEventListener("click",async function(){
+  var b=this,m=el("embnetMessage");if(b.disabled)return;
+  b.disabled=true;m.textContent="Enviando solicitud…";
+  try{
+    var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/precipitacion-embalses",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
+    var d=await res.json().catch(function(){return {}});
+    if(res.status===202&&d.ok===true)m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar últimos datos.";
+    else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
+    else m.textContent="No se inició la actualización ("+res.status+"). "+(typeof d.message==="string"?d.message:"");
+  }catch(e){m.textContent="Servicio de actualización no disponible."}finally{b.disabled=false}
+});
 async function configureSiar(){
   try{var cfg=await fetch("datos/precipitacion_siar_config.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error();return r.json()});
     if(cfg.enabled===true){el("siarUpdate").disabled=false;el("siarMessage").textContent="";el("siarActions").hidden=true;}
