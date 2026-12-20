@@ -20,12 +20,16 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 def request(path, token, params=()):
+    print(f"SIAR: consultando {path}", flush=True)
     url = BASE + path + "?" + urlencode([("token", token), *params])
     try:
         with build_opener(NoRedirect).open(Request(url, headers={"Accept":"application/json","User-Agent":"MetVlc-Observacion/1.0"}), timeout=55) as resp:
             raw = resp.read(20_000_001)
     except HTTPError as e:
-        raise RuntimeError(f"SIAR HTTP {e.code}; comprueba el token y límites") from None
+        # No imprimir URL, cabeceras completas ni cuerpo: pueden contener credenciales.
+        mime = e.headers.get_content_type() if e.headers else ""
+        kind = "JSON" if mime == "application/json" or mime.endswith("+json") else "HTML" if mime == "text/html" else "otro"
+        raise RuntimeError(f"SIAR HTTP {e.code} en {path}; respuesta {kind}. Revisar token, acceso y cuota.") from None
     except (URLError, TimeoutError, ValueError):
         raise RuntimeError("Error de conexión SIAR") from None
     if len(raw)>20_000_000:
@@ -35,7 +39,7 @@ def request(path, token, params=()):
     except (ValueError, UnicodeError):
         raise RuntimeError("Respuesta SIAR no es JSON") from None
     if not isinstance(data,dict) or data.get("MensajeRespuesta") or "datos" not in data:
-        raise RuntimeError("SIAR rechazó la consulta o devolvió un formato inesperado")
+        raise RuntimeError(f"SIAR rechazó {path} o devolvió un formato inesperado")
     return data["datos"]
 
 def coord(value, axis):
