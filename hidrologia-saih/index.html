@@ -63,8 +63,8 @@
     .maplegend div{white-space:nowrap}
     .marker-pin{width:11px;height:11px;margin:2px auto;border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.48)}
     .marker-leader{position:absolute;left:50%;top:50%;height:1.5px;background:#116b56;transform-origin:0 50%;pointer-events:none;opacity:.85}
-    .marker-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#116b56;color:#fff;border:1px solid #fff;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.35);font:800 12px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-    .maplegend .legend-value{display:inline-block;background:#116b56;color:white;border-radius:4px;padding:1px 4px;font-weight:800;line-height:1.2;margin-right:5px}
+    .marker-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#116b56;font:750 12px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:1px 0 1px #fff,-1px 0 1px #fff,0 1px 1px #fff,0 -1px 1px #fff,1px 1px 1px #fff,-1px -1px 1px #fff;cursor:pointer}
+    .maplegend .legend-value{display:inline-block;color:#116b56;font-weight:800;line-height:1.2;margin-right:5px}
     .rain-controls{display:grid;gap:8px;margin-top:12px;padding:10px;border:1px solid #cbd9e3;border-radius:9px;background:#f8fafc}
     .rain-controls select{width:100%;padding:8px;border:1px solid #a8bbca;border-radius:7px;background:white;color:var(--ink);font:inherit}
     .rain-controls p{margin:0;font-size:12px;color:#465e70}
@@ -73,7 +73,7 @@
     .button:disabled{opacity:.55;cursor:not-allowed}
     .rain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;font-size:12px;margin:6px 0}
     .rain-grid div{background:#f1f7fa;padding:5px;border-radius:4px}
-    .marker-value.rain-old{opacity:.65;border:1px dashed #fff}
+    .marker-value.rain-old{opacity:.82;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1px}
     @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{min-height:0}#map{height:56vh;min-height:410px}.station-scroll{max-height:260px}}
     @media(max-width:520px){header{padding:14px}.app{padding:0 8px;margin-top:10px}.toolbar{gap:5px}.stat{min-width:92px;padding:6px 8px}.stat b{font-size:14px}.stat span{font-size:10px}#map{height:53vh;min-height:360px}.section{padding:12px}}
   </style>
@@ -104,17 +104,17 @@
         <h2>Capas y estaciones</h2>
         <div class="filters">
           <label class="filter"><input type="checkbox" data-type="embalse" checked><span class="dot" style="background:#16856b"></span>Embalses<small id="countEmb">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="aforo" checked><span class="dot" style="background:#246cbd"></span>Aforos de ríos<small id="countAfo">—</small></label>
+          <label class="filter"><input type="checkbox" data-type="aforo"><span class="dot" style="background:#246cbd"></span>Aforos de ríos<small id="countAfo">—</small></label>
           <label class="filter"><input type="checkbox" data-type="pluviometro"><span class="dot" style="background:#c07c22"></span>Inventario SAIH<small id="countLlu">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="lluvia" checked><span class="dot" style="background:#2563eb"></span>Precipitación AEMET<small id="countObs">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="siar" checked><span class="dot" style="background:#0d9488"></span>Precipitación SIAR<small id="countSiar">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="embnet" checked><span class="dot" style="background:#7c3aed"></span>Embalses.net (provisional)<small id="countEmbnet">—</small></label>
+          <label class="filter"><input type="checkbox" data-type="lluvia"><span class="dot" style="background:#2563eb"></span>Precipitación AEMET<small id="countObs">—</small></label>
+          <label class="filter"><input type="checkbox" data-type="siar"><span class="dot" style="background:#0d9488"></span>Precipitación SIAR<small id="countSiar">—</small></label>
+          <label class="filter"><input type="checkbox" data-type="embnet"><span class="dot" style="background:#7c3aed"></span>Embalses.net (provisional)<small id="countEmbnet">—</small></label>
         </div>
         <div class="rain-controls" id="rainControls">
           <label for="rainPeriod"><b>Precipitación acumulada (mm)</b></label>
           <select id="rainPeriod"><option value="1h">Última hora</option><option value="3h">Últimas 3 h (SIAR)</option><option value="4h">Últimas 4 h</option><option value="6h">Últimas 6 h</option><option value="8h">Últimas 8 h</option><option value="12h">Últimas 12 h</option><option value="24h" selected>Últimas 24 h</option><option value="48h">Últimas 48 h</option><option value="72h">Últimas 72 h</option><option value="day">Hoy</option></select>
           <div class="rain-scale"><span style="background:#64748b">0</span><span style="background:#0284c7">0–5</span><span style="background:#0369a1">5–20</span><span style="background:#4338ca">20–50</span><span style="background:#7e22ce">50–100</span><span style="background:#a21caf">100–250</span><span style="background:#991b1b">250+</span></div>
-          <p>Embalses.net: 1, 6, 12 y 24 h. Valores con borde discontinuo: fecha sin verificar.</p>
+          <p>Embalses.net: 1, 6, 12 y 24 h. Valores subrayados con puntos: fecha sin verificar.</p>
           <p id="rainStatus" role="status" aria-live="polite">Comprobando captura publicada…</p>
           <button id="rainUpdate" class="button primary" type="button" disabled>Actualizar AEMET</button>
           <button id="rainLoad" class="button" type="button">Cargar últimos datos</button>
@@ -148,7 +148,7 @@
 var COLORS={embalse:"#16856b",aforo:"#246cbd",pluviometro:"#c07c22",lluvia:"#2563eb",siar:"#0d9488",embnet:"#7c3aed"};
 var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro SAIH (inventario)",lluvia:"Precipitación AEMET",siar:"Precipitación SIAR",embnet:"Precipitación Embalses.net"};
 var types=["embalse","aforo","pluviometro","lluvia","siar","embnet"];
-var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,weeklyByName=new Map(),weeklyReport=null,selected=new Set(["embalse","aforo","lluvia","siar","embnet"]),search="",cvBoundary=null;
+var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,weeklyByName=new Map(),weeklyReport=null,selected=new Set(["embalse"]),search="",cvBoundary=null;
 var rainCatalog=[],rainSnapshot=null,siarSnapshot=null,embSnapshot=null,rainPeriod="24h";
  function isRain(f){return f.properties.tipo==="lluvia"||f.properties.tipo==="siar"||f.properties.tipo==="embnet"}
 var rainLabels={"1h":"1 h","3h":"3 h","4h":"4 h","6h":"6 h","8h":"8 h","12h":"12 h","24h":"24 h","48h":"48 h","72h":"72 h",day:"Hoy"};
@@ -215,6 +215,7 @@ function markerValue(f){
 // Los marcadores siempre representan estaciones individuales. Si comparten
 // exactamente las coordenadas, solo se desplaza el símbolo unos píxeles;
 // la posición geográfica y la ficha de cada estación se conservan.
+function markerWidth(value){return value===null?15:Math.max(20,Math.ceil(String(value).length*7.1+4))}
 function markerPlacements(shown){
   var byLocation=new Map(),placements=new Map();
   shown.forEach(function(f){
@@ -225,32 +226,35 @@ function markerPlacements(shown){
   byLocation.forEach(function(group){
     var labeled=group.filter(function(f){return markerValue(f)!==null});
     var dots=group.filter(function(f){return markerValue(f)===null});
-    labeled.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(labeled.length-1)/2)*64,y:0})});
-    dots.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(dots.length-1)/2)*15,y:labeled.length?18:0})});
+    var totalWidth=labeled.reduce(function(n,f){return n+markerWidth(markerValue(f))+4},0),cursor=-totalWidth/2;
+    labeled.forEach(function(f){var w=markerWidth(markerValue(f));placements.set(f.properties.id,{x:cursor+(w+4)/2,y:0});cursor+=w+4});
+    dots.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(dots.length-1)/2)*15,y:labeled.length?15:0})});
   });
   // Solo las etiquetas numéricas próximas se recolocan para evitar que alguna
   // quede tapada por otra. No se agrupan ni se ocultan estaciones.
   var candidates=[];
-  for(var y=-5;y<=5;y++)for(var x=-3;x<=3;x++)candidates.push({x:x*34,y:y*26});
+  for(var y=-5;y<=5;y++)for(var x=-4;x<=4;x++)candidates.push({x:x*19,y:y*17});
   candidates.sort(function(a,b){return a.x*a.x+a.y*a.y-b.x*b.x-b.y*b.y});
   var occupied=[];
   shown.filter(function(f){return markerValue(f)!==null}).forEach(function(f){
     var base=map.project([f.geometry.coordinates[1],f.geometry.coordinates[0]],map.getZoom());
+    var w=markerWidth(markerValue(f));
     var chosen=candidates.find(function(o){
-      return occupied.every(function(p){return Math.abs(base.x+o.x-p.x)>=66||Math.abs(base.y+o.y-p.y)>=26});
+      return occupied.every(function(p){return Math.abs(base.x+o.x-p.x)>=(w+p.w)/2+4||Math.abs(base.y+o.y-p.y)>=17});
     })||placements.get(f.properties.id);
     placements.set(f.properties.id,chosen);
-    occupied.push({x:base.x+chosen.x,y:base.y+chosen.y});
+    occupied.push({x:base.x+chosen.x,y:base.y+chosen.y,w:w});
   });
   return placements;
 }
 function markerIcon(f,value,offset){
-  var width=value===null?15:62,height=value===null?15:22;
+  offset=offset||{x:0,y:0};
+  var width=markerWidth(value),height=value===null?15:17;
   var length=Math.hypot(offset.x,offset.y),angle=Math.atan2(-offset.y,-offset.x)*180/Math.PI;
   var leader=value!==null&&length>0?'<span class="marker-leader" style="width:'+length+'px;transform:rotate('+angle+'deg)"></span>':"";
   return L.divIcon({
     className:"",
-    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':leader+'<div class="marker-value'+(isRain(f)&&rainOld(f)?' rain-old':'')+'" '+(isRain(f)?'style="background:'+rainColor(rainNumber(f))+'"':'')+'>'+esc(value)+'</div>',
+    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':leader+'<div class="marker-value'+(isRain(f)&&rainOld(f)?' rain-old':'')+'" '+(isRain(f)?'style="color:'+rainColor(rainNumber(f))+'"':'')+'>'+esc(value)+'</div>',
     iconSize:[width,height],
     iconAnchor:[width/2-offset.x,height/2-offset.y],
     popupAnchor:[offset.x,offset.y-height/2]
