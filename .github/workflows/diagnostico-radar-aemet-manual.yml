@@ -16,9 +16,7 @@ jobs:
           python-version: '3.12'
       - name: Instalar lectores de radar
         run: python -m pip install --quiet requests beautifulsoup4 rasterio
-      - name: Verificar descarga pública y OpenData
-        env:
-          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+      - name: Verificar descarga regional PPI
         run: |
           python - <<'PY'
           import io, os, re, zipfile, tarfile, requests
@@ -70,6 +68,7 @@ jobs:
                       with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as t:
                           items = [i for i in t.getmembers() if i.isfile() and i.name.lower().endswith((".tif",".tiff")) and i.size <= LIMIT]
                           print(f"  GeoTIFF en TAR: {len(items)}")
+                              print("  Miembros GeoTIFF:", [i.name for i in items])
                           for i in items[:8]:
                               n += raster(t.extractfile(i).read(), os.path.basename(i.name))
                   except tarfile.TarError:
@@ -92,41 +91,14 @@ jobs:
           session = requests.Session()
           session.headers["User-Agent"] = "MetVlc radar interoperability diagnostic/1.0"
           try:
-              print("=== Descarga pública AEMET CLL ===")
-              status, body, _ = fetch(session, PAGE)
+              print("=== Descarga regional PPI (enlace observado en el visor oficial) ===")
+              url = "https://www.aemet.es/es/api-eltiempo/radar/download/PPI"
+              status, body, _ = fetch(session, url, headers={"Referer": PAGE})
               if status == 200:
-                  link = BeautifulSoup(body, "html.parser").select_one("#download-link[href]")
-                  if link:
-                      url = urljoin(PAGE, link["href"])
-                      if urlsplit(url).hostname == "www.aemet.es":
-                          status, body, _ = fetch(session, url, headers={"Referer": PAGE})
-                          if status == 200:
-                              public = inspect(body, "descarga pública")
-                  else:
-                      print("No se encontró el enlace de descarga en el HTML inicial")
+                  public = inspect(body, "reflectividad regional")
           except Exception as e:
-              print("Prueba pública:", type(e).__name__)
-          api = 0
-          try:
-              print("=== OpenData radar Valencia ===")
-              key = os.environ.get("AEMET_API_KEY","").strip()
-              if not key:
-                  print("Secreto AEMET_API_KEY no disponible")
-              else:
-                  import json
-                  status, body, _ = fetch(requests.Session(), API, headers={"api_key": key}, allow_redirects=False)
-                  if status == 200:
-                      obj = json.loads(body)
-                      print("  Respuesta OpenData, estado:", obj.get("estado"))
-                      for field in ("datos","metadatos"):
-                          url = obj.get(field)
-                          if isinstance(url,str) and urlsplit(url).scheme == "https" and urlsplit(url).hostname in ("opendata.aemet.es","www.aemet.es"):
-                              status, body, _ = fetch(requests.Session(), url)
-                              if status == 200:
-                                  api += inspect(body, field)
-          except Exception as e:
-              print("Prueba OpenData:", type(e).__name__)
-          print(f"RESULTADO: GeoTIFF georreferenciados públicos={public}; OpenData={api}")
-          if not (public or api):
-              print("::warning::No se ha validado aún un GeoTIFF. No publicar capa radar.")
+              print("Prueba regional:", type(e).__name__)
+          print(f"RESULTADO: GeoTIFF regionales inspeccionados={public}")
+          if not public:
+              print("::warning::No se ha validado aún un GeoTIFF regional. No publicar capa radar.")
           PY
