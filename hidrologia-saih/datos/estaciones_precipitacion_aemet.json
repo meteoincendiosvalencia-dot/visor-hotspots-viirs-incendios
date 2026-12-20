@@ -1,0 +1,786 @@
+{
+  "version": 1,
+  "source": "AEMET OpenData · observación convencional",
+  "reference_capture": "2026-11-13T07:55:07.008133Z",
+  "selection": "Estación con precipitación más próxima a cada punto de embalse o aforo, máximo 25 km. Distancia en línea recta; no implica pertenencia a la cuenca aportante.",
+  "target_count": 66,
+  "uncovered": [
+    {
+      "id": "308",
+      "name": "Molino Juan Romero",
+      "type": "aforo",
+      "distance_km": 29.7,
+      "nearest_station": "CUENCA"
+    },
+    {
+      "id": "316",
+      "name": "Montemayor",
+      "type": "aforo",
+      "distance_km": 36.9,
+      "nearest_station": "EMBALSE DE LA FUENSANTA (AUTOMÁTICA)"
+    }
+  ],
+  "stations": [
+    {
+      "code": "8381X",
+      "name": "ADEMUZ",
+      "network": "AEMET",
+      "coordinates": [
+        -1.283573,
+        40.060558
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "367",
+          "name": "Los Santos",
+          "type": "aforo",
+          "distance_km": 5.3
+        },
+        {
+          "id": "298",
+          "name": "Torrealta",
+          "type": "aforo",
+          "distance_km": 6.5
+        }
+      ],
+      "related": "Los Santos (5.3 km) · Torrealta (6.5 km)"
+    },
+    {
+      "code": "8178D",
+      "name": "ALBACETE OBS.",
+      "network": "AEMET",
+      "coordinates": [
+        -1.862335,
+        39.005577
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "317",
+          "name": "Los Frailes",
+          "type": "aforo",
+          "distance_km": 17.6
+        },
+        {
+          "id": "360",
+          "name": "E.A 138 Balazote",
+          "type": "aforo",
+          "distance_km": 24.9
+        }
+      ],
+      "related": "Los Frailes (17.6 km) · E.A 138 Balazote (24.9 km)"
+    },
+    {
+      "code": "8354X",
+      "name": "ALBARRACÍN",
+      "network": "AEMET",
+      "coordinates": [
+        -1.44139,
+        40.41972
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "296",
+          "name": "Tramacastilla",
+          "type": "aforo",
+          "distance_km": 11.5
+        },
+        {
+          "id": "299",
+          "name": "Gea de Albarracín",
+          "type": "aforo",
+          "distance_km": 13.1
+        }
+      ],
+      "related": "Tramacastilla (11.5 km) · Gea de Albarracín (13.1 km)"
+    },
+    {
+      "code": "8059C",
+      "name": "ALCOY",
+      "network": "AEMET",
+      "coordinates": [
+        -0.460071,
+        38.710917
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "492",
+          "name": "Embalse de Beniarrés",
+          "type": "embalse",
+          "distance_km": 14.6
+        }
+      ],
+      "related": "Embalse de Beniarrés (14.6 km)"
+    },
+    {
+      "code": "8472A",
+      "name": "ARENOS-PANTANO",
+      "network": "AEMET",
+      "coordinates": [
+        -0.54685,
+        40.087706
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "539",
+          "name": "Embalse Arenós",
+          "type": "embalse",
+          "distance_km": 1.0
+        },
+        {
+          "id": "294",
+          "name": "Embalse Arenós",
+          "type": "aforo",
+          "distance_km": 1.0
+        },
+        {
+          "id": "293",
+          "name": "Embalse Los Toranes",
+          "type": "aforo",
+          "distance_km": 16.9
+        },
+        {
+          "id": "286",
+          "name": "Embalse Ribesalbes",
+          "type": "aforo",
+          "distance_km": 20.4
+        }
+      ],
+      "related": "Embalse Arenós (1.0 km) · Embalse Los Toranes (16.9 km) · Embalse Ribesalbes (20.4 km)"
+    },
+    {
+      "code": "8492X",
+      "name": "ATZENETA DEL MAESTRAT",
+      "network": "AEMET",
+      "coordinates": [
+        -0.169683,
+        40.227141
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "290",
+          "name": "Vall d'Alba",
+          "type": "aforo",
+          "distance_km": 8.3
+        },
+        {
+          "id": "465",
+          "name": "Embalse Alcora",
+          "type": "embalse",
+          "distance_km": 14.9
+        }
+      ],
+      "related": "Vall d'Alba (8.3 km) · Embalse Alcora (14.9 km)"
+    },
+    {
+      "code": "8036Y",
+      "name": "BENIDORM (PARC LES FOIETES)",
+      "network": "AEMET",
+      "coordinates": [
+        -0.137786,
+        38.543655
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "331",
+          "name": "Altea-Azud de Manden",
+          "type": "aforo",
+          "distance_km": 10.6
+        },
+        {
+          "id": "491",
+          "name": "Embalse de Amadorio",
+          "type": "embalse",
+          "distance_km": 11.1
+        },
+        {
+          "id": "485",
+          "name": "Embalse de Guadalest",
+          "type": "embalse",
+          "distance_km": 15.8
+        }
+      ],
+      "related": "Altea-Azud de Manden (10.6 km) · Embalse de Amadorio (11.1 km) · Embalse de Guadalest (15.8 km)"
+    },
+    {
+      "code": "8270X",
+      "name": "BICORP",
+      "network": "AEMET",
+      "coordinates": [
+        -0.79,
+        39.133611
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "481",
+          "name": "Embalse de Escalona",
+          "type": "embalse",
+          "distance_km": 7.9
+        },
+        {
+          "id": "480",
+          "name": "Embalse Tous",
+          "type": "embalse",
+          "distance_km": 12.2
+        },
+        {
+          "id": "320",
+          "name": "Embalse Tous",
+          "type": "aforo",
+          "distance_km": 12.2
+        }
+      ],
+      "related": "Embalse de Escalona (7.9 km) · Embalse Tous (12.2 km)"
+    },
+    {
+      "code": "8500A",
+      "name": "CASTELLÓN-ALMASSORA",
+      "network": "AEMET",
+      "coordinates": [
+        -0.071967,
+        39.95728
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "289",
+          "name": "Santa Quiteria",
+          "type": "aforo",
+          "distance_km": 2.1
+        },
+        {
+          "id": "537",
+          "name": "Embalse María Cristina",
+          "type": "embalse",
+          "distance_km": 11.0
+        },
+        {
+          "id": "348",
+          "name": "Salto del Colmenar",
+          "type": "aforo",
+          "distance_km": 14.3
+        },
+        {
+          "id": "538",
+          "name": "Embalse de Sitjar",
+          "type": "embalse",
+          "distance_km": 15.0
+        }
+      ],
+      "related": "Santa Quiteria (2.1 km) · Embalse María Cristina (11.0 km) · Salto del Colmenar (14.3 km) · Embalse de Sitjar (15.0 km)"
+    },
+    {
+      "code": "8458X",
+      "name": "CEDRILLAS  ANTENAS",
+      "network": "AEMET",
+      "coordinates": [
+        -0.849428,
+        40.430517
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "295",
+          "name": "Villalba Alta",
+          "type": "aforo",
+          "distance_km": 23.1
+        }
+      ],
+      "related": "Villalba Alta (23.1 km)"
+    },
+    {
+      "code": "8395X",
+      "name": "CHELVA",
+      "network": "AEMET",
+      "coordinates": [
+        -0.993611,
+        39.753331
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "475",
+          "name": "Embalse Benagéber",
+          "type": "embalse",
+          "distance_km": 9.6
+        },
+        {
+          "id": "476",
+          "name": "Embalse Loriguilla",
+          "type": "embalse",
+          "distance_km": 12.1
+        },
+        {
+          "id": "312",
+          "name": "Embalse Loriguilla",
+          "type": "aforo",
+          "distance_km": 12.1
+        },
+        {
+          "id": "309",
+          "name": "Zagra",
+          "type": "aforo",
+          "distance_km": 16.3
+        }
+      ],
+      "related": "Embalse Benagéber (9.6 km) · Embalse Loriguilla (12.1 km) · Zagra (16.3 km)"
+    },
+    {
+      "code": "8096",
+      "name": "CUENCA",
+      "network": "AEMET",
+      "coordinates": [
+        -2.131944,
+        40.067222
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "301",
+          "name": "Cuenca",
+          "type": "aforo",
+          "distance_km": 1.1
+        },
+        {
+          "id": "473",
+          "name": "Embalse La Toba",
+          "type": "embalse",
+          "distance_km": 23.9
+        }
+      ],
+      "related": "Cuenca (1.1 km) · Embalse La Toba (23.9 km)"
+    },
+    {
+      "code": "8520X",
+      "name": "FREDES",
+      "network": "AEMET",
+      "coordinates": [
+        0.165221,
+        40.693717
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "464",
+          "name": "Embalse Ulldecona",
+          "type": "embalse",
+          "distance_km": 6.3
+        },
+        {
+          "id": "284",
+          "name": "Embalse Ulldecona",
+          "type": "aforo",
+          "distance_km": 6.3
+        }
+      ],
+      "related": "Embalse Ulldecona (6.3 km)"
+    },
+    {
+      "code": "8193E",
+      "name": "JALANCE",
+      "network": "AEMET",
+      "coordinates": [
+        -1.094403,
+        39.208415
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "313",
+          "name": "Cofrentes",
+          "type": "aforo",
+          "distance_km": 6.0
+        }
+      ],
+      "related": "Cofrentes (6.0 km)"
+    },
+    {
+      "code": "8191Y",
+      "name": "LAS ERAS",
+      "network": "AEMET",
+      "coordinates": [
+        -1.435505,
+        39.198747
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "330",
+          "name": "Alcalá del Júcar",
+          "type": "aforo",
+          "distance_km": 0.9
+        }
+      ],
+      "related": "Alcalá del Júcar (0.9 km)"
+    },
+    {
+      "code": "8409X",
+      "name": "LLIRIA",
+      "network": "AEMET",
+      "coordinates": [
+        -0.653993,
+        39.664008
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "281",
+          "name": "Rambla Castellana",
+          "type": "aforo",
+          "distance_km": 4.1
+        },
+        {
+          "id": "282",
+          "name": "Vilamarxant",
+          "type": "aforo",
+          "distance_km": 7.9
+        }
+      ],
+      "related": "Rambla Castellana (4.1 km) · Vilamarxant (7.9 km)"
+    },
+    {
+      "code": "8245Y",
+      "name": "MIRA",
+      "network": "AEMET",
+      "coordinates": [
+        -1.442571,
+        39.714376
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "506",
+          "name": "E.A 141 Villora, río San Martín",
+          "type": "aforo",
+          "distance_km": 11.8
+        },
+        {
+          "id": "356",
+          "name": "E.A.139 Villora, río Cabriel",
+          "type": "aforo",
+          "distance_km": 16.7
+        },
+        {
+          "id": "489",
+          "name": "Embalse Contreras",
+          "type": "embalse",
+          "distance_km": 19.7
+        },
+        {
+          "id": "344",
+          "name": "Embalse Contreras",
+          "type": "aforo",
+          "distance_km": 19.7
+        },
+        {
+          "id": "354",
+          "name": "E.A. 140 Huércemes",
+          "type": "aforo",
+          "distance_km": 22.4
+        }
+      ],
+      "related": "E.A 141 Villora, río San Martín (11.8 km) · E.A.139 Villora, río Cabriel (16.7 km) · Embalse Contreras (19.7 km) · E.A. 140 Huércemes (22.4 km)"
+    },
+    {
+      "code": "8058Y",
+      "name": "MIRAMAR",
+      "network": "AEMET",
+      "coordinates": [
+        -0.137697,
+        38.950299
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "338",
+          "name": "Assut d'En Carròs",
+          "type": "aforo",
+          "distance_km": 7.9
+        },
+        {
+          "id": "341",
+          "name": "Rótova, río Vernissa",
+          "type": "aforo",
+          "distance_km": 9.6
+        }
+      ],
+      "related": "Assut d'En Carròs (7.9 km) · Rótova, río Vernissa (9.6 km)"
+    },
+    {
+      "code": "8155Y",
+      "name": "MOTILLA DEL PALANCAR",
+      "network": "AEMET",
+      "coordinates": [
+        -1.915278,
+        39.555278
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "474",
+          "name": "Embalse Alarcón",
+          "type": "embalse",
+          "distance_km": 16.9
+        },
+        {
+          "id": "304",
+          "name": "Embalse Alarcón",
+          "type": "aforo",
+          "distance_km": 16.9
+        }
+      ],
+      "related": "Embalse Alarcón (16.9 km)"
+    },
+    {
+      "code": "4096Y",
+      "name": "MUNERA  SAN BARTOLOMÉ (AUTOMÁTICA)",
+      "network": "AEMET",
+      "coordinates": [
+        -2.488886,
+        39.016663
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "329",
+          "name": "Tiriez",
+          "type": "aforo",
+          "distance_km": 23.1
+        }
+      ],
+      "related": "Tiriez (23.1 km)"
+    },
+    {
+      "code": "8283X",
+      "name": "ONTINYENT",
+      "network": "AEMET",
+      "coordinates": [
+        -0.607676,
+        38.829441
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "315",
+          "name": "Montaverner",
+          "type": "aforo",
+          "distance_km": 11.9
+        }
+      ],
+      "related": "Montaverner (11.9 km)"
+    },
+    {
+      "code": "8057C",
+      "name": "PEGO",
+      "network": "AEMET",
+      "coordinates": [
+        -0.118261,
+        38.846738
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "340",
+          "name": "Adsubia-Rambla Gallinera",
+          "type": "aforo",
+          "distance_km": 7.0
+        }
+      ],
+      "related": "Adsubia-Rambla Gallinera (7.0 km)"
+    },
+    {
+      "code": "8439X",
+      "name": "SEGORBE  MASIA HOYA",
+      "network": "AEMET",
+      "coordinates": [
+        -0.485282,
+        39.795551
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "463",
+          "name": "Embalse Algar",
+          "type": "embalse",
+          "distance_km": 9.3
+        },
+        {
+          "id": "541",
+          "name": "Embalse Regajo",
+          "type": "embalse",
+          "distance_km": 11.0
+        },
+        {
+          "id": "275",
+          "name": "Embalse Regajo",
+          "type": "aforo",
+          "distance_km": 11.0
+        },
+        {
+          "id": "540",
+          "name": "Embalse Onda",
+          "type": "embalse",
+          "distance_km": 20.5
+        }
+      ],
+      "related": "Embalse Algar (9.3 km) · Embalse Regajo (11.0 km) · Embalse Onda (20.5 km)"
+    },
+    {
+      "code": "8368U",
+      "name": "TERUEL",
+      "network": "AEMET",
+      "coordinates": [
+        -1.124132,
+        40.350714
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "500",
+          "name": "Teruel",
+          "type": "aforo",
+          "distance_km": 1.3
+        },
+        {
+          "id": "472",
+          "name": "Embalse Arquillo de San Blas",
+          "type": "embalse",
+          "distance_km": 6.9
+        }
+      ],
+      "related": "Teruel (1.3 km) · Embalse Arquillo de San Blas (6.9 km)"
+    },
+    {
+      "code": "8337X",
+      "name": "TURIS",
+      "network": "AEMET",
+      "coordinates": [
+        -0.624616,
+        39.392139
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "479",
+          "name": "Embalse Forata",
+          "type": "embalse",
+          "distance_km": 21.4
+        }
+      ],
+      "related": "Embalse Forata (21.4 km)"
+    },
+    {
+      "code": "8414A",
+      "name": "VALENCIA/AEROPUERTO",
+      "network": "AEMET",
+      "coordinates": [
+        -0.474677,
+        39.485015
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "283",
+          "name": "Rambla del Poyo",
+          "type": "aforo",
+          "distance_km": 9.3
+        },
+        {
+          "id": "280",
+          "name": "Carraixet-Bétera",
+          "type": "aforo",
+          "distance_km": 13.7
+        }
+      ],
+      "related": "Rambla del Poyo (9.3 km) · Carraixet-Bétera (13.7 km)"
+    },
+    {
+      "code": "4075Y",
+      "name": "VILLARES DEL SAZ",
+      "network": "AEMET",
+      "coordinates": [
+        -2.503334,
+        39.840279
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "355",
+          "name": "E.A 87 Marimota-Belmontejo",
+          "type": "aforo",
+          "distance_km": 13.7
+        },
+        {
+          "id": "302",
+          "name": "San Lorenzo de la Parrilla",
+          "type": "aforo",
+          "distance_km": 18.4
+        }
+      ],
+      "related": "E.A 87 Marimota-Belmontejo (13.7 km) · San Lorenzo de la Parrilla (18.4 km)"
+    },
+    {
+      "code": "8518X",
+      "name": "VINARÒS-VIVEROS ALCANAR",
+      "network": "AEMET",
+      "coordinates": [
+        0.437222,
+        40.541667
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "291",
+          "name": "Cervera del Maestre",
+          "type": "aforo",
+          "distance_km": 14.1
+        }
+      ],
+      "related": "Cervera del Maestre (14.1 km)"
+    },
+    {
+      "code": "8293X",
+      "name": "XÁTIVA",
+      "network": "AEMET",
+      "coordinates": [
+        -0.523056,
+        39.001667
+      ],
+      "coordinate_source": "AEMET OpenData · catálogo de observaciones 13/11/2026",
+      "targets": [
+        {
+          "id": "325",
+          "name": "Manuel",
+          "type": "aforo",
+          "distance_km": 5.1
+        },
+        {
+          "id": "482",
+          "name": "Embalse de Bellús",
+          "type": "embalse",
+          "distance_km": 7.9
+        },
+        {
+          "id": "324",
+          "name": "Estubeny",
+          "type": "aforo",
+          "distance_km": 8.5
+        },
+        {
+          "id": "554",
+          "name": "Antella",
+          "type": "aforo",
+          "distance_km": 10.9
+        }
+      ],
+      "related": "Manuel (5.1 km) · Embalse de Bellús (7.9 km) · Estubeny (8.5 km) · Antella (10.9 km)"
+    }
+  ]
+}

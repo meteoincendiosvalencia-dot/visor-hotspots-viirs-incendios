@@ -106,13 +106,13 @@
           <label class="filter"><input type="checkbox" data-type="embalse" checked><span class="dot" style="background:#16856b"></span>Embalses<small id="countEmb">—</small></label>
           <label class="filter"><input type="checkbox" data-type="aforo" checked><span class="dot" style="background:#246cbd"></span>Aforos de ríos<small id="countAfo">—</small></label>
           <label class="filter"><input type="checkbox" data-type="pluviometro"><span class="dot" style="background:#c07c22"></span>Inventario SAIH<small id="countLlu">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="lluvia" checked><span class="dot" style="background:#2563eb"></span>Precipitación observada<small id="countObs">—</small></label>
+          <label class="filter"><input type="checkbox" data-type="lluvia" checked><span class="dot" style="background:#2563eb"></span>Precipitación AEMET<small id="countObs">—</small></label>
         </div>
         <div class="rain-controls" id="rainControls">
           <label for="rainPeriod"><b>Precipitación acumulada (mm)</b></label>
           <select id="rainPeriod"><option value="1h">Última hora</option><option value="4h">Últimas 4 h</option><option value="8h">Últimas 8 h</option><option value="12h">Últimas 12 h</option><option value="24h" selected>Últimas 24 h</option><option value="48h">Últimas 48 h</option><option value="72h">Últimas 72 h</option><option value="day">Hoy</option></select>
           <div class="rain-scale"><span style="background:#64748b">0</span><span style="background:#0284c7">0–5</span><span style="background:#0369a1">5–20</span><span style="background:#4338ca">20–50</span><span style="background:#7e22ce">50–100</span><span style="background:#a21caf">100–250</span><span style="background:#991b1b">250+</span></div>
-          <p>AVAMET · SAIH CHJ vía AVAMET</p>
+          <p>AEMET OpenData · Observaciones horarias. 48/72 h requieren historial completo.</p>
           <p id="rainStatus" role="status" aria-live="polite">Comprobando captura publicada…</p>
           <button id="rainUpdate" class="button primary" type="button" disabled>Actualizar precipitaciones</button>
           <button id="rainLoad" class="button" type="button">Cargar últimos datos</button>
@@ -131,29 +131,30 @@
       </div>
     </aside>
   </div>
-  <p class="sources">Parte semanal de embalses: <a href="https://www.chj.es/es-es/medioambiente/estadoembalses/Paginas/Estadoembalses.aspx" target="_blank" rel="noopener noreferrer">CHJ · Estado de embalses</a>. Las cifras se toman del PDF oficial y se identifican por fecha (no son observaciones SAIH en tiempo real). Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Precipitación observada: <a href="https://www.avamet.org/mxo-mxo-prec.php" target="_blank" rel="noopener noreferrer">AVAMET MXO</a> (incluye SAIH CHJ; datos provisionales, reutilización pendiente de confirmación). Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
+  <p class="sources">Parte semanal de embalses: <a href="https://www.chj.es/es-es/medioambiente/estadoembalses/Paginas/Estadoembalses.aspx" target="_blank" rel="noopener noreferrer">CHJ · Estado de embalses</a>. Las cifras se toman del PDF oficial y se identifican por fecha (no son observaciones SAIH en tiempo real). Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Precipitación observada: <a href="https://opendata.aemet.es/" target="_blank" rel="noopener noreferrer">© AEMET OpenData</a> (observaciones horarias provisionales; acumulados calculados por MetVlc, no equivalen a precipitación media de cuenca). Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 "use strict";
 var COLORS={embalse:"#16856b",aforo:"#246cbd",pluviometro:"#c07c22",lluvia:"#2563eb"};
-var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro SAIH (inventario)",lluvia:"Precipitación observada"};
+var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro SAIH (inventario)",lluvia:"Precipitación AEMET"};
 var types=["embalse","aforo","pluviometro","lluvia"];
 var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,weeklyByName=new Map(),weeklyReport=null,selected=new Set(["embalse","aforo","lluvia"]),search="",cvBoundary=null;
 var rainCatalog=[],rainSnapshot=null,rainPeriod="24h";
 var rainLabels={"1h":"1 h","4h":"4 h","8h":"8 h","12h":"12 h","24h":"24 h","48h":"48 h","72h":"72 h",day:"Hoy"};
-var sourceRain="https://www.avamet.org/mxo-mxo-prec.php";
+var sourceRain="https://opendata.aemet.es/";
 function rainRecord(f){return rainSnapshot&&rainSnapshot.stations&&rainSnapshot.stations[f.properties.code]||null}
-function rainNumber(f){var r=rainRecord(f);var v=r&&r.totals&&r.totals[rainPeriod];return typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null}
+function rainValue(f,k){var r=rainRecord(f);if(k==="day"&&r&&new Date(r.measured_at_utc).toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"})!==new Date().toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"}))return null;var v=r&&r.totals&&r.totals[k];return typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null}
+function rainNumber(f){return rainValue(f,rainPeriod)}
 function rainOld(f){var r=rainRecord(f),stamp=r&&Date.parse(r.measured_at_utc);return !Number.isFinite(stamp)||Date.now()-stamp>90*60000||stamp>Date.now()+5*60000}
 function rainColor(v){return v===null?"#9ca3af":v===0?"#64748b":v<5?"#0284c7":v<20?"#0369a1":v<50?"#4338ca":v<100?"#7e22ce":v<250?"#a21caf":"#991b1b"}
 function formatRain(v){return v===null?"—":v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1})}
 function formatDate(t){var d=new Date(t);return Number.isFinite(d.getTime())?d.toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"}):"No indicada"}
 function rainContent(f){var p=f.properties,r=rainRecord(f),v=rainNumber(f);
-  var out='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">'+esc(p.network==="SAIH"?"SAIH CHJ vía AVAMET":"AVAMET")+' · '+esc(p.related)+'</div><div class="popmuted">Código '+esc(p.code)+' · '+esc(p.coordinate_source)+'</div><div class="popdata"><strong>'+esc(formatRain(v))+(v===null?"":" mm")+'</strong><div>'+esc(rainLabels[rainPeriod])+' · '+(v===null?"Sin dato":rainOld(f)?"Dato antiguo / verificar":"Provisional")+'</div><div>Último registro: '+esc(r?formatDate(r.measured_at_utc):"—")+'</div></div><div class="rain-grid">';
-  Object.keys(rainLabels).forEach(function(k){var n=r&&r.totals&&r.totals[k];out+='<div>'+esc(rainLabels[k])+': <b>'+esc(typeof n==="number"?formatRain(n)+" mm":"—")+'</b></div>'});
-  return out+'</div><a href="'+sourceRain+'" target="_blank" rel="noopener noreferrer">Listado AVAMET ↗</a>';
+  var out='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">'+esc("AEMET OpenData")+' · '+esc(p.related)+'</div><div class="popmuted">Código '+esc(p.code)+' · '+esc(p.coordinate_source)+'</div><div class="popdata"><strong>'+esc(formatRain(v))+(v===null?"":" mm")+'</strong><div>'+esc(rainLabels[rainPeriod])+' · '+(v===null?"Sin dato":rainOld(f)?"Dato antiguo / verificar":"Provisional")+'</div><div>Fin de la última hora observada: '+esc(r?formatDate(r.measured_at_utc):"—")+'</div></div><div class="rain-grid">';
+  Object.keys(rainLabels).forEach(function(k){var n=rainValue(f,k);out+='<div>'+esc(rainLabels[k])+': <b>'+esc(typeof n==="number"?formatRain(n)+" mm":"—")+'</b></div>'});
+  return out+'</div><a href="'+sourceRain+'" target="_blank" rel="noopener noreferrer">AEMET OpenData ↗</a>';
 }
 function el(id){return document.getElementById(id)}
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
@@ -320,10 +321,10 @@ function reloadPublished(){
 async function reloadRain(){
   el("rainLoad").disabled=true;
   try{
-    var res=await fetch("https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/main/hidrologia-saih/datos/precipitacion.json?t="+Date.now(),{cache:"no-store"});
+    var res=await fetch("https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/main/hidrologia-saih/datos/precipitacion_aemet.json?t="+Date.now(),{cache:"no-store"});
     if(!res.ok)throw Error("HTTP "+res.status);
     var d=await res.json();
-    if(d.status==="pending"){if(rainSnapshot)return;el("rainStatus").textContent="Sin captura publicada. Pendiente de autorización de reutilización y activación del servicio.";return}
+    if(d.status==="pending"){if(rainSnapshot)return;el("rainStatus").textContent="Sin captura AEMET publicada. Pendiente de la primera actualización.";return}
     if(d.status!=="published"||!d.stations||!Number.isFinite(Date.parse(d.captured_at)))throw Error("Captura no válida");
     rainSnapshot=d;
     var n=rainCatalog.filter(function(s){return d.stations[s.code]}).length;
@@ -338,7 +339,7 @@ el("rainUpdate").addEventListener("click",async function(){
   var b=this,m=el("rainMessage");if(b.disabled)return;
   b.disabled=true;m.textContent="Enviando solicitud…";
   try{
-    var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/precipitacion",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
+    var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/precipitacion-aemet",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
     var d=await res.json().catch(function(){return {}});
     if(res.status===202&&d.ok===true)m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar últimos datos.";
     else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
@@ -347,12 +348,12 @@ el("rainUpdate").addEventListener("click",async function(){
   }catch(e){m.textContent="Servicio de actualización no disponible."}finally{b.disabled=false}
 });
 async function loadRainCatalog(){
-  var r=await fetch("datos/estaciones_precipitacion.json",{cache:"no-store"});if(!r.ok)throw Error("Catálogo de lluvia no disponible");
-  var d=await r.json();rainCatalog=d.stations.filter(function(s){return /^c\d+m\d+e\d+$/.test(s.code)&&Array.isArray(s.coordinates)&&s.coordinates.length===2&&s.coordinates.every(Number.isFinite)});
-  rainCatalog.forEach(function(s){all.push({type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"mxo-"+s.code,tipo:"lluvia",nombre:s.name,network:s.network,code:s.code,related:s.related,coordinate_source:s.coordinate_source}})});
+  var r=await fetch("datos/estaciones_precipitacion_aemet.json",{cache:"no-store"});if(!r.ok)throw Error("Catálogo de lluvia no disponible");
+  var d=await r.json();rainCatalog=d.stations.filter(function(s){return /^[A-Z0-9]{4,8}$/i.test(s.code)&&Array.isArray(s.coordinates)&&s.coordinates.length===2&&s.coordinates.every(Number.isFinite)});
+  rainCatalog.forEach(function(s){all.push({type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"aemet-"+s.code,tipo:"lluvia",nombre:s.name,network:s.network,code:s.code,related:s.related,coordinate_source:s.coordinate_source}})});
   el("countObs").textContent=rainCatalog.length;
   // La habilitación del servicio procede de un manifiesto local, nunca de consultas periódicas.
-  try{var cfg=await fetch("datos/precipitacion_config.json",{cache:"no-store"}).then(function(x){if(!x.ok)throw Error();return x.json()});el("rainUpdate").disabled=cfg.enabled!==true;if(cfg.enabled!==true)el("rainMessage").textContent="Actualización manual pendiente de activación."}catch(e){el("rainMessage").textContent="Actualización manual pendiente de activación."}
+  try{var cfg=await fetch("datos/precipitacion_aemet_config.json",{cache:"no-store"}).then(function(x){if(!x.ok)throw Error();return x.json()});el("rainUpdate").disabled=cfg.enabled!==true;if(cfg.enabled!==true)el("rainMessage").textContent="Pendiente de configurar la clave AEMET y activar la actualización manual."}catch(e){el("rainMessage").textContent="Pendiente de configurar la clave AEMET y activar la actualización manual."}
   el("numAll").textContent=all.length;draw();await reloadRain()
 }
 function focusCV(){if(cvBoundary&&cvBoundary.getBounds().isValid())map.fitBounds(cvBoundary.getBounds(),{padding:[15,15]});else map.fitBounds([[37.9,-1.65],[40.8,0.45]],{padding:[18,18]})}
@@ -363,7 +364,7 @@ document.querySelectorAll("input[data-type]").forEach(function(input){input.addE
 el("stationSearch").addEventListener("input",function(e){search=normalize(e.target.value);draw()});
 fetch("../datos/comunitat_valenciana.geojson").then(function(r){if(!r.ok)throw Error("Sin contorno");return r.json()}).then(function(g){cvBoundary=L.geoJSON(g,{style:{color:"#334155",weight:2,fill:false,opacity:.8},interactive:false}).addTo(map)}).catch(function(){/* El mapa no depende del contorno */});
 fetch("datos/estaciones.geojson").then(function(r){if(!r.ok)throw Error("Catálogo no disponible ("+r.status+")");return r.json()}).then(function(g){if(g.type!=="FeatureCollection"||!Array.isArray(g.features))throw Error("Formato de estaciones inválido");all=g.features.filter(function(f){return f&&f.geometry&&f.geometry.type==="Point"&&f.properties&&types.includes(f.properties.tipo)&&Number.isFinite(f.geometry.coordinates[0])&&Number.isFinite(f.geometry.coordinates[1])});
-var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadPublished();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});
+var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});
 }).catch(function(e){el("listCount").textContent="Error de cartografía: "+e.message;status("No se puede utilizar el mapa sin catálogo de estaciones.","warn")});
 })();
 </script>

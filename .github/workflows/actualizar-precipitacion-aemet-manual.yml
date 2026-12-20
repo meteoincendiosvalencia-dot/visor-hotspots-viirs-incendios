@@ -1,0 +1,40 @@
+name: AEMET · Precipitación observada (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aemet-precipitacion-manual
+  cancel-in-progress: false
+jobs:
+  captura:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprobar intervalo desde la última captura
+        run: |
+          python - <<'PY'
+          import json, datetime, pathlib
+          d=json.loads(pathlib.Path('hidrologia-saih/datos/precipitacion_aemet.json').read_text())
+          if d.get('captured_at'):
+              age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(d['captured_at'])).total_seconds()
+              assert age >= 900, 'Actualización anterior hace menos de 15 minutos'
+          PY
+      - name: Descargar y calcular acumulados de AEMET
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: python scripts/actualizar_precipitacion_aemet.py --descargar
+      - name: Publicar captura de precipitación validada
+        run: |
+          git add -- hidrologia-saih/datos/precipitacion_aemet.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'AEMET: actualizar precipitación observada manualmente'
+          git pull --rebase origin main
+          git push origin HEAD:main
