@@ -184,7 +184,9 @@
             <p id="radarStatus" role="status" aria-live="polite">Sin captura cargada.</p>
             <p>Máximo de las clases de ambos radares. Sin eco visible no equivale a lluvia cero.</p>
             <button id="radarLoad" class="button full" type="button">Cargar último radar publicado</button>
-            <a class="button primary full radar-admin" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-radar-aemet-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar radar (administrador)</a>
+            <button id="radarUpdate" class="button primary full" type="button">Actualizar radar AEMET</button>
+            <p id="radarMessage" role="status" aria-live="polite"></p>
+            <a id="radarAdmin" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-radar-aemet-manual.yml" target="_blank" rel="noopener noreferrer" hidden>Actualizar radar (administrador)</a>
             <p>Fuente: AEMET · Estimación por radar.</p>
           </div>
         </div>
@@ -274,6 +276,18 @@ el("radarEnabled").addEventListener("change",function(){var on=this.checked;el("
 el("radarProduct").addEventListener("change",renderRadar);
 el("radarOpacity").addEventListener("input",function(){el("radarOpacityValue").textContent=this.value+"%";if(radarOverlay)radarOverlay.setOpacity(Number(this.value)/100)});
 el("radarLoad").addEventListener("click",loadRadar);
+el("radarUpdate").addEventListener("click",async function(){
+  var b=this,m=el("radarMessage");if(b.disabled)return;
+  b.disabled=true;m.textContent="Enviando solicitud…";
+  try{
+    var response=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/radar-aemet",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
+    var d=await response.json().catch(function(){return {}});
+    if(response.status===202&&d.ok===true){m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar último radar publicado.";el("radarAdmin").hidden=true;}
+    else if(response.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
+    else{m.textContent="No se inició la actualización ("+response.status+"). "+(typeof d.message==="string"?d.message:"");el("radarAdmin").hidden=false;}
+  }catch(e){m.textContent="Servicio de actualización no disponible.";el("radarAdmin").hidden=false;}
+  finally{b.disabled=false}
+});
 
 var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos</div><div><span class="dot" style="background:#c07c22"></span>Inventario SAIH</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
 map.addControl(new Legend());
