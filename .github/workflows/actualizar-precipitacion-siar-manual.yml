@@ -1,0 +1,40 @@
+name: SIAR · Precipitación observada (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: siar-precipitacion-manual
+  cancel-in-progress: false
+jobs:
+  captura:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprobar intervalo desde la última captura
+        run: |
+          python - <<'PY'
+          import json, datetime, pathlib
+          d=json.loads(pathlib.Path('hidrologia-saih/datos/precipitacion_siar.json').read_text())
+          if d.get('captured_at'):
+              age=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(d['captured_at'])).total_seconds()
+              assert age >= 900, 'Actualización anterior hace menos de 15 minutos'
+          PY
+      - name: Descargar y calcular acumulados de SIAR
+        env:
+          SIAR_API_TOKEN: ${{ secrets.SIAR_API_TOKEN }}
+        run: python scripts/actualizar_precipitacion_siar.py
+      - name: Publicar captura de precipitación validada
+        run: |
+          git add -- hidrologia-saih/datos/precipitacion_siar.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'SIAR: actualizar precipitación observada manualmente'
+          git pull --rebase origin main
+          git push origin HEAD:main
