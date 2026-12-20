@@ -77,6 +77,11 @@
     .source-body p{margin:0;font-size:11px;color:#465e70;line-height:1.4;overflow-wrap:anywhere}
     .source-body p:empty{display:none}
     .source-body a{font-size:11px}
+    .radar-admin{text-align:center;text-decoration:none;display:block}
+    .radar-legend{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:10px}
+    .radar-legend span{display:inline-flex;align-items:center;gap:3px;padding:2px 3px;white-space:nowrap}
+    .radar-legend i{width:12px;height:12px;border:1px solid #8797a2;border-radius:2px;display:inline-block}
+    #radarStatus[data-stale="true"]{font-weight:750;color:#a33b13}
     .period-row{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:12px;font-weight:650}
     .period-row select{min-width:0;width:58%;padding:5px 8px;border:1px solid #a8bbca;border-radius:6px;background:#fff;color:var(--ink);font:inherit}
     .full{width:100%}
@@ -168,6 +173,22 @@
         </div>
         <button id="rainLoad" class="button full" type="button">Cargar últimas capturas</button>
       </section>
+      <section class="section" id="radarSection">
+        <h2>Radar meteorológico</h2>
+        <div class="source-card" id="radarCard">
+          <label class="filter source-title"><input type="checkbox" id="radarEnabled"><span class="dot" style="background:#1565c0"></span>AEMET · Valencia y Murcia</label>
+          <div class="source-body" id="radarBody" hidden>
+            <label class="period-row" for="radarProduct"><span>Producto</span><select id="radarProduct"><option value="reflectividad">Reflectividad</option><option value="acumulado_1h">Acumulado 1 h</option><option value="acumulado_6h">Acumulado 6 h</option></select></label>
+            <label class="period-row" for="radarOpacity"><span>Opacidad <span id="radarOpacityValue">75%</span></span><input id="radarOpacity" type="range" min="0" max="100" value="75" style="width:55%;accent-color:#155e86"></label>
+            <div class="radar-legend" id="radarLegend"></div>
+            <p id="radarStatus" role="status" aria-live="polite">Sin captura cargada.</p>
+            <p>Máximo de las clases de ambos radares. Sin eco visible no equivale a lluvia cero.</p>
+            <button id="radarLoad" class="button full" type="button">Cargar último radar publicado</button>
+            <a class="button primary full radar-admin" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-radar-aemet-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar radar (administrador)</a>
+            <p>Fuente: AEMET · Estimación por radar.</p>
+          </div>
+        </div>
+      </section>
       <section class="section station-section">
         <h2>Estaciones</h2>
         <input id="stationSearch" class="search" type="search" placeholder="Buscar estación o municipio..." aria-label="Buscar estación">
@@ -212,6 +233,48 @@ var map=L.map("map",{preferCanvas:true,zoomControl:true}).setView([39.3,-0.75],8
 var osm=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
 var topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap (CC-BY-SA)"});
 L.control.layers({"OpenStreetMap":osm,"Relieve OpenTopoMap":topo},null,{collapsed:true}).addTo(map);
+
+// Radar AEMET: loading a published capture is not a request to AEMET.
+map.createPane("radarPane");map.getPane("radarPane").style.zIndex="350";map.getPane("radarPane").style.pointerEvents="none";
+var radarBase="https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/main/hidrologia-saih/datos/radar/";
+var radarManifest=null,radarOverlay=null,radarLoading=false;
+function clearRadar(){if(radarOverlay){map.removeLayer(radarOverlay);radarOverlay=null}}
+function radarStatus(message,stale){el("radarStatus").textContent=message;el("radarStatus").dataset.stale=String(!!stale)}
+function renderRadar(){
+  clearRadar();var legend=el("radarLegend");legend.replaceChildren();
+  if(!el("radarEnabled").checked||!radarManifest)return;
+  var key=el("radarProduct").value,p=radarManifest.products[key];if(!p){radarStatus("Producto no disponible.",true);return}
+  var date=Date.parse(p.observed_at),age=(Date.now()-date)/60000;
+  var stale=!Number.isFinite(date)||age>p.max_age_minutes||age< -5;
+  if(stale){radarStatus("Dato antiguo: "+formatDate(p.observed_at)+". Captura oculta; actualiza el radar.",true);return}
+  var bounds=radarManifest.bounds;if(!Array.isArray(bounds)||bounds.length!==2||bounds.some(function(b){return !Array.isArray(b)||b.length!==2||b.some(function(n){return !Number.isFinite(n)})})){radarStatus("Límites de radar no válidos.",true);return}
+  if(p.image!==key+".png"){radarStatus("Imagen no válida.",true);return}
+  (p.legend||[]).forEach(function(c){
+    if(!Array.isArray(c.rgba)||c.rgba.length!==4||!c.rgba.every(function(n){return Number.isFinite(n)&&n>=0&&n<=255}))return;
+    var span=document.createElement("span"),sw=document.createElement("i");
+    sw.style.backgroundColor="rgb("+c.rgba.slice(0,3).join(",")+")";span.append(sw,document.createTextNode(String(c.min).replace(".",",")+(c.max===null?"+":"")));legend.append(span);
+  });
+  var unit=document.createElement("span");unit.textContent=p.unit;legend.append(unit);
+  radarStatus("Observación: "+formatDate(p.observed_at)+" · "+Math.max(0,Math.round(age))+" min antes"+(p.echo_pixels===0?" · sin ecos visibles":"")+".");
+  var overlay=L.imageOverlay(radarBase+p.image+"?v="+encodeURIComponent(radarManifest.captured_at),bounds,{pane:"radarPane",opacity:Number(el("radarOpacity").value)/100,interactive:false,attribution:"Radar: © AEMET"});
+  radarOverlay=overlay;overlay.on("error",function(){if(radarOverlay===overlay){clearRadar();radarStatus("Imagen radar no disponible. Carga la última captura de nuevo.",true)}});overlay.addTo(map);
+}
+async function loadRadar(){
+  if(radarLoading)return;
+  radarLoading=true;el("radarLoad").disabled=true;radarStatus("Cargando última captura publicada…");
+  try{
+    var response=await fetch(radarBase+"manifest.json?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw Error(response.status===404?"Primera captura pendiente.":"HTTP "+response.status);
+    var manifest=await response.json();if(!manifest.products||manifest.projection!=="EPSG:3857"||!manifest.captured_at)throw Error("Manifiesto no válido");
+    radarManifest=manifest;renderRadar();
+  }catch(e){radarManifest=null;clearRadar();radarStatus(e.message,true)}
+  finally{radarLoading=false;el("radarLoad").disabled=false}
+}
+el("radarEnabled").addEventListener("change",function(){var on=this.checked;el("radarBody").hidden=!on;el("radarCard").classList.toggle("active",on);if(on){if(radarManifest)renderRadar();else loadRadar()}else clearRadar()});
+el("radarProduct").addEventListener("change",renderRadar);
+el("radarOpacity").addEventListener("input",function(){el("radarOpacityValue").textContent=this.value+"%";if(radarOverlay)radarOverlay.setOpacity(Number(this.value)/100)});
+el("radarLoad").addEventListener("click",loadRadar);
+
 var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos</div><div><span class="dot" style="background:#c07c22"></span>Inventario SAIH</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
 map.addControl(new Legend());
 types.forEach(function(t){layers[t]=L.layerGroup().addTo(map)});
