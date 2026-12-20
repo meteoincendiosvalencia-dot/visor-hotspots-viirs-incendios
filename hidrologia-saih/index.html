@@ -63,9 +63,9 @@
     .maplegend div{white-space:nowrap}
     .marker-pin{width:11px;height:11px;margin:2px auto;border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.48)}
     .marker-leader{position:absolute;left:50%;top:50%;height:1.5px;background:#116b56;transform-origin:0 50%;pointer-events:none;opacity:.85}
-    .marker-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#064e3b;font:850 15px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;-webkit-text-stroke:3.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,2px 0 1px #fff,-2px 0 1px #fff,0 2px 1px #fff,0 -2px 1px #fff,2px 2px 1px #fff,-2px -2px 1px #fff,2px -2px 1px #fff,-2px 2px 1px #fff,0 1px 3px #78909c;cursor:pointer}
+    .marker-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#080808;font:850 15px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;-webkit-text-stroke:3.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,2px 0 1px #fff,-2px 0 1px #fff,0 2px 1px #fff,0 -2px 1px #fff,2px 2px 1px #fff,-2px -2px 1px #fff,2px -2px 1px #fff,-2px 2px 1px #fff,0 1px 3px #78909c;cursor:pointer}
     #map .leaflet-tile-pane{filter:saturate(.72) brightness(1.035)}
-    .maplegend .legend-value{display:inline-block;color:#064e3b;font-weight:800;line-height:1.2;margin-right:5px}
+    .maplegend .legend-value{display:inline-block;color:#080808;font-weight:800;line-height:1.2;margin-right:5px}
     .section-heading{display:flex;align-items:baseline;justify-content:space-between}
     .unit{font-size:11px;color:var(--muted)}
     .source-stack{display:grid;gap:6px}
@@ -80,7 +80,7 @@
     .period-row{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:12px;font-weight:650}
     .period-row select{min-width:0;width:58%;padding:5px 8px;border:1px solid #a8bbca;border-radius:6px;background:#fff;color:var(--ink);font:inherit}
     .full{width:100%}
-    .precipitation-section>.rain-scale{margin:10px 0}
+    .precipitation-section>#rainLoad{margin-top:10px}
     .hydro-details{margin-top:8px;color:#465e70;font-size:11px}
     .hydro-details summary{cursor:pointer;font-weight:650;color:#385970}
     .hydro-details[open]>*:not(summary){margin-top:7px}
@@ -89,8 +89,6 @@
     .station-section .count{padding:7px 0;background:none;border:0}
     .station-section .station{padding:7px 2px}
     .station-section .station small{font-size:11px;line-height:1.35}
-    .rain-scale{display:flex;flex-wrap:wrap;gap:4px;font-size:10px;align-items:center}
-    .rain-scale span{padding:3px 5px;border-radius:3px;color:#fff;font-weight:700}
     .button:disabled{opacity:.55;cursor:not-allowed}
     .rain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;font-size:12px;margin:6px 0}
     .rain-grid div{background:#f1f7fa;padding:5px;border-radius:4px}
@@ -168,7 +166,6 @@
             </div>
           </div>
         </div>
-        <div class="rain-scale"><span style="background:#334155">0</span><span style="background:#075985">0–5</span><span style="background:#1e40af">5–20</span><span style="background:#3730a3">20–50</span><span style="background:#6b21a8">50–100</span><span style="background:#86198f">100–250</span><span style="background:#991b1b">250+</span></div>
         <button id="rainLoad" class="button full" type="button">Cargar últimas capturas</button>
       </section>
       <section class="section station-section">
@@ -200,7 +197,6 @@ function rainRecord(f){var d=f.properties.tipo==="embnet"?embSnapshot:f.properti
 function rainValue(f,k){var r=rainRecord(f);if(k==="day"&&r&&new Date(r.measured_at_utc).toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"})!==new Date().toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"}))return null;var v=r&&r.totals&&r.totals[k];return typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null}
 function rainNumber(f){return rainValue(f,periodFor(f))}
 function rainOld(f){var r=rainRecord(f),stamp=r&&Date.parse(r.measured_at_utc);return !Number.isFinite(stamp)||Date.now()-stamp>(f.properties.tipo==="siar"?180:90)*60000||stamp>Date.now()+5*60000}
-function rainColor(v){return v===null?"#475569":v===0?"#334155":v<5?"#075985":v<20?"#1e40af":v<50?"#3730a3":v<100?"#6b21a8":v<250?"#86198f":"#991b1b"}
 function formatRain(v){return v===null?"—":v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1})}
 function formatDate(t){var d=new Date(t);return Number.isFinite(d.getTime())?d.toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"}):"No indicada"}
 function rainContent(f){var p=f.properties,r=rainRecord(f),v=rainNumber(f);
@@ -297,7 +293,7 @@ function markerIcon(f,value,offset){
   var leader=value!==null&&length>0?'<span class="marker-leader" style="width:'+length+'px;transform:rotate('+angle+'deg)"></span>':"";
   return L.divIcon({
     className:"",
-    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':leader+'<div class="marker-value'+(isRain(f)&&rainOld(f)?' rain-old':'')+'" '+(isRain(f)?'style="color:'+rainColor(rainNumber(f))+'"':'')+'>'+esc(value)+'</div>',
+    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':leader+'<div class="marker-value'+(isRain(f)&&rainOld(f)?' rain-old':'')+'">'+esc(value)+'</div>',
     iconSize:[width,height],
     iconAnchor:[width/2-offset.x,height/2-offset.y],
     popupAnchor:[offset.x,offset.y-height/2]
