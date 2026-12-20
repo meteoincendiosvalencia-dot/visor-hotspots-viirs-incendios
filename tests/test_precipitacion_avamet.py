@@ -17,7 +17,7 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(len(result),2)
         r=result["c10m050e80"]
         self.assertEqual(r["totals"]["24h"],4.7)
-        self.assertEqual(r["totals"]["year"],1023.4)
+        self.assertEqual(set(r["totals"]), {"day", "1h", "4h", "8h", "12h", "24h", "48h", "72h"})
         self.assertEqual(r["totals"]["1h"],0)
         self.assertIsNone(r["totals"]["4h"])
         self.assertEqual(r["measured_at_utc"],"2026-12-20T09:30:00+00:00")

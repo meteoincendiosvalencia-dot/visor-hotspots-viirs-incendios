@@ -28,8 +28,8 @@ confirmar coordenadas exactas. Benimantell queda pendiente.
    sin esperar al redepliegue de Pages; la caché del proveedor puede retrasarla.
    
 No hay cron ni polling. El visitante no accede a GitHub.
-Los acumulados son exactamente los de AVAMET: hoy, ventanas 1/4/8/12/24/48/72 h,
-mes y año naturales actuales. Se consultan las dos tablas de la misma página,
+Los acumulados son exactamente los de AVAMET: hoy y ventanas de 1/4/8/12/24/48/72 h.
+Se descartan los acumulados de mes y año. Se consultan las dos tablas de la misma página,
 se conservan los ceros y los nulos, y se valida cada fecha local Europe/Madrid.
 La captura se rechaza si faltan más de la mitad de estaciones o si menos de
 cinco tienen fecha reciente. El mapa señala datos con más de 90 minutos como

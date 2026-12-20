@@ -15,7 +15,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "hidrologia-saih" / "datos"
 SOURCE = "https://www.avamet.org/mxo-mxo-prec.php"
-KEYS = {"day": 1, "month": 4, "year": 5, "1h": 6, "4h": 7, "8h": 8, "12h": 9, "24h": 10, "48h": 11, "72h": 12}
+KEYS = {"day": 1, "1h": 6, "4h": 7, "8h": 8, "12h": 9, "24h": 10, "48h": 11, "72h": 12}
 EXPECTED = ["Dehui", "Intensitat", "Tipuspluja", "Mesact.", "Anyact.", "1hora", "4hores", "8hores", "12hores", "24hores", "48hores", "72hores"]
 
 def number(s):

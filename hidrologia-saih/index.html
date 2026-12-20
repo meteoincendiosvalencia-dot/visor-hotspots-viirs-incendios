@@ -110,7 +110,7 @@
         </div>
         <div class="rain-controls" id="rainControls">
           <label for="rainPeriod"><b>Precipitación acumulada (mm)</b></label>
-          <select id="rainPeriod"><option value="1h">Última hora</option><option value="4h">Últimas 4 h</option><option value="8h">Últimas 8 h</option><option value="12h">Últimas 12 h</option><option value="24h" selected>Últimas 24 h</option><option value="48h">Últimas 48 h</option><option value="72h">Últimas 72 h</option><option value="day">Hoy</option><option value="month">Mes actual</option><option value="year">Año actual</option></select>
+          <select id="rainPeriod"><option value="1h">Última hora</option><option value="4h">Últimas 4 h</option><option value="8h">Últimas 8 h</option><option value="12h">Últimas 12 h</option><option value="24h" selected>Últimas 24 h</option><option value="48h">Últimas 48 h</option><option value="72h">Últimas 72 h</option><option value="day">Hoy</option></select>
           <div class="rain-scale"><span style="background:#64748b">0</span><span style="background:#0284c7">0–5</span><span style="background:#0369a1">5–20</span><span style="background:#4338ca">20–50</span><span style="background:#7e22ce">50–100</span><span style="background:#a21caf">100–250</span><span style="background:#991b1b">250+</span></div>
           <p>AVAMET · SAIH CHJ vía AVAMET</p>
           <p id="rainStatus" role="status" aria-live="polite">Comprobando captura publicada…</p>
@@ -142,7 +142,7 @@ var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro SAIH (inve
 var types=["embalse","aforo","pluviometro","lluvia"];
 var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,weeklyByName=new Map(),weeklyReport=null,selected=new Set(["embalse","aforo","lluvia"]),search="",cvBoundary=null;
 var rainCatalog=[],rainSnapshot=null,rainPeriod="24h";
-var rainLabels={"1h":"1 h","4h":"4 h","8h":"8 h","12h":"12 h","24h":"24 h","48h":"48 h","72h":"72 h",day:"Hoy",month:"Mes actual",year:"Año actual"};
+var rainLabels={"1h":"1 h","4h":"4 h","8h":"8 h","12h":"12 h","24h":"24 h","48h":"48 h","72h":"72 h",day:"Hoy"};
 var sourceRain="https://www.avamet.org/mxo-mxo-prec.php";
 function rainRecord(f){return rainSnapshot&&rainSnapshot.stations&&rainSnapshot.stations[f.properties.code]||null}
 function rainNumber(f){var r=rainRecord(f);var v=r&&r.totals&&r.totals[rainPeriod];return typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null}
