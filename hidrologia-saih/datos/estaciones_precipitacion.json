@@ -1,0 +1,359 @@
+{
+  "version": 1,
+  "stations": [
+    {
+      "code": "c10m234e01",
+      "name": "Sot de Chera",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.90909,
+        39.620667
+      ],
+      "related": "Embalse Loriguilla",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c18m158e01",
+      "name": "Macastre - Cuatro Caminos",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.78365,
+        39.38934
+      ],
+      "related": "Embalse Forata",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c26m028e03",
+      "name": "Beniarrés - Museu del Clima",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.3781,
+        38.8211
+      ],
+      "related": "Embalse Beniarrés",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c12m028e01",
+      "name": "Algar de Palància",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.36776704,
+        39.78149532
+      ],
+      "related": "Embalse Algar",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c06m084e05",
+      "name": "Onda  - Ràtils - CR Cota 220",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.1918361111111111,
+        39.96813888888889
+      ],
+      "related": "Embalse Sitjar",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c04m005e01",
+      "name": "l′Alcora - IES Ximén d′Urrea",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.20766666666666667,
+        40.07160555555556
+      ],
+      "related": "Embalse María Cristina",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c03m093e05",
+      "name": "la Pobla de Benifassà - Fredes",
+      "network": "AVAMET",
+      "coordinates": [
+        0.17128055555555555,
+        40.70548333333333
+      ],
+      "related": "Embalse Ulldecona",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c08m079e01",
+      "name": "Montanejos - Campuebla Apartamentos",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.5229111111111112,
+        40.06872777777778
+      ],
+      "related": "Embalse Arenós",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c07m071e01",
+      "name": "Jérica - Los Novales",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.5327777777777778,
+        39.91
+      ],
+      "related": "Embalse Regajo",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c31m098e03",
+      "name": "Orxeta",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.2612388888888889,
+        38.563491666666664
+      ],
+      "related": "Embalse Amadorio",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c19m097e02",
+      "name": "Cofrentes",
+      "network": "AVAMET",
+      "coordinates": [
+        -1.0620552,
+        39.2303583
+      ],
+      "related": "Aforo Cofrentes",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c24m173e01",
+      "name": "Montaverner - Ajuntament",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.49649989,
+        38.88881
+      ],
+      "related": "Aforo Montaverner",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c11m214e04",
+      "name": "Riba-roja de Túria - la Reva",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.56876,
+        39.485
+      ],
+      "related": "Rambla del Poyo",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c11m256e06",
+      "name": "Vilamarxant - Mas de Teulada",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.68217,
+        39.564779
+      ],
+      "related": "Rambla Castellana",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c25m187e01",
+      "name": "Palma de Gandia - Marxuquera",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.247297,
+        38.956048
+      ],
+      "related": "Río Vernissa",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c11m256e05",
+      "name": "Vilamarxant - Ayuntamiento",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.622382,
+        39.567718
+      ],
+      "related": "Aforo Vilamarxant",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c10m241e01",
+      "name": "Titaguas - Cosmofísica",
+      "network": "AVAMET",
+      "coordinates": [
+        -1.0836,
+        39.8667
+      ],
+      "related": "Aforo Zagra",
+      "coordinate_source": "Catálogo ICV en visor-vegetacion"
+    },
+    {
+      "code": "c06m135e04",
+      "name": "Vila-real - Urb. Madrigal",
+      "network": "AVAMET",
+      "coordinates": [
+        -0.10444722222222223,
+        39.948855555555554
+      ],
+      "related": "Aforo Santa Quiteria",
+      "coordinate_source": "Ficha pública AVAMET"
+    },
+    {
+      "code": "c10m050e80",
+      "name": "Benagéber - Embalse",
+      "network": "SAIH",
+      "coordinates": [
+        -1.1000284,
+        39.7266488
+      ],
+      "related": "Embalse Benagéber",
+      "saih_id": "118",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c22m246e80",
+      "name": "Tous - Embalse",
+      "network": "SAIH",
+      "coordinates": [
+        -0.6483946,
+        39.1297049
+      ],
+      "related": "Embalse Tous",
+      "saih_id": "133",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c22m179e80",
+      "name": "Navarrés - Embalse de Escalona",
+      "network": "SAIH",
+      "coordinates": [
+        -0.6984619,
+        39.1282092
+      ],
+      "related": "Embalse Escalona",
+      "saih_id": "136",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c24m049e80",
+      "name": "Bellús - Embalse",
+      "network": "SAIH",
+      "coordinates": [
+        -0.4773599,
+        38.9397481
+      ],
+      "related": "Embalse Bellús",
+      "saih_id": "137",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c04m005e80",
+      "name": "l'Alcora - Embalse",
+      "network": "SAIH",
+      "coordinates": [
+        -0.2177013,
+        40.0980519
+      ],
+      "related": "Embalse Alcora",
+      "saih_id": "44",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c20m040e80",
+      "name": "Antella - Azud",
+      "network": "SAIH",
+      "coordinates": [
+        -0.5968352,
+        39.0807944
+      ],
+      "related": "Aforo Antella",
+      "saih_id": "134",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c11m070e80",
+      "name": "Bétera - Carraixet",
+      "network": "SAIH",
+      "coordinates": [
+        -0.4742408,
+        39.6082121
+      ],
+      "related": "Barranc del Carraixet",
+      "saih_id": "28",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c23m121e80",
+      "name": "Estubeny - La Crebantada",
+      "network": "SAIH",
+      "coordinates": [
+        -0.6189302,
+        39.0184059
+      ],
+      "related": "Aforo Estubeny",
+      "saih_id": "146",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c20m160e80",
+      "name": "Manuel - Pont de la Viuda",
+      "network": "SAIH",
+      "coordinates": [
+        -0.4946463,
+        39.0417032
+      ],
+      "related": "Aforo Manuel",
+      "saih_id": "147",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c25m255e80",
+      "name": "Vilallonga - Assut d'en Carròs",
+      "network": "SAIH",
+      "coordinates": [
+        -0.2067908,
+        38.9033028
+      ],
+      "related": "Aforo Assut d'en Carròs",
+      "saih_id": "189",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c30m001e80",
+      "name": "l'Atzúbia - Rambla Gallinera",
+      "network": "SAIH",
+      "coordinates": [
+        -0.1969657,
+        38.8329396
+      ],
+      "related": "Rambla Gallinera",
+      "saih_id": "191",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c31m018e80",
+      "name": "Altea - Mandem",
+      "network": "SAIH",
+      "coordinates": [
+        -0.0745239,
+        38.6253347
+      ],
+      "related": "Azud de Manden",
+      "saih_id": "172",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    },
+    {
+      "code": "c03m044e80",
+      "name": "Cervera del Maestrat - Pont de la Faia",
+      "network": "SAIH",
+      "coordinates": [
+        0.3015241,
+        40.4677243
+      ],
+      "related": "Aforo Cervera",
+      "saih_id": "55",
+      "coordinate_source": "Catálogo auxiliar CHJ-SAIH; correspondencia por topónimo"
+    }
+  ]
+}
