@@ -62,7 +62,8 @@
     .maplegend .dot{margin-right:5px}
     .maplegend div{white-space:nowrap}
     .marker-pin{width:11px;height:11px;margin:2px auto;border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.48)}
-    .marker-value{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#116b56;color:#fff;border:1px solid #fff;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.35);font:800 12px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .marker-leader{position:absolute;left:50%;top:50%;height:1.5px;background:#116b56;transform-origin:0 50%;pointer-events:none;opacity:.85}
+    .marker-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#116b56;color:#fff;border:1px solid #fff;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.35);font:800 12px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
     .maplegend .legend-value{display:inline-block;background:#116b56;color:white;border-radius:4px;padding:1px 4px;font-weight:800;line-height:1.2;margin-right:5px}
     @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{min-height:0}#map{height:56vh;min-height:410px}.station-scroll{max-height:260px}}
     @media(max-width:520px){header{padding:14px}.app{padding:0 8px;margin-top:10px}.toolbar{gap:5px}.stat{min-width:92px;padding:6px 8px}.stat b{font-size:14px}.stat span{font-size:10px}#map{height:53vh;min-height:360px}.section{padding:12px}}
@@ -181,13 +182,29 @@ function markerPlacements(shown){
     labeled.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(labeled.length-1)/2)*64,y:0})});
     dots.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(dots.length-1)/2)*15,y:labeled.length?18:0})});
   });
+  // Solo las etiquetas numéricas próximas se recolocan para evitar que alguna
+  // quede tapada por otra. No se agrupan ni se ocultan estaciones.
+  var candidates=[];
+  for(var y=-5;y<=5;y++)for(var x=-3;x<=3;x++)candidates.push({x:x*34,y:y*26});
+  candidates.sort(function(a,b){return a.x*a.x+a.y*a.y-b.x*b.x-b.y*b.y});
+  var occupied=[];
+  shown.filter(function(f){return markerValue(f)!==null}).forEach(function(f){
+    var base=map.project([f.geometry.coordinates[1],f.geometry.coordinates[0]],map.getZoom());
+    var chosen=candidates.find(function(o){
+      return occupied.every(function(p){return Math.abs(base.x+o.x-p.x)>=66||Math.abs(base.y+o.y-p.y)>=26});
+    })||placements.get(f.properties.id);
+    placements.set(f.properties.id,chosen);
+    occupied.push({x:base.x+chosen.x,y:base.y+chosen.y});
+  });
   return placements;
 }
 function markerIcon(f,value,offset){
   var width=value===null?15:62,height=value===null?15:22;
+  var length=Math.hypot(offset.x,offset.y),angle=Math.atan2(-offset.y,-offset.x)*180/Math.PI;
+  var leader=value!==null&&length>0?'<span class="marker-leader" style="width:'+length+'px;transform:rotate('+angle+'deg)"></span>':"";
   return L.divIcon({
     className:"",
-    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':'<div class="marker-value">'+esc(value)+'</div>',
+    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':leader+'<div class="marker-value">'+esc(value)+'</div>',
     iconSize:[width,height],
     iconAnchor:[width/2-offset.x,height/2-offset.y],
     popupAnchor:[offset.x,offset.y-height/2]
@@ -211,6 +228,15 @@ el("listCount").textContent=shown.length+" puntos encontrados"+(shown.length>100
 var list=el("stationList");list.replaceChildren();if(!shown.length){var empty=document.createElement("p");empty.className="muted";empty.style.padding="12px";empty.textContent="No hay puntos con ese filtro.";list.appendChild(empty)}
 shown.slice(0,100).forEach(function(f){var p=f.properties,b=document.createElement("button");b.type="button";b.className="station";b.innerHTML='<strong><span class="dot" style="background:'+COLORS[p.tipo]+'"></span> '+esc(p.nombre)+'</strong><small>'+esc(LABELS[p.tipo])+" · "+esc(p.municipio||"Sin municipio")+'</small>';b.addEventListener("click",function(){var m=markers.get(p.id);if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),11));m.openPopup()});list.appendChild(b)})
 }
+// Mantener la separación visual entre etiquetas al variar la escala, sin
+// reconstruir las capas ni cerrar la ficha que está consultando el usuario.
+map.on("zoomend",function(){
+  var shown=filtered(),placements=markerPlacements(shown);
+  shown.forEach(function(f){
+    var m=markers.get(f.properties.id);
+    if(m)m.setIcon(markerIcon(f,markerValue(f),placements.get(f.properties.id)));
+  });
+});
 function status(message,kind){var x=el("dataStatus");x.className=kind||"";x.textContent=message}
 async function reloadReadings(){status("Comprobando el archivo de lecturas publicadas…","");el("btnData").disabled=true;
 try{var r=await fetch("datos/lecturas.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);var data=await r.json();readings=(data&&typeof data.readings==="object"&&!Array.isArray(data.readings))?data.readings:{};sourceInfo=data;var n=Object.keys(readings).length;
