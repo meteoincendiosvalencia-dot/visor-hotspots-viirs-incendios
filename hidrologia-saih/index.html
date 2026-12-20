@@ -6,8 +6,6 @@
   <meta name="description" content="Visor cartográfico de estaciones del SAIH Júcar: embalses, caudales y pluviómetros.">
   <title>MetVlc · Estado hidrológico — SAIH Júcar</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
   <style>
     :root{--ink:#172a38;--muted:#607487;--blue:#0a518a;--line:#334155;--bg:#edf3f7;--green:#16856b;--river:#246cbd;--rain:#c07c22}
     *{box-sizing:border-box}
@@ -63,7 +61,9 @@
     .maplegend{background:#fff;border:1px solid #c3d1db;border-radius:9px;box-shadow:0 2px 9px rgba(0,0,0,.09);padding:7px 10px;font-size:11px;line-height:1.7}
     .maplegend .dot{margin-right:5px}
     .maplegend div{white-space:nowrap}
-    .marker-pin{width:16px;height:16px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+    .marker-pin{width:11px;height:11px;margin:2px auto;border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.48)}
+    .marker-value{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#116b56;color:#fff;border:1px solid #fff;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.35);font:800 12px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .maplegend .legend-value{display:inline-block;background:#116b56;color:white;border-radius:4px;padding:1px 4px;font-weight:800;line-height:1.2;margin-right:5px}
     @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{min-height:0}#map{height:56vh;min-height:410px}.station-scroll{max-height:260px}}
     @media(max-width:520px){header{padding:14px}.app{padding:0 8px;margin-top:10px}.toolbar{gap:5px}.stat{min-width:92px;padding:6px 8px}.stat b{font-size:14px}.stat span{font-size:10px}#map{height:53vh;min-height:360px}.section{padding:12px}}
   </style>
@@ -87,7 +87,7 @@
   <div class="layout">
     <section class="mapbox" aria-label="Mapa de estaciones del SAIH">
       <div id="map"></div>
-      <div class="maphint">Selecciona un punto para consultar su ficha. Los colores identifican el tipo de estación, no el nivel de riesgo.</div>
+      <div class="maphint">Los porcentajes corresponden al parte semanal de embalses. Pulsa cualquier marcador para consultar su ficha.</div>
     </section>
     <aside class="sidebar" aria-label="Selector de estaciones">
       <div class="section">
@@ -113,7 +113,6 @@
   <p class="sources">Parte semanal de embalses: <a href="https://www.chj.es/es-es/medioambiente/estadoembalses/Paginas/Estadoembalses.aspx" target="_blank" rel="noopener noreferrer">CHJ · Estado de embalses</a>. Las cifras se toman del PDF oficial y se identifican por fecha (no son observaciones SAIH en tiempo real). Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 (function(){
 "use strict";
@@ -128,9 +127,9 @@ var map=L.map("map",{preferCanvas:true,zoomControl:true}).setView([39.3,-0.75],8
 var osm=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
 var topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap (CC-BY-SA)"});
 L.control.layers({"OpenStreetMap":osm,"Relieve OpenTopoMap":topo},null,{collapsed:true}).addTo(map);
-var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos</div><div><span class="dot" style="background:#c07c22"></span>Pluviómetros</div>';return x}});
+var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos</div><div><span class="dot" style="background:#c07c22"></span>Pluviómetros</div>';return x}});
 map.addControl(new Legend());
-types.forEach(function(t){layers[t]=typeof L.markerClusterGroup==="function"?L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,spiderfyOnMaxZoom:true}):L.layerGroup();layers[t].addTo(map)});
+types.forEach(function(t){layers[t]=L.layerGroup().addTo(map)});
 function asDate(iso){var t=Date.parse(iso||"");return Number.isFinite(t)?t:NaN}
 // Los embalses tienen un parte SEMANAL separado; no se confunde con un SAIH tiempo real.
 function embalseKey(name){
@@ -162,13 +161,55 @@ if(w&&weeklyReport){
 }
 var official=p.tipo==="aforo"?["https://saih.chj.es/aforos","Consultar caudales oficiales"]:p.tipo==="pluviometro"?["https://saih.chj.es/mapa-lluvias","Consultar lluvia oficial"]:["https://saih.chj.es/","Abrir SAIH oficial"];
 return out+'<a href="'+official[0]+'" target="_blank" rel="noopener noreferrer">'+official[1]+'</a>'}
-function markerIcon(t){return L.divIcon({className:"",html:'<div class="marker-pin" style="background:'+COLORS[t]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
+function markerValue(f){
+  var w=weeklyValue(f);
+  return w&&weeklyReport?w.percent.toLocaleString("es-ES",{maximumFractionDigits:2})+" %":null;
+}
+// Los marcadores siempre representan estaciones individuales. Si comparten
+// exactamente las coordenadas, solo se desplaza el símbolo unos píxeles;
+// la posición geográfica y la ficha de cada estación se conservan.
+function markerPlacements(shown){
+  var byLocation=new Map(),placements=new Map();
+  shown.forEach(function(f){
+    var key=f.geometry.coordinates.join(",");
+    if(!byLocation.has(key))byLocation.set(key,[]);
+    byLocation.get(key).push(f);
+  });
+  byLocation.forEach(function(group){
+    var labeled=group.filter(function(f){return markerValue(f)!==null});
+    var dots=group.filter(function(f){return markerValue(f)===null});
+    labeled.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(labeled.length-1)/2)*64,y:0})});
+    dots.forEach(function(f,i){placements.set(f.properties.id,{x:(i-(dots.length-1)/2)*15,y:labeled.length?18:0})});
+  });
+  return placements;
+}
+function markerIcon(f,value,offset){
+  var width=value===null?15:62,height=value===null?15:22;
+  return L.divIcon({
+    className:"",
+    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':'<div class="marker-value">'+esc(value)+'</div>',
+    iconSize:[width,height],
+    iconAnchor:[width/2-offset.x,height/2-offset.y],
+    popupAnchor:[offset.x,offset.y-height/2]
+  });
+}
 function filtered(){return all.filter(function(f){var p=f.properties;return selected.has(p.tipo)&&(!search||normalize(p.nombre+" "+p.municipio+" "+p.variable).includes(search))})}
-function draw(){Object.keys(layers).forEach(function(t){layers[t].clearLayers()});var shown=filtered();shown.forEach(function(f){var p=f.properties,m=markers.get(p.id);if(!m){m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:markerIcon(p.tipo),title:p.nombre});markers.set(p.id,m)}m.bindPopup(content(f));layers[p.tipo].addLayer(m)});
+function draw(){
+Object.keys(layers).forEach(function(t){layers[t].clearLayers()});
+var shown=filtered(),placements=markerPlacements(shown);
+shown.forEach(function(f){
+  var p=f.properties,m=markers.get(p.id),value=markerValue(f),offset=placements.get(p.id);
+  var icon=markerIcon(f,value,offset),z=value!==null?1000:0;
+  if(!m){
+    m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:icon,title:p.nombre,zIndexOffset:z,riseOnHover:true});
+    markers.set(p.id,m);
+  }else{m.setIcon(icon);m.setZIndexOffset(z)}
+  m.bindPopup(content(f));layers[p.tipo].addLayer(m);
+});
 var names={embalse:0,aforo:0,pluviometro:0};shown.forEach(function(f){names[f.properties.tipo]++});
 el("listCount").textContent=shown.length+" puntos encontrados"+(shown.length>100?" · mostrando los primeros 100":"");
 var list=el("stationList");list.replaceChildren();if(!shown.length){var empty=document.createElement("p");empty.className="muted";empty.style.padding="12px";empty.textContent="No hay puntos con ese filtro.";list.appendChild(empty)}
-shown.slice(0,100).forEach(function(f){var p=f.properties,b=document.createElement("button");b.type="button";b.className="station";b.innerHTML='<strong><span class="dot" style="background:'+COLORS[p.tipo]+'"></span> '+esc(p.nombre)+'</strong><small>'+esc(LABELS[p.tipo])+" · "+esc(p.municipio||"Sin municipio")+'</small>';b.addEventListener("click",function(){var m=markers.get(p.id);if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),11));if(layers[p.tipo].zoomToShowLayer){layers[p.tipo].zoomToShowLayer(m,function(){m.openPopup()})}else{m.openPopup()}});list.appendChild(b)})
+shown.slice(0,100).forEach(function(f){var p=f.properties,b=document.createElement("button");b.type="button";b.className="station";b.innerHTML='<strong><span class="dot" style="background:'+COLORS[p.tipo]+'"></span> '+esc(p.nombre)+'</strong><small>'+esc(LABELS[p.tipo])+" · "+esc(p.municipio||"Sin municipio")+'</small>';b.addEventListener("click",function(){var m=markers.get(p.id);if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),11));m.openPopup()});list.appendChild(b)})
 }
 function status(message,kind){var x=el("dataStatus");x.className=kind||"";x.textContent=message}
 async function reloadReadings(){status("Comprobando el archivo de lecturas publicadas…","");el("btnData").disabled=true;
