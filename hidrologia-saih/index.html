@@ -80,7 +80,9 @@
     <div class="spacer"></div>
     <button class="button" type="button" id="btnCV">Centrar CV</button>
     <button class="button" type="button" id="btnAll">Toda la red</button>
-    <a class="button primary" href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">SAIH oficial ↗</a>
+    <a class="button" href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Caudales SAIH</a>
+    <a class="button" href="https://saih.chj.es/mapa-lluvias" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Lluvia SAIH</a>
+    <a class="button primary" href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">SAIH oficial</a>
   </div>
   <div class="layout">
     <section class="mapbox" aria-label="Mapa de estaciones del SAIH">
@@ -104,7 +106,7 @@
         <div id="weeklyStatus" role="status" aria-live="polite" style="margin-bottom:10px;font-size:12px;padding:10px 12px;border:1px solid #d9e3ea;border-radius:9px;background:#f8fafc">Comprobando parte semanal de embalses CHJ…</div>
         <div id="dataStatus" role="status" aria-live="polite">Comprobando lecturas SAIH recientes…</div>
         <button id="btnData" class="button" type="button" style="width:100%;margin-top:10px">Cargar últimos datos publicados</button>
-        <p class="muted" style="margin:8px 0 0">El botón solo relee archivos publicados: no ejecuta GitHub Actions ni consulta servicios protegidos. Los volúmenes CHJ son semanales; los caudales en tiempo real necesitan una fuente autorizada.</p>
+        <p class="muted" style="margin:8px 0 0">Recarga los datos ya publicados. Caudales y lluvia: consulta directa en el SAIH oficial.</p>
       </div>
     </aside>
   </div>
@@ -143,8 +145,9 @@ function weeklyValue(feature){
 }
 function stationValue(feature){var p=feature.properties,reading=readings[p.variable];if(!reading||!Number.isFinite(Number(reading.value)))return null;var when=asDate(reading.measured_at_utc);if(!Number.isFinite(when)||when>Date.now()+5*60000||Date.now()-when>90*60000)return null;return {value:Number(reading.value),time:new Date(when).toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"})}}
 function content(f){var p=f.properties,r=stationValue(f),out='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">'+esc(LABELS[p.tipo])+' · '+esc(p.municipio||"Municipio no indicado")+'</div><div class="popmuted">Código: '+esc(p.id)+' · Variable: '+esc(p.variable)+'</div>';
-out+='<div class="popdata">'+(r?'<strong>'+esc(r.value.toLocaleString("es-ES",{maximumFractionDigits:2}))+' '+esc(p.unidad)+'</strong><div>Lectura: '+esc(r.time)+' (provisional)</div>':'<strong>Sin lectura actual verificada</strong><div>Consultar datos oficiales en SAIH Júcar.</div>')+'</div>';
 var w=weeklyValue(f);
+if(r)out+='<div class="popdata"><strong>'+esc(r.value.toLocaleString("es-ES",{maximumFractionDigits:2}))+' '+esc(p.unidad)+'</strong><div>Lectura: '+esc(r.time)+' (provisional)</div></div>';
+else if(!w)out+='<div class="popdata"><strong>Sin lectura actual verificada</strong><div>Consultar datos oficiales en SAIH Júcar.</div></div>';
 if(w&&weeklyReport){
   var dt=weeklyReport.report_date;
   var number=function(v){return Number(v).toLocaleString("es-ES",{maximumFractionDigits:2})};
@@ -157,7 +160,8 @@ if(w&&weeklyReport){
     '<div class="popmuted">No es lectura en tiempo real. Informe oficial fechado.</div></div>'+
     '<a href="'+esc(weeklyReport.source_url)+'" target="_blank" rel="noopener noreferrer">Ver parte semanal CHJ ↗</a><br>';
 }
-return out+'<a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">Abrir SAIH oficial ↗</a>'}
+var official=p.tipo==="aforo"?["https://saih.chj.es/aforos","Consultar caudales oficiales"]:p.tipo==="pluviometro"?["https://saih.chj.es/mapa-lluvias","Consultar lluvia oficial"]:["https://saih.chj.es/","Abrir SAIH oficial"];
+return out+'<a href="'+official[0]+'" target="_blank" rel="noopener noreferrer">'+official[1]+'</a>'}
 function markerIcon(t){return L.divIcon({className:"",html:'<div class="marker-pin" style="background:'+COLORS[t]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
 function filtered(){return all.filter(function(f){var p=f.properties;return selected.has(p.tipo)&&(!search||normalize(p.nombre+" "+p.municipio+" "+p.variable).includes(search))})}
 function draw(){Object.keys(layers).forEach(function(t){layers[t].clearLayers()});var shown=filtered();shown.forEach(function(f){var p=f.properties,m=markers.get(p.id);if(!m){m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:markerIcon(p.tipo),title:p.nombre});markers.set(p.id,m)}m.bindPopup(content(f));layers[p.tipo].addLayer(m)});
