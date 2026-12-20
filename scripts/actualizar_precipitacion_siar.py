@@ -19,6 +19,52 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
 
+def safe_error_detail(raw, token):
+    """Diagnóstico limitado a códigos y categorías: nunca reproduce el JSON crudo."""
+    try:
+        data=json.loads(raw)
+    except (ValueError, UnicodeError, TypeError):
+        return "cuerpo vacío o no interpretable como JSON"
+    if not isinstance(data,dict):
+        return "JSON sin objeto de error"
+    fields=("status","code","codigo","Codigo","CodigoError","errorCode","codigoError","MensajeRespuesta","error","message","mensaje","detail","title")
+    codes=[]
+    descriptions=[]
+    # Solo inspeccionar campos de error conocidos; no imprimir sus valores libres.
+    for key in fields:
+        val=data.get(key)
+        if isinstance(val,dict):
+            for k,v in val.items():
+                if k in fields and isinstance(v,(str,int)) and not isinstance(v,bool):
+                    if k in fields[:7] and re.fullmatch(r"\d{1,4}",str(v)) and str(v)!=token:
+                        codes.append(f"{k}={v}")
+                    else:
+                        descriptions.append(str(v))
+        elif isinstance(val,(str,int)) and not isinstance(val,bool):
+            if key in fields[:7] and re.fullmatch(r"\d{1,4}",str(val)) and str(val)!=token:
+                codes.append(f"{key}={val}")
+            else:
+                descriptions.append(str(val))
+    message=" ".join(descriptions).casefold()
+    # Mostrar únicamente etiquetas fijas; no exponer tokens, URL, identificadores o contraseñas.
+    categories=[]
+    for pattern,label in (
+        (r"caduc|expir","token o sesión caducados"),
+        (r"token|clave|credential|credencial","mención de credenciales"),
+        (r"forbidden|prohibid|denegad|access denied","acceso denegado"),
+        (r"unauthori[sz]ed|no autoriz|no autentic|authentication","autenticación o autorización"),
+        (r"permiso|permission|privileg","permisos"),
+        (r"quota|cuota|l[ií]mite|exced|too many|rate limit","cuota o límite"),
+        (r"internal server error|error interno","error interno del servidor"),
+        (r"invalid|inv[aá]lid|incorrect","valor inválido"),
+    ):
+        if re.search(pattern,message):
+            categories.append(label)
+    details=codes+categories
+    if not details:
+        return "JSON sin código o mensaje de error reconocible"
+    return "; ".join(dict.fromkeys(details))
+
 def request(path, token, params=()):
     print(f"SIAR: consultando {path}", flush=True)
     url = BASE + path + "?" + urlencode([("token", token), *params])
@@ -26,10 +72,12 @@ def request(path, token, params=()):
         with build_opener(NoRedirect).open(Request(url, headers={"Accept":"application/json","User-Agent":"MetVlc-Observacion/1.0"}), timeout=55) as resp:
             raw = resp.read(20_000_001)
     except HTTPError as e:
-        # No imprimir URL, cabeceras completas ni cuerpo: pueden contener credenciales.
+        # Leer el cuerpo de error de forma acotada; no volcarlo al log.
         mime = e.headers.get_content_type() if e.headers else ""
         kind = "JSON" if mime == "application/json" or mime.endswith("+json") else "HTML" if mime == "text/html" else "otro"
-        raise RuntimeError(f"SIAR HTTP {e.code} en {path}; respuesta {kind}. Revisar token, acceso y cuota.") from None
+        try: detail=safe_error_detail(e.read(8192),token) if kind=="JSON" else "sin diagnóstico JSON"
+        except Exception: detail="no se pudo leer el diagnóstico"
+        raise RuntimeError(f"SIAR HTTP {e.code} en {path}; respuesta {kind}. Detalle seguro: {detail}.") from None
     except (URLError, TimeoutError, ValueError):
         raise RuntimeError("Error de conexión SIAR") from None
     if len(raw)>20_000_000:
@@ -39,7 +87,7 @@ def request(path, token, params=()):
     except (ValueError, UnicodeError):
         raise RuntimeError("Respuesta SIAR no es JSON") from None
     if not isinstance(data,dict) or data.get("MensajeRespuesta") or "datos" not in data:
-        raise RuntimeError(f"SIAR rechazó {path} o devolvió un formato inesperado")
+        raise RuntimeError(f"SIAR rechazó {path} o devolvió un formato inesperado. Detalle seguro: {safe_error_detail(raw,token)}")
     return data["datos"]
 
 def coord(value, axis):
@@ -127,8 +175,10 @@ def build(raw, catalog, now):
     return {"version":1,"status":"published","source":"MAPA · SiAR","source_url":"https://servicio.mapa.gob.es/siarweb/","captured_at":now.isoformat(timespec="seconds"),"catalog":list(catalog.values()),"stations":out}
 
 def main():
-    token=os.environ.get("SIAR_API_TOKEN","").strip()
+    raw_token=os.environ.get("SIAR_API_TOKEN","")
+    token=raw_token.strip()
     if not token: raise SystemExit("Falta SIAR_API_TOKEN")
+    print(f"SIAR: secreto presente; longitud tras recorte: {len(token)} caracteres; espacios exteriores retirados: {len(raw_token)!=len(token)}", flush=True)
     now=datetime.now(timezone.utc)
     catalog=select_stations(request("Info/ESTACIONES",token),json.loads((DATA/"estaciones.geojson").read_text())["features"])
     limits=request("Info/ACCESOS",token)
