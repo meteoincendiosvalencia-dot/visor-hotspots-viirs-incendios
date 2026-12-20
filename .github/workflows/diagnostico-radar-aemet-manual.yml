@@ -1,0 +1,132 @@
+name: AEMET · Diagnóstico radar (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aemet-radar-diagnostico
+  cancel-in-progress: false
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar lectores de radar
+        run: python -m pip install --quiet requests beautifulsoup4 rasterio
+      - name: Verificar descarga pública y OpenData
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          python - <<'PY'
+          import io, os, re, zipfile, tarfile, requests
+          from urllib.parse import urljoin, urlsplit
+          from bs4 import BeautifulSoup
+          from rasterio.io import MemoryFile
+          from rasterio.warp import transform_bounds
+
+          PAGE = "https://www.aemet.es/es/eltiempo/observacion/radar/?p=CLL"
+          API = "https://opendata.aemet.es/opendata/api/red/radar/regional/va"
+          LIMIT = 80 * 1024 * 1024
+          def safe_url(url):
+              u = urlsplit(url)
+              return f"{u.scheme}://{u.netloc}{u.path}"
+          def fetch(session, url, **kwargs):
+              with session.get(url, timeout=(10, 40), stream=True, **kwargs) as r:
+                  print(f"HTTP {r.status_code} | {r.headers.get('Content-Type','?')} | {safe_url(r.url)}")
+                  data = bytearray()
+                  for chunk in r.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data) > LIMIT:
+                          raise ValueError("Respuesta superior a 80 MiB")
+                  return r.status_code, bytes(data), r.headers.get("Content-Type","")
+          def raster(data, label):
+              try:
+                  with MemoryFile(data) as f, f.open() as ds:
+                      print(f"  {label}: {ds.driver} {ds.width}x{ds.height} {ds.count} bandas; CRS={ds.crs}; nodata={ds.nodata}")
+                      if ds.crs:
+                          b = transform_bounds(ds.crs, "EPSG:4326", *ds.bounds)
+                          print(f"  Límites WGS84: {tuple(round(v,5) for v in b)}")
+                          print("  Intersecta zona Valencia:", b[0] < -0.35 < b[2] and b[1] < 39.1 < b[3])
+                      print("  Claves metadatos:", sorted(ds.tags().keys()))
+                      print("  Bandas:", [str(x) for x in ds.colorinterp])
+                      return bool(ds.crs and ds.driver == "GTiff")
+              except Exception:
+                  print(f"  {label}: no es un raster legible por GDAL")
+                  return False
+          def inspect(data, kind):
+              print(f"  {kind}: {len(data)} bytes; firma={data[:12].hex()}")
+              n = 0
+              if zipfile.is_zipfile(io.BytesIO(data)):
+                  with zipfile.ZipFile(io.BytesIO(data)) as z:
+                      items = [i for i in z.infolist() if i.filename.lower().endswith((".tif",".tiff")) and i.file_size <= LIMIT]
+                      print(f"  GeoTIFF en ZIP: {len(items)}")
+                      for i in items[:8]:
+                          n += raster(z.read(i), os.path.basename(i.filename))
+              else:
+                  try:
+                      with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as t:
+                          items = [i for i in t.getmembers() if i.isfile() and i.name.lower().endswith((".tif",".tiff")) and i.size <= LIMIT]
+                          print(f"  GeoTIFF en TAR: {len(items)}")
+                          for i in items[:8]:
+                              n += raster(t.extractfile(i).read(), os.path.basename(i.name))
+                  except tarfile.TarError:
+                      if data[:4] in (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"):
+                          n += raster(data, kind)
+                      elif data.startswith((b"GIF", b"\x89PNG", b"\xff\xd8")):
+                          raster(data, kind)
+                      elif data.lstrip().startswith((b"{",b"[")):
+                          import json
+                          try:
+                              obj = json.loads(data)
+                              print("  JSON:", sorted(obj.keys()) if isinstance(obj,dict) else f"lista ({len(obj)} elementos)")
+                          except ValueError:
+                              pass
+                      elif b"<html" in data[:1000].lower() or b"html" in data[:100].lower():
+                          soup = BeautifulSoup(data, "html.parser")
+                          print("  Página HTML; título:", soup.title.get_text(strip=True) if soup.title else "(sin título)")
+              return n
+          public = 0
+          session = requests.Session()
+          session.headers["User-Agent"] = "MetVlc radar interoperability diagnostic/1.0"
+          try:
+              print("=== Descarga pública AEMET CLL ===")
+              status, body, _ = fetch(session, PAGE)
+              if status == 200:
+                  link = BeautifulSoup(body, "html.parser").select_one("#download-link[href]")
+                  if link:
+                      url = urljoin(PAGE, link["href"])
+                      if urlsplit(url).hostname == "www.aemet.es":
+                          status, body, _ = fetch(session, url, headers={"Referer": PAGE})
+                          if status == 200:
+                              public = inspect(body, "descarga pública")
+                  else:
+                      print("No se encontró el enlace de descarga en el HTML inicial")
+          except Exception as e:
+              print("Prueba pública:", type(e).__name__)
+          api = 0
+          try:
+              print("=== OpenData radar Valencia ===")
+              key = os.environ.get("AEMET_API_KEY","").strip()
+              if not key:
+                  print("Secreto AEMET_API_KEY no disponible")
+              else:
+                  import json
+                  status, body, _ = fetch(requests.Session(), API, headers={"api_key": key}, allow_redirects=False)
+                  if status == 200:
+                      obj = json.loads(body)
+                      print("  Respuesta OpenData, estado:", obj.get("estado"))
+                      for field in ("datos","metadatos"):
+                          url = obj.get(field)
+                          if isinstance(url,str) and urlsplit(url).scheme == "https" and urlsplit(url).hostname in ("opendata.aemet.es","www.aemet.es"):
+                              status, body, _ = fetch(requests.Session(), url)
+                              if status == 200:
+                                  api += inspect(body, field)
+          except Exception as e:
+              print("Prueba OpenData:", type(e).__name__)
+          print(f"RESULTADO: GeoTIFF georreferenciados públicos={public}; OpenData={api}")
+          if not (public or api):
+              print("::warning::No se ha validado aún un GeoTIFF. No publicar capa radar.")
+          PY
