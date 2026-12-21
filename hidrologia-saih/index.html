@@ -76,6 +76,15 @@
     .source-body[hidden]{display:none}
     .source-body p{margin:0;font-size:11px;color:#465e70;line-height:1.4;overflow-wrap:anywhere}
     .source-body p:empty{display:none}
+    .update-wait{display:grid;gap:6px;border:1px solid #c9dbe7;border-radius:8px;background:#f0f7fb;padding:8px;color:#23455c;font-size:11px;line-height:1.35}
+    .update-wait[hidden]{display:none}
+    .wait-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .wait-row strong{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#155e86}
+    .update-wait progress{display:block;width:100%;height:7px;accent-color:#155e86}
+    .update-wait[data-state="ready"]{background:#fff8e7;border-color:#e4cc94;color:#745318}
+    .update-wait[data-state="ready"] progress{accent-color:#ad7c13}
+    .update-wait[data-state="done"]{background:#edf6ed;border-color:#b9d6bd;color:#245536}
+    .update-wait[data-state="done"] progress,.update-wait[data-state="done"] [data-wait-clock]{display:none}
     .source-body a{font-size:11px}
     .radar-admin{text-align:center;text-decoration:none;display:block}
     #map.forecast-point-mode{cursor:crosshair}
@@ -156,6 +165,10 @@
               <p id="rainStatus" role="status" aria-live="polite">Comprobando captura publicada…</p>
               <button id="rainUpdate" class="button primary full" type="button" disabled>Actualizar AEMET</button>
               <p id="rainMessage" role="status" aria-live="polite"></p>
+              <div class="update-wait" id="rainWait" hidden>
+                <div class="wait-row"><span data-wait-status role="status" aria-live="polite"></span><strong data-wait-clock aria-hidden="true"></strong></div>
+                <progress max="180" value="0" aria-label="Tiempo de espera estimado"></progress>
+              </div>
             </div>
           </div>
           <div class="source-card" data-rain-source="siar">
@@ -165,6 +178,10 @@
               <p id="siarStatus" role="status" aria-live="polite">Comprobando SIAR…</p>
               <button id="siarUpdate" class="button primary full" type="button" disabled>Actualizar SIAR</button>
               <p id="siarMessage" role="status" aria-live="polite">Pendiente de activar la ruta de actualización.</p>
+              <div class="update-wait" id="siarWait" hidden>
+                <div class="wait-row"><span data-wait-status role="status" aria-live="polite"></span><strong data-wait-clock aria-hidden="true"></strong></div>
+                <progress max="180" value="0" aria-label="Tiempo de espera estimado"></progress>
+              </div>
               <a id="siarActions" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-precipitacion-siar-manual.yml" target="_blank" rel="noopener noreferrer">Primera captura SIAR (administrador)</a>
             </div>
           </div>
@@ -175,6 +192,10 @@
               <p id="embnetStatus" role="status" aria-live="polite">Comprobando Embalses.net…</p>
               <button id="embnetUpdate" class="button primary full" type="button">Actualizar Embalses.net</button>
               <p id="embnetMessage" role="status" aria-live="polite"></p>
+              <div class="update-wait" id="embnetWait" hidden>
+                <div class="wait-row"><span data-wait-status role="status" aria-live="polite"></span><strong data-wait-clock aria-hidden="true"></strong></div>
+                <progress max="180" value="0" aria-label="Tiempo de espera estimado"></progress>
+              </div>
             </div>
           </div>
         </div>
@@ -193,6 +214,10 @@
             <button id="radarLoad" class="button full" type="button">Cargar último radar publicado</button>
             <button id="radarUpdate" class="button primary full" type="button">Actualizar radar AEMET</button>
             <p id="radarMessage" role="status" aria-live="polite"></p>
+            <div class="update-wait" id="radarWait" hidden>
+              <div class="wait-row"><span data-wait-status role="status" aria-live="polite"></span><strong data-wait-clock aria-hidden="true"></strong></div>
+              <progress max="180" value="0" aria-label="Tiempo de espera estimado"></progress>
+            </div>
             <a id="radarAdmin" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-radar-aemet-manual.yml" target="_blank" rel="noopener noreferrer" hidden>Actualizar radar (administrador)</a>
             <p>Fuente: AEMET · Estimación por radar.</p>
           </div>
@@ -208,6 +233,10 @@
             <button id="forecastLoad" class="button full" type="button">Cargar última predicción</button>
             <button id="forecastUpdate" class="button primary full" type="button">Actualizar predicción AEMET</button>
             <p id="forecastMessage" role="status" aria-live="polite"></p>
+            <div class="update-wait" id="forecastWait" hidden>
+              <div class="wait-row"><span data-wait-status role="status" aria-live="polite"></span><strong data-wait-clock aria-hidden="true"></strong></div>
+              <progress max="180" value="0" aria-label="Tiempo de espera estimado"></progress>
+            </div>
             <a id="forecastAdmin" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-prediccion-harmonie-manual.yml" target="_blank" rel="noopener noreferrer" hidden>Actualizar predicción (administrador)</a>
             <p>Fuente: AEMET OpenData · Malla 0,025°.</p>
           </div>
@@ -251,6 +280,49 @@ function rainContent(f){var p=f.properties,r=rainRecord(f),v=rainNumber(f);
   return out+'</div><a href="'+(p.tipo==="siar"?"https://servicio.mapa.gob.es/siarweb/":sourceRain)+'" target="_blank" rel="noopener noreferrer">'+(p.tipo==="siar"?"MAPA · SIAR":"AEMET OpenData")+' ↗</a>';
 }
 function el(id){return document.getElementById(id)}
+
+var updateWaits={},updateWaitSeconds=180;
+var updateWaitNames=["rain","siar","embnet","radar","forecast"];
+function updateWaitKey(name){return "metvlc-hydro-wait-v1:"+name}
+function saveUpdateWait(name,record){try{if(record)sessionStorage.setItem(updateWaitKey(name),JSON.stringify(record));else sessionStorage.removeItem(updateWaitKey(name))}catch(e){}}
+function updateWaitStatus(box,message){var status=box.querySelector("[data-wait-status]");if(status.textContent!==message)status.textContent=message}
+function drawUpdateWait(name){
+  var w=updateWaits[name];if(!w)return;
+  var box=el(name+"Wait"),left=Math.min(updateWaitSeconds,Math.max(0,Math.ceil((w.until-Date.now())/1000)));
+  box.hidden=false;box.dataset.state=left?"waiting":"ready";
+  box.querySelector("progress").value=updateWaitSeconds-left;
+  box.querySelector("[data-wait-clock]").textContent=left?Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):"";
+  var action=name==="radar"?"Cargar último radar publicado":name==="forecast"?"Cargar última predicción":"Cargar últimas capturas";
+  updateWaitStatus(box,left?"Solicitud aceptada · espera estimada":"Tiempo estimado cumplido. Pulsa «"+action+"» para comprobar si hay datos nuevos.");
+  if(!left&&w.interval){clearInterval(w.interval);w.interval=null}
+}
+function startUpdateWait(name,requestedAt,restored){
+  var previous=updateWaits[name];if(previous&&previous.interval)clearInterval(previous.interval);
+  var record=restored||{requestedAt:requestedAt,until:Date.now()+updateWaitSeconds*1000};
+  var w=updateWaits[name]={requestedAt:record.requestedAt,until:record.until,interval:null};
+  saveUpdateWait(name,record);
+  if(w.until>Date.now())w.interval=setInterval(function(){drawUpdateWait(name)},1000);
+  drawUpdateWait(name);
+}
+function confirmUpdatePublication(name,capturedAt,note){
+  var w=updateWaits[name];if(!w)return;
+  var t=Date.parse(capturedAt),box=el(name+"Wait");
+  if(Number.isFinite(t)&&t>=w.requestedAt){
+    if(w.interval)clearInterval(w.interval);
+    delete updateWaits[name];saveUpdateWait(name,null);
+    box.dataset.state="done";updateWaitStatus(box,note||"Nueva captura cargada.");
+  }else if(Date.now()>=w.until){
+    updateWaitStatus(box,"Todavía no hay una captura nueva publicada. Vuelve a cargar los datos en unos instantes.");
+  }
+}
+updateWaitNames.forEach(function(name){
+  try{
+    var record=JSON.parse(sessionStorage.getItem(updateWaitKey(name))||"null");
+    if(record&&Number.isFinite(record.requestedAt)&&Number.isFinite(record.until)&&record.until<=Date.now()+updateWaitSeconds*1000&&Date.now()-record.until<15*60000)startUpdateWait(name,record.requestedAt,record);
+    else saveUpdateWait(name,null);
+  }catch(e){}
+});
+
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
 function normalize(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 var map=L.map("map",{preferCanvas:true,zoomControl:true}).setView([39.3,-0.75],8);
@@ -298,6 +370,8 @@ async function loadRadar(){
     if(!response.ok)throw Error(response.status===404?"Primera captura pendiente.":"HTTP "+response.status);
     var manifest=await response.json();if(!manifest.products||manifest.projection!=="EPSG:3857"||!manifest.captured_at)throw Error("Manifiesto no válido");
     radarManifest=manifest;renderRadar();
+    var updated=Object.values(manifest.updates||{}).some(function(u){return u.status==="updated"});
+    confirmUpdatePublication("radar",manifest.captured_at,manifest.updates&&!updated?"Comprobación publicada: sin imágenes nuevas. Consulta el estado del radar.":"Nueva captura publicada. Consulta la hora de cada producto.");
   }catch(e){radarManifest=null;clearRadar();radarStatus(e.message,true)}
   finally{radarLoading=false;el("radarLoad").disabled=false}
 }
@@ -306,12 +380,12 @@ el("radarProduct").addEventListener("change",renderRadar);
 el("radarOpacity").addEventListener("input",function(){el("radarOpacityValue").textContent=this.value+"%";if(radarOverlay)radarOverlay.setOpacity(Number(this.value)/100)});
 el("radarLoad").addEventListener("click",loadRadar);
 el("radarUpdate").addEventListener("click",async function(){
-  var b=this,m=el("radarMessage");if(b.disabled)return;
+  var b=this,m=el("radarMessage");if(b.disabled)return;var requestedAt=Date.now();
   b.disabled=true;m.textContent="Enviando solicitud…";
   try{
     var response=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/radar-aemet",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
     var d=await response.json().catch(function(){return {}});
-    if(response.status===202&&d.ok===true){m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar último radar publicado.";el("radarAdmin").hidden=true;}
+    if(response.status===202&&d.ok===true){m.textContent="";startUpdateWait("radar",requestedAt);el("radarAdmin").hidden=true;}
     else if(response.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
     else{m.textContent="No se inició la actualización ("+response.status+"). "+(typeof d.message==="string"?d.message:"");el("radarAdmin").hidden=false;}
   }catch(e){m.textContent="Servicio de actualización no disponible.";el("radarAdmin").hidden=false;}
@@ -344,7 +418,7 @@ async function loadForecast(){
       var r=await fetch(forecastURL+"?t="+Date.now(),{cache:"no-store"});
       if(!r.ok)throw Error(r.status===404?"Primera captura pendiente.":"HTTP "+r.status);
       forecastData=forecastValidate(await r.json());
-      var d=forecastData.manifest;
+      var d=forecastData.manifest;confirmUpdatePublication("forecast",d.captured_at);
       forecastStatus("Pasada: "+formatDate(d.run_at)+" · Inicio: "+formatDate(d.valid_from));
       if(forecastEnabled()&&forecastPointPopup&&map.hasLayer(forecastPointPopup)&&forecastPoint)forecastPointPopup.setContent(forecastContent(forecastPoint.latlng,forecastPoint.name));
     }catch(e){forecastStatus(e.message);if(!forecastData&&forecastEnabled()&&forecastPointPopup&&map.hasLayer(forecastPointPopup)&&forecastPoint)forecastPointPopup.setContent(forecastContent(forecastPoint.latlng,forecastPoint.name))}
@@ -383,12 +457,12 @@ el("forecastMode").addEventListener("change",function(){
 });
 el("forecastLoad").addEventListener("click",loadForecast);
 el("forecastUpdate").addEventListener("click",async function(){
-  var b=this,m=el("forecastMessage");if(b.disabled)return;
+  var b=this,m=el("forecastMessage");if(b.disabled)return;var requestedAt=Date.now();
   b.disabled=true;m.textContent="Enviando solicitud…";
   try{
     var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/prediccion-harmonie",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
     var d=await res.json().catch(function(){return {}});
-    if(res.status===202&&d.ok===true){m.textContent="Solicitud aceptada. Espera unos minutos y pulsa Cargar última predicción.";el("forecastAdmin").hidden=true;}
+    if(res.status===202&&d.ok===true){m.textContent="";startUpdateWait("forecast",requestedAt);el("forecastAdmin").hidden=true;}
     else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
     else{m.textContent="No se inició la actualización ("+res.status+"). "+(typeof d.message==="string"?d.message:"");el("forecastAdmin").hidden=false;}
   }catch(e){m.textContent="Servicio de actualización no disponible.";el("forecastAdmin").hidden=false;}
@@ -562,7 +636,7 @@ async function reloadRain(){
     var d=await res.json();
     if(d.status==="pending"){if(rainSnapshot)return;el("rainStatus").textContent="Sin captura AEMET publicada. Pendiente de la primera actualización.";return}
     if(d.status!=="published"||!d.stations||!Number.isFinite(Date.parse(d.captured_at)))throw Error("Captura no válida");
-    rainSnapshot=d;
+    rainSnapshot=d;confirmUpdatePublication("rain",d.captured_at);
     var n=rainCatalog.filter(function(s){return d.stations[s.code]}).length;
     el("rainStatus").textContent=n+"/"+rainCatalog.length+" estaciones · Captura "+formatDate(d.captured_at)+(Date.now()-Date.parse(d.captured_at)>90*60000?" · Datos antiguos":" · Datos provisionales");
     draw();
@@ -572,12 +646,12 @@ async function reloadRain(){
 document.querySelectorAll("select[data-rain-period]").forEach(function(input){input.addEventListener("change",function(){var type=input.dataset.rainPeriod;if(sourcePeriods[type].includes(input.value)){rainPeriods[type]=input.value;draw()}})});
 el("rainLoad").addEventListener("click",function(){Promise.all([reloadRain(),reloadSiar(),reloadEmbnet()])});
 el("rainUpdate").addEventListener("click",async function(){
-  var b=this,m=el("rainMessage");if(b.disabled)return;
+  var b=this,m=el("rainMessage");if(b.disabled)return;var requestedAt=Date.now();
   b.disabled=true;m.textContent="Enviando solicitud…";
   try{
     var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/precipitacion-aemet",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
     var d=await res.json().catch(function(){return {}});
-    if(res.status===202&&d.ok===true)m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar últimos datos.";
+    if(res.status===202&&d.ok===true){m.textContent="";startUpdateWait("rain",requestedAt);}
     else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
     else if(res.status===404||res.status===405)m.textContent="Pendiente de activar la ruta de precipitaciones en Cloudflare.";
     else m.textContent="No se inició la actualización ("+res.status+"). "+(typeof d.message==="string"?d.message:"");
@@ -603,7 +677,7 @@ async function reloadSiar(){
     if(!catalog.length)throw Error("Catálogo vacío");
     all.filter(function(f){return f.properties.tipo==="siar"}).forEach(function(f){markers.delete(f.properties.id)});
     all=all.filter(function(f){return f.properties.tipo!=="siar"});
-    siarSnapshot=d;
+    siarSnapshot=d;confirmUpdatePublication("siar",d.captured_at);
     catalog.forEach(function(s){all.push({type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"siar-"+s.code,tipo:"siar",nombre:s.name,network:"SIAR",code:s.code,related:(s.related||[]).map(function(r){return r.name+" ("+r.distance_km+" km)"}).join(", "),coordinate_source:"Catálogo oficial SiAR"}})});
     el("countSiar").textContent=catalog.length;
     el("numAll").textContent=all.length;
@@ -622,7 +696,7 @@ async function reloadEmbnet(){
     if(!catalog.length)throw Error("Catálogo vacío");
     all.filter(function(f){return f.properties.tipo==="embnet"}).forEach(function(f){markers.delete(f.properties.id)});
     all=all.filter(function(f){return f.properties.tipo!=="embnet"});
-    embSnapshot=d;
+    embSnapshot=d;confirmUpdatePublication("embnet",d.captured_at);
     catalog.forEach(function(s){all.push({type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"embnet-"+s.code,tipo:"embnet",nombre:s.name,network:"Embalses.net",code:s.code,related:(s.related||[]).map(function(r){return r.name+" ("+r.distance_km+" km)"}).join(", "),coordinate_source:"Embalses.net"}})});
     el("countEmbnet").textContent=catalog.length;
     el("numAll").textContent=all.length;
@@ -631,12 +705,12 @@ async function reloadEmbnet(){
   }catch(e){el("embnetStatus").textContent="No se pudo cargar Embalses.net. "+(embSnapshot?"Se conserva la captura anterior.":"Sin datos.")+" "+e.message;}
 }
 el("embnetUpdate").addEventListener("click",async function(){
-  var b=this,m=el("embnetMessage");if(b.disabled)return;
+  var b=this,m=el("embnetMessage");if(b.disabled)return;var requestedAt=Date.now();
   b.disabled=true;m.textContent="Enviando solicitud…";
   try{
     var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/precipitacion-embalses",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
     var d=await res.json().catch(function(){return {}});
-    if(res.status===202&&d.ok===true)m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar últimos datos.";
+    if(res.status===202&&d.ok===true){m.textContent="";startUpdateWait("embnet",requestedAt);}
     else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
     else m.textContent="No se inició la actualización ("+res.status+"). "+(typeof d.message==="string"?d.message:"");
   }catch(e){m.textContent="Servicio de actualización no disponible."}finally{b.disabled=false}
@@ -647,11 +721,11 @@ async function configureSiar(){
   }catch(e){}
 }
 el("siarUpdate").addEventListener("click",async function(){
-  var b=this,m=el("siarMessage");if(b.disabled)return;b.disabled=true;m.textContent="Enviando solicitud…";
+  var b=this,m=el("siarMessage");if(b.disabled)return;var requestedAt=Date.now();b.disabled=true;m.textContent="Enviando solicitud…";
   try{
     var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/precipitacion-siar",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
     var d=await res.json().catch(function(){return {}});
-    if(res.status===202&&d.ok===true)m.textContent="Solicitud aceptada. Espera 2–3 minutos y pulsa Cargar últimos datos.";
+    if(res.status===202&&d.ok===true){m.textContent="";startUpdateWait("siar",requestedAt);}
     else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
     else m.textContent="No se inició la actualización ("+res.status+").";
   }catch(e){m.textContent="Servicio de actualización no disponible."}finally{b.disabled=false}
