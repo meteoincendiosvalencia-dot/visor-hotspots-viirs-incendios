@@ -1,0 +1,125 @@
+name: AEMET · Diagnóstico predicción HARMONIE (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar lector GRIB
+        run: python -m pip install --quiet requests numpy pygrib
+      - name: Verificar precipitación numérica HARMONIE-AROME
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import io
+          import math
+          import os
+          import pathlib
+          import tarfile
+          import tempfile
+          from urllib.parse import urlsplit
+          
+          import numpy as np
+          import pygrib
+          import requests
+          
+          API = "https://opendata.aemet.es/opendata/api/modelos/numericos/harmonie/pb"
+          KEY = os.environ.get("AEMET_API_KEY", "").strip()
+          LIMIT = 25 * 1024 * 1024
+          UTC = dt.timezone.utc
+          
+          def download(run, hour):
+              url = f"{API}/pasada/{run:%H}/alcance/{hour}/parametro/61/formato/grib"
+              with requests.get(url, headers={"api_key": KEY}, timeout=45, allow_redirects=False) as response:
+                  print(f"Pasada {run:%H} / H+{hour}: HTTP {response.status_code}")
+                  if response.status_code != 200:
+                      raise RuntimeError(f"OpenData HTTP {response.status_code}")
+                  obj = response.json()
+                  print("Estado OpenData:", obj.get("estado"))
+              if obj.get("estado") != 200 or not isinstance(obj.get("datos"), str):
+                  raise RuntimeError("OpenData no devolvió enlace a datos")
+              link = obj["datos"]
+              if urlsplit(link).scheme != "https" or urlsplit(link).hostname != "opendata.aemet.es":
+                  raise RuntimeError("Servidor de descarga inesperado")
+              blob = bytearray()
+              with requests.get(link, stream=True, timeout=(15, 60), allow_redirects=False) as response:
+                  if response.status_code != 200:
+                      raise RuntimeError(f"Descarga HTTP {response.status_code}")
+                  for chunk in response.iter_content(65536):
+                      blob.extend(chunk)
+                      if len(blob) > LIMIT:
+                          raise RuntimeError("Respuesta superior a 25 MiB")
+              print("Archivo descargado:", len(blob), "bytes")
+              if blob.startswith(b"GRIB"):
+                  return bytes(blob)
+              with tarfile.open(fileobj=io.BytesIO(blob), mode="r:*") as archive:
+                  members = [m for m in archive.getmembers() if m.isfile()
+                             and m.name.lower().endswith((".grb", ".grib", ".grib1", ".grib2"))
+                             and 0 < m.size <= LIMIT]
+                  if len(members) != 1:
+                      raise RuntimeError(f"Número de ficheros GRIB inesperado: {len(members)}")
+                  print("GRIB:", pathlib.Path(members[0].name).name)
+                  with archive.extractfile(members[0]) as f:
+                      return f.read()
+          
+          def examine(blob, run, hour):
+              with tempfile.NamedTemporaryFile(suffix=".grb") as f:
+                  f.write(blob)
+                  f.flush()
+                  with pygrib.open(f.name) as messages:
+                      for g in messages:
+                          def get(name):
+                              return g[name] if g.valid_key(name) else None
+                          keys = ("indicatorOfParameter","name","units","stepType","stepRange","startStep","endStep",
+                                  "dataDate","dataTime","validityDate","validityTime","gridType","Ni","Nj",
+                                  "iDirectionIncrementInDegrees","jDirectionIncrementInDegrees")
+                          print("Metadatos GRIB:", {k:get(k) for k in keys})
+                          if get("indicatorOfParameter") != 61:
+                              continue
+                          actual = dt.datetime.strptime(f"{get('dataDate')}{get('dataTime'):04d}", "%Y%m%d%H%M").replace(tzinfo=UTC)
+                          validity = dt.datetime.strptime(f"{get('validityDate')}{get('validityTime'):04d}", "%Y%m%d%H%M").replace(tzinfo=UTC)
+                          if actual != run or validity != run+dt.timedelta(hours=hour):
+                              raise RuntimeError("Pasada u horizonte no coincide con lo pedido")
+                          values = np.ma.filled(np.ma.asarray(g.values, dtype=np.float64), np.nan)
+                          lat, lon = g.latlons()
+                          lon = (lon+180)%360-180
+                          print("Rango rejilla:", float(np.nanmin(lat)), float(np.nanmax(lat)), float(np.nanmin(lon)), float(np.nanmax(lon)))
+                          area = (lat>=37.8)&(lat<=41.2)&(lon>=-3.5)&(lon<=1.2)
+                          if not area.any() or not np.isfinite(values[area]).any():
+                              raise RuntimeError("Sin valores válidos en área de Júcar")
+                          print("Área Júcar: mínimo/máximo:", float(np.nanmin(values[area])), float(np.nanmax(values[area])))
+                          samples = {}
+                          for name, y, x in [("Valencia",39.47,-0.38),("Yátova",39.38,-0.81),("Tous",39.14,-0.65)]:
+                              k = np.unravel_index(np.argmin((lat-y)**2+(lon-x)**2),lat.shape)
+                              v = float(values[k])
+                              samples[name] = v if math.isfinite(v) else None
+                              print(f"{name}: celda {lat[k]:.4f},{lon[k]:.4f}; valor={samples[name]}")
+                          return {"units":get("units"),"step":get("stepRange"),"start":get("startStep"),"end":get("endStep"),"samples":samples}
+              raise RuntimeError("No hay mensaje de precipitación 61")
+          
+          if not KEY:
+              raise SystemExit("Falta AEMET_API_KEY")
+          now = dt.datetime.now(UTC)
+          run = now-dt.timedelta(hours=5)
+          run = run.replace(hour=run.hour-run.hour%6,minute=0,second=0,microsecond=0)
+          base = math.ceil((now-run).total_seconds()/3600)
+          print("Pasada elegida:",run.isoformat(),"base futura H+",base)
+          a = examine(download(run,base),run,base)
+          b = examine(download(run,base+3),run,base+3)
+          print("RESULTADO: 2 GRIB numéricos verificados; unidades",a["units"],b["units"])
+          if a["start"]==b["start"]==0 and a["end"]==base and b["end"]==base+3:
+              print("Acumulación desde inicio de pasada confirmada. Diferencias a 3 h:")
+              for name in a["samples"]:
+                  if a["samples"][name] is not None and b["samples"][name] is not None:
+                      print(name, round(b["samples"][name]-a["samples"][name],3))
+          else:
+              print("Revisar semántica de acumulados antes de restar:",a["step"],b["step"])
+          PY
