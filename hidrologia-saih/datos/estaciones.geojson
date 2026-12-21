@@ -13,7 +13,14 @@
         "license": "CC BY 4.0",
         "notice": "Seis puntos de control cotejados con el PDF CHJ del 21/12/2026. Posiciones de inventario, sin lecturas."
       }
-    ]
+    ],
+    "flow_supplement": {
+      "official": "https://datos.gob.es/es/catalogo/ea0043776-redes-de-control-superficiales-estaciones-de-aforo",
+      "official_count": 14,
+      "reference": "https://nivelmap.com/es/espana/jucar",
+      "reference_count": 13,
+      "notice": "Ubicaciones externas pendientes de cotejo con el catálogo oficial vigente; solo se emplean para ubicar los valores del PDF, no como fuente de caudal."
+    }
   },
   "features": [
     {
@@ -4304,6 +4311,591 @@
         "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
         "coordinate_source_id": "caudales_et.391",
         "inventory_code": "AFORO  REPARTIMENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.773787787,
+          40.163666077
+        ]
+      },
+      "properties": {
+        "id": "roea-8030",
+        "nombre": "EA 30 EL TERDE",
+        "municipio": "Mora de Rubielos",
+        "tipo": "aforo",
+        "variable": "Caudal río Mijares",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8030"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.605785356,
+          40.115667553
+        ]
+      },
+      "properties": {
+        "id": "roea-8134",
+        "nombre": "EA 134 LOS CANTOS",
+        "municipio": "Puebla de Arenoso",
+        "tipo": "aforo",
+        "variable": "Caudal río Mijares",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8134"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.122058527,
+          39.959668705
+        ]
+      },
+      "properties": {
+        "id": "roea-8005",
+        "nombre": "EA 5 LA PRESA DE VILA-REAL",
+        "municipio": "Vila-real",
+        "tipo": "aforo",
+        "variable": "Caudal río Mijares",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8005"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.545347355,
+          39.894131879
+        ]
+      },
+      "properties": {
+        "id": "roea-8148",
+        "nombre": "EA 148 JÉRICA",
+        "municipio": "Jérica",
+        "tipo": "aforo",
+        "variable": "Caudal río Palancia",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8148"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.514597812,
+          39.883540215
+        ]
+      },
+      "properties": {
+        "id": "roea-8074",
+        "nombre": "EA 74 FUENTE DEL BAÑO",
+        "municipio": "Navajas",
+        "tipo": "aforo",
+        "variable": "Caudal río Palancia",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8074"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1963644,
+          40.359412299
+        ]
+      },
+      "properties": {
+        "id": "roea-8096",
+        "nombre": "EA 96 SALIDA DE ARQUILLO",
+        "municipio": "Teruel",
+        "tipo": "aforo",
+        "variable": "Caudal río Guadalaviar",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8096"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.121378422,
+          40.357145948
+        ]
+      },
+      "properties": {
+        "id": "roea-8027",
+        "nombre": "EA 27 TERUEL ALFAMBRA",
+        "municipio": "Teruel",
+        "tipo": "aforo",
+        "variable": "Caudal río Alfambra",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8027"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.955439421,
+          39.718560496
+        ]
+      },
+      "properties": {
+        "id": "roea-8120",
+        "nombre": "EA 120 CALLES",
+        "municipio": "Domeño",
+        "tipo": "aforo",
+        "variable": "Caudal río Tuéjar",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8120"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.782849036,
+          39.604967002
+        ]
+      },
+      "properties": {
+        "id": "roea-8022",
+        "nombre": "EA 22 BUGARRA",
+        "municipio": "Bugarra",
+        "tipo": "aforo",
+        "variable": "Caudal río Turia",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8022"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.505554148,
+          39.521322252
+        ]
+      },
+      "properties": {
+        "id": "roea-8025",
+        "nombre": "EA 25 AGUAS POTABLES",
+        "municipio": "Paterna",
+        "tipo": "aforo",
+        "variable": "Caudal río Turia",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8025"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.116596145,
+          39.478248114
+        ]
+      },
+      "properties": {
+        "id": "roea-8060",
+        "nombre": "EA 60 REQUENA",
+        "municipio": "Requena",
+        "tipo": "aforo",
+        "variable": "Caudal río Magro",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8060"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.825353646,
+          39.343950075
+        ]
+      },
+      "properties": {
+        "id": "roea-8093",
+        "nombre": "EA 93 MACASTRE",
+        "municipio": "Macastre",
+        "tipo": "aforo",
+        "variable": "Caudal río Magro",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8093"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.019926602,
+          39.212996098
+        ]
+      },
+      "properties": {
+        "id": "roea-8132",
+        "nombre": "EA 132 EL CARRASCO",
+        "municipio": "La Roda",
+        "tipo": "aforo",
+        "variable": "Caudal río Júcar",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8132"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.283408012,
+          38.870651304
+        ]
+      },
+      "properties": {
+        "id": "roea-8071",
+        "nombre": "EA 71 VILLALONGA",
+        "municipio": "Vilallonga/Villalonga",
+        "tipo": "aforo",
+        "variable": "Caudal río Serpis",
+        "unidad": "m³/s",
+        "coordinate_source": "CHJ · inventario oficial ROEA",
+        "coordinate_source_url": "https://aps.chj.es/down/CSV/F2796_Rios_y_Canales_ROEA.zip",
+        "inventory_code": "ROEA 8071"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.33693,
+          40.60856
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-251",
+        "nombre": "MC LA SÈNIA",
+        "municipio": "La Sénia",
+        "tipo": "aforo",
+        "variable": "Caudal río Cenia",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-la-senia",
+        "inventory_code": "SAIH 251",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.33392,
+          40.55946
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-364",
+        "nombre": "MC TRAIGUERA",
+        "municipio": "Traiguera",
+        "tipo": "aforo",
+        "variable": "Caudal río Servol",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-traiguera",
+        "inventory_code": "SAIH 364",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.81805,
+          40.25407
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-264",
+        "nombre": "EMBALSE DE VALBONA (salida)",
+        "municipio": "Valbona",
+        "tipo": "aforo",
+        "variable": "Caudal de salida",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/embalse-de-valbona-salida",
+        "inventory_code": "SAIH 264",
+        "coordinate_provisional": true,
+        "flow_outlet": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.74365,
+          40.28151
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-435",
+        "nombre": "EMBALSE DE MORA (salida)",
+        "municipio": "Mora de Rubielos",
+        "tipo": "aforo",
+        "variable": "Caudal de salida",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/embalse-de-mora-salida",
+        "inventory_code": "SAIH 435",
+        "coordinate_provisional": true,
+        "flow_outlet": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6788,
+          40.21189
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-419",
+        "nombre": "EMBALSE DE BALAGUERAS (salida)",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal de salida",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/embalse-de-balagueras-salida",
+        "inventory_code": "SAIH 419",
+        "coordinate_provisional": true,
+        "flow_outlet": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.14064,
+          40.24534
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-374",
+        "nombre": "MC ATZENETA DEL MAESTRAT",
+        "municipio": "Atzeneta del Maestrat",
+        "tipo": "aforo",
+        "variable": "Caudal río Monleón",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-atzeneta-del-maestrat",
+        "inventory_code": "SAIH 374",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.63091,
+          39.62843
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-539",
+        "nombre": "MC RAMBLA PRIMERA",
+        "municipio": "Llíria",
+        "tipo": "aforo",
+        "variable": "Caudal rambla Primera",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-rambla-primera",
+        "inventory_code": "SAIH 539",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.27726,
+          38.82312
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-479",
+        "nombre": "EA 98 RÍO JARDÍN",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Jardín",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/rio-jardin",
+        "inventory_code": "SAIH 479",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.33494,
+          39.33069
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-365",
+        "nombre": "MC VILLATOYA",
+        "municipio": "Villatoya",
+        "tipo": "aforo",
+        "variable": "Caudal río Cabriel",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-villatoya",
+        "inventory_code": "SAIH 365",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.58235,
+          38.95804
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-425",
+        "nombre": "MC CANALS",
+        "municipio": "Canals",
+        "tipo": "aforo",
+        "variable": "Caudal",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-canals",
+        "inventory_code": "SAIH 425",
+        "coordinate_provisional": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.30886,
+          38.9115
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-431",
+        "nombre": "EMBALSE DE TERRATEIG (salida)",
+        "municipio": "Terrateig",
+        "tipo": "aforo",
+        "variable": "Caudal de salida",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/embalse-de-terrateig-salida",
+        "inventory_code": "SAIH 431",
+        "coordinate_provisional": true,
+        "flow_outlet": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.10482,
+          38.78649
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-347",
+        "nombre": "EMBALSE DE ISBERT (salida)",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal de salida",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/embalse-de-isbert-salida",
+        "inventory_code": "SAIH 347",
+        "coordinate_provisional": true,
+        "flow_outlet": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.81568,
+          38.54139
+        ]
+      },
+      "properties": {
+        "id": "ref-saih-794",
+        "nombre": "MC SAX",
+        "municipio": "Sax",
+        "tipo": "aforo",
+        "variable": "Caudal",
+        "unidad": "m³/s",
+        "coordinate_source": "Nivelmap · referencia externa del SAIH",
+        "coordinate_source_url": "https://nivelmap.com/es/espana/jucar/mc-sax",
+        "inventory_code": "SAIH 794",
+        "coordinate_provisional": true
       }
     }
   ]
