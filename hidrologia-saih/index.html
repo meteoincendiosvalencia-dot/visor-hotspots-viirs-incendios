@@ -115,12 +115,50 @@
     .marker-value.rain-old{opacity:1;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
     @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{max-height:none;overflow:visible}#map{height:max(410px,56vh)}.station-section #stationList{max-height:300px;overflow:auto}}
     @media(max-width:520px){header{padding:14px}.app{padding:0 8px;margin-top:10px}.toolbar{gap:5px}.stat{min-width:92px;padding:6px 8px}.stat b{font-size:14px}.stat span{font-size:10px}#map{height:max(360px,53vh)}.section{padding:12px}}
+
+    /* Visor de pantalla completa: mapa sin altura máxima y panel independiente. */
+    html,body{height:100%;overflow:hidden}
+    body{height:100dvh;display:flex;flex-direction:column}
+    header{height:56px;flex:none;display:grid;place-items:center;background:#fff;color:var(--ink);border-bottom:1px solid #d5e0e9;padding:0 12px}
+    header h1{font-size:20px;font-weight:650;margin:0;text-align:center}
+    .app{max-width:none;flex:1;min-height:0;width:100%;margin:0;padding:0;display:flex}
+    .layout{width:100%;height:100%;min-height:0;grid-template-columns:minmax(0,1fr) 320px;gap:0;align-items:stretch}
+    .mapbox{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none;background:#dfebf0}
+    #map{height:100%;min-height:0;width:100%}
+    .sidebar{height:100%;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;border:0;border-left:1px solid #ccd9e3;border-radius:0;box-shadow:none}
+    .overview-section{padding:10px 12px}
+    .safety-notice{margin:0 0 8px;padding:6px 8px;background:#fff7e6;border:1px solid #ead3a6;border-radius:6px;color:#79531b;font-size:10.5px;line-height:1.35}
+    .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+    .toolbar .stat{min-width:0;padding:5px 7px;border-color:#d5e0e9}
+    .toolbar .stat b{font-size:15px}.toolbar .stat span{font-size:10px}
+    .toolbar .spacer{display:none}
+    .toolbar .button{min-width:0;text-align:center;padding:6px 5px;font-size:11px}
+    .toolbar .button.primary{grid-column:1/-1}
+    .maphint{padding:6px 0;border:0}
+    .sources{margin:6px 0 0;overflow-wrap:anywhere}
+    .sources a{white-space:normal}
+    .station-section #stationList{max-height:300px;overflow:auto;overscroll-behavior:contain}
+    @media(max-width:720px){
+      header{height:48px}header h1{font-size:16px}
+      .layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,60%) minmax(0,40%)}
+      .sidebar{border-left:0;border-top:1px solid #ccd9e3;overflow-y:auto}
+    }
+    @media(max-width:720px) and (max-height:450px){.layout{grid-template-columns:minmax(0,1fr) minmax(220px,40%);grid-template-rows:minmax(0,1fr)}.sidebar{border-left:1px solid #ccd9e3;border-top:0}}
   </style>
 </head>
 <body>
-<header><div class="eyebrow">METVLC · OBSERVACIÓN HIDROLÓGICA</div><h1>Estado hidrológico · SAIH Júcar</h1><p>Embalses, estaciones de aforo y pluviómetros de la demarcación del Júcar</p></header>
+<header><h1>Estado hidrológico · SAIH Júcar</h1></header>
 <main class="app">
-  <p class="notice"><strong>Cartografía de referencia.</strong> Las ubicaciones proceden de un catálogo auxiliar sin fecha de vigencia certificada. No representan por sí solas estaciones operativas actuales. Las lecturas en tiempo real se mostrarán únicamente cuando exista una fuente autorizada, fechada y verificada. No utilizar como sistema de alerta de avenidas.</p>
+
+
+  <div class="layout">
+    <section class="mapbox" aria-label="Mapa de estaciones del SAIH">
+      <div id="map"></div>
+
+    </section>
+    <aside class="sidebar" aria-label="Capas y estaciones">
+      <section class="section overview-section">
+        <p class="safety-notice">Cartografía de referencia · No utilizar como sistema de alerta de avenidas.</p>
   <div class="toolbar">
     <div class="stat"><b id="numAll">—</b><span>puntos</span></div>
     <div class="stat"><b id="numEmb">—</b><span>embalses</span></div>
@@ -133,12 +171,7 @@
     <a class="button" href="https://saih.chj.es/mapa-lluvias" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Lluvia SAIH</a>
     <a class="button primary" href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">SAIH oficial</a>
   </div>
-  <div class="layout">
-    <section class="mapbox" aria-label="Mapa de estaciones del SAIH">
-      <div id="map"></div>
-      <div class="maphint">Porcentajes: parte semanal de embalses. Lluvia: mm del periodo de cada fuente. — sin datos. Subrayado punteado: dato antiguo o fecha sin verificar. Pulsa una estación para consultar su ficha.</div>
-    </section>
-    <aside class="sidebar" aria-label="Capas y estaciones">
+      </section>
       <section class="section">
         <h2>Hidrología</h2>
         <div class="filters">
@@ -261,9 +294,14 @@
         <div class="count" id="listCount">Cargando catálogo…</div>
         <div id="stationList" role="list"></div>
       </section>
+      <section class="section"><details class="hydro-details"><summary>Fuentes e información de los datos</summary>
+  <p class="notice"><strong>Cartografía de referencia.</strong> Las ubicaciones proceden de un catálogo auxiliar sin fecha de vigencia certificada. No representan por sí solas estaciones operativas actuales. Las lecturas en tiempo real se mostrarán únicamente cuando exista una fuente autorizada, fechada y verificada. No utilizar como sistema de alerta de avenidas.</p>
+      <div class="maphint">Porcentajes: parte semanal de embalses. Lluvia: mm del periodo de cada fuente. — sin datos. Subrayado punteado: dato antiguo o fecha sin verificar. Pulsa una estación para consultar su ficha.</div>
+  <p class="sources">Parte semanal de embalses: <a href="https://www.chj.es/es-es/medioambiente/estadoembalses/Paginas/Estadoembalses.aspx" target="_blank" rel="noopener noreferrer">CHJ · Estado de embalses</a>. Las cifras se toman del PDF oficial y se identifican por fecha (no son observaciones SAIH en tiempo real). Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Precipitación observada: <a href="https://opendata.aemet.es/" target="_blank" rel="noopener noreferrer">© AEMET OpenData</a> (observaciones horarias provisionales; acumulados calculados por MetVlc, no equivalen a precipitación media de cuenca). Precipitación SIAR: <a href="https://servicio.mapa.gob.es/siarweb/" target="_blank" rel="noopener noreferrer">MAPA · SiAR</a> (observaciones semihorarias, provisionales). Fuente provisional: <a href="https://www.embalses.net/cuenca-7-jucar.html" target="_blank" rel="noopener noreferrer">Embalses.net · Júcar</a> (acumulados publicados, fecha individual no disponible en listado conjunto; verificar fichas de origen; no utilizar para alertas operativas). Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
+      </details></section>
     </aside>
   </div>
-  <p class="sources">Parte semanal de embalses: <a href="https://www.chj.es/es-es/medioambiente/estadoembalses/Paginas/Estadoembalses.aspx" target="_blank" rel="noopener noreferrer">CHJ · Estado de embalses</a>. Las cifras se toman del PDF oficial y se identifican por fecha (no son observaciones SAIH en tiempo real). Ubicaciones y códigos: <a href="https://github.com/carlos-48/chj_saih" target="_blank" rel="noopener noreferrer">catálogo auxiliar CHJ-SAIH</a> (fecha de captura no certificada). Referencia cartográfica oficial: <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/capas-saih.html" target="_blank" rel="noopener noreferrer">MITECO · estaciones SAIH</a>. Precipitación observada: <a href="https://opendata.aemet.es/" target="_blank" rel="noopener noreferrer">© AEMET OpenData</a> (observaciones horarias provisionales; acumulados calculados por MetVlc, no equivalen a precipitación media de cuenca). Precipitación SIAR: <a href="https://servicio.mapa.gob.es/siarweb/" target="_blank" rel="noopener noreferrer">MAPA · SiAR</a> (observaciones semihorarias, provisionales). Fuente provisional: <a href="https://www.embalses.net/cuenca-7-jucar.html" target="_blank" rel="noopener noreferrer">Embalses.net · Júcar</a> (acumulados publicados, fecha individual no disponible en listado conjunto; verificar fichas de origen; no utilizar para alertas operativas). Mediciones oficiales: <a href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">CHJ · SAIH Júcar</a>. Acceso NGSI-LD de PGTEC pendiente de autorización. Las mediciones SAIH son provisionales y deben verificarse en origen.</p>
+
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
