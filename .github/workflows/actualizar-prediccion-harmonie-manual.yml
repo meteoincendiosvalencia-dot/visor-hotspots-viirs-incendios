@@ -1,0 +1,33 @@
+name: AEMET · Predicción HARMONIE (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: harmonie-precipitacion-manual
+  cancel-in-progress: false
+jobs:
+  captura:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar lector GRIB
+        run: python -m pip install --quiet requests numpy pygrib
+      - name: Descargar acumulados previstos
+        env:
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+        run: python scripts/actualizar_prediccion_harmonie.py
+      - name: Publicar malla validada
+        run: |
+          git add -- hidrologia-saih/datos/prediccion_harmonie.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'AEMET: actualizar predicción manual de precipitación'
+          git pull --rebase origin main
+          git push origin HEAD:main
