@@ -113,6 +113,7 @@
     .button:disabled{opacity:.55;cursor:not-allowed}
     .rain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;font-size:12px;margin:6px 0}
     .rain-grid div{background:#f1f7fa;padding:5px;border-radius:4px}
+    .marker-pin.flow-reference{outline:2px dashed #9a5c00;outline-offset:1px}
     .marker-value.rain-old{opacity:1;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
     @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{max-height:none;overflow:visible}#map{height:max(410px,56vh)}.station-section #stationList{max-height:300px;overflow:auto}}
     @media(max-width:520px){header{padding:14px}.app{padding:0 8px;margin-top:10px}.toolbar{gap:5px}.stat{min-width:92px;padding:6px 8px}.stat b{font-size:14px}.stat span{font-size:10px}#map{height:max(360px,53vh)}.section{padding:12px}}
@@ -614,6 +615,34 @@ function stationValue(feature){var p=feature.properties,reading=readings[p.varia
 var flowCapture=null, flowById=new Map(), flowReady=false;
 var flowKey="metvlc.saih.caudales.pdf.v1";
 var flowAliases={
+"EA 30 EL TERDE":"roea-8030",
+"EA 134 LOS CANTOS":"roea-8134",
+"EA 5 LA PRESA DE VILA-REAL":"roea-8005",
+"EA 148 JÉRICA":"roea-8148",
+"EA 74 FUENTE DEL BAÑO":"roea-8074",
+"EA 96 SALIDA DE ARQUILLO":"roea-8096",
+"EA 27 TERUEL ALFAMBRA":"roea-8027",
+"EA 120 CALLES":"roea-8120",
+"EA 22 BUGARRA":"roea-8022",
+"EA 25 AGUAS POTABLES":"roea-8025",
+"EA 60 REQUENA":"roea-8060",
+"EA 93 MACASTRE":"roea-8093",
+"EA 132 EL CARRASCO":"roea-8132",
+"EA 71 VILLALONGA":"roea-8071",
+"MC LA SÈNIA":"ref-saih-251",
+"MC TRAIGUERA":"ref-saih-364",
+"EMBALSE DE VALBONA":"ref-saih-264",
+"EMBALSE DE MORA":"ref-saih-435",
+"EMBALSE DE BALAGUERAS":"ref-saih-419",
+"MC ATZENETA DEL MAESTRAT":"ref-saih-374",
+"MC RAMBLA PRIMERA":"ref-saih-539",
+"EA 98 RÍO JARDÍN":"ref-saih-479",
+"MC VILLATOYA":"ref-saih-365",
+"MC CANALS":"ref-saih-425",
+"EMBALSE DE TERRATEIG":"ref-saih-431",
+"EMBALSE DE ISBERT":"ref-saih-347",
+"MC SAX":"ref-saih-794",
+
 "EA 90 PAJARONCILLO":"miteco-515",
 "MC MOIXENT":"miteco-388",
 "EA 129 EL PICAZO":"miteco-503",
@@ -671,9 +700,9 @@ async function flowRead(file){
   }finally{await doc.destroy()}
 }
 function flowAssociate(data,features){
-  var linked=new Map(),unmatched=[],available=new Map(features.map(function(f){return [String(f.properties.id),f.properties.tipo]}));
-  data.records.forEach(function(r){var id=flowIds.get(flowNorm(r.name)),type=/^EMBALSE DE\b/.test(r.name)?"embalse":"aforo";if(id&&available.get(id)===type&&!linked.has(id))linked.set(id,r);else unmatched.push(r.name)});
-  return {linked:linked,unmatched:unmatched};
+  var linked=new Map(),unmatched=[],reference=0,available=new Map(features.map(function(f){return [String(f.properties.id),f.properties]}));
+  data.records.forEach(function(r){var id=flowIds.get(flowNorm(r.name)),type=/^EMBALSE DE\b/.test(r.name)?"embalse":"aforo";var p=available.get(id);if(id&&p&&(p.tipo===type||(type==="embalse"&&p.tipo==="aforo"&&p.flow_outlet===true))&&!linked.has(id)){linked.set(id,r);if(p.coordinate_provisional===true)reference++}else unmatched.push(r.name)});
+  return {linked:linked,unmatched:unmatched,reference:reference};
 }
 function flowNow(){var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),d={};parts.forEach(function(p){d[p.type]=p.value});return Date.UTC(+d.year,+d.month-1,+d.day,+d.hour,+d.minute,+d.second)}
 function flowAge(r){
@@ -690,7 +719,7 @@ function flowPopup(f,r){
 }
 function flowSet(data){
   var result=flowAssociate(data,all);flowCapture=data;flowById=result.linked;
-  el("flowPdfStatus").textContent=(data.status==="published"?"Tabla SAIH ":"PDF local ")+data.generated+" · "+result.linked.size+"/"+data.records.length+" registros vinculados.";
+  el("flowPdfStatus").textContent=(data.status==="published"?"Tabla SAIH ":"PDF local ")+data.generated+" · "+result.linked.size+"/"+data.records.length+" registros vinculados."+(result.reference?" · "+result.reference+" con ubicación de referencia (*), pendiente de contraste oficial.":"");
   el("flowUnmatched").hidden=!result.unmatched.length;el("flowUnmatchedList").textContent=result.unmatched.join(" · ");
   el("flowUnmatchedSummary").textContent=result.unmatched.length+" sin ubicación confirmada";el("flowClear").hidden=data.status==="published";
 }
@@ -730,7 +759,8 @@ if(w&&weeklyReport){
     '<div class="popmuted">No es lectura en tiempo real. Informe oficial fechado.</div></div>'+
     '<a href="'+esc(weeklyReport.source_url)+'" target="_blank" rel="noopener noreferrer">Ver parte semanal CHJ ↗</a><br>';
 }
-if(p.coordinate_source)out+='<div class="popmuted">Ubicación: '+esc(p.coordinate_source)+' · '+esc(p.inventory_code||"")+' (inventario, ubicación no verificada en campo)</div>';
+if(p.coordinate_source)out+='<div class="popmuted">Ubicación: '+esc(p.coordinate_source)+' · '+esc(p.inventory_code||"")+(p.coordinate_provisional?' · Pendiente de contraste oficial':' · Ubicación de inventario, no verificada en campo')+'</div>'; 
+if(p.coordinate_provisional&&p.coordinate_source_url)out+='<a href="'+esc(p.coordinate_source_url)+'" target="_blank" rel="noopener noreferrer">Consultar referencia de ubicación ↗</a><br>';
 if(fr)out+=flowPopup(f,fr);
 var official=p.tipo==="aforo"?["https://saih.chj.es/aforos","Consultar caudales oficiales"]:p.tipo==="pluviometro"?["https://saih.chj.es/mapa-lluvias","Consultar lluvia oficial"]:["https://saih.chj.es/","Abrir SAIH oficial"];
 return out+'<a href="'+official[0]+'" target="_blank" rel="noopener noreferrer">'+official[1]+'</a>'}
@@ -746,10 +776,12 @@ function markerValue(f){
 function markerWidth(value){return value===null?15:Math.max(25,Math.ceil(String(value).length*9.2+8))}
 // Cada símbolo permanece centrado en sus coordenadas reales a cualquier zoom.
 function markerIcon(f,value){
+  var reference=f.properties.coordinate_provisional===true;
+  if(reference&&value!==null)value=String(value)+'*';
   var width=markerWidth(value),height=value===null?15:22;
   return L.divIcon({
     className:"",
-    html:value===null?'<div class="marker-pin" style="background:'+COLORS[f.properties.tipo]+'"></div>':'<div class="marker-value'+(isRain(f)&&rainOld(f)?' rain-old':'')+'">'+esc(value)+'</div>',
+    html:value===null?'<div class="marker-pin'+(reference?' flow-reference':'')+'" style="background:'+COLORS[f.properties.tipo]+'"></div>':'<div class="marker-value'+(isRain(f)&&rainOld(f)?' rain-old':'')+'">'+esc(value)+'</div>',
     iconSize:[width,height],
     iconAnchor:[width/2,height/2],
     popupAnchor:[0,-height/2]
@@ -763,7 +795,7 @@ shown.forEach(function(f){
   var p=f.properties,m=markers.get(p.id),value=markerValue(f);
   var icon=markerIcon(f,value),z=value!==null?1000:0;
   if(!m){
-    m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:icon,title:p.nombre,zIndexOffset:z,riseOnHover:true});
+    m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:icon,title:p.nombre+(p.coordinate_provisional?" · Ubicación de referencia":""),zIndexOffset:z,riseOnHover:true});
     markers.set(p.id,m);
   }else{m.setIcon(icon);m.setZIndexOffset(z)}
   m._flowLabel=value;
