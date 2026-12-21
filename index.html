@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MetVlc · Últimos puntos calientes VIIRS</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=metpif1">
+<link rel="stylesheet" href="css/style.css?v=infra1">
 </head>
 <body>
 <header><h1>Últimos puntos calientes VIIRS</h1></header>
@@ -14,6 +14,7 @@
 <aside class="panel legend" aria-label="Leyenda"><h2>Leyenda</h2>
 <p class="note">Las anomalías térmicas son detecciones satelitales; no equivalen necesariamente a incendios confirmados.</p>
 <div id="legend-contents"></div>
+<div id="infra-legend" hidden></div>
 </aside>
 <aside class="panel controls" aria-label="Controles del mapa">
 <h2>Visor de puntos calientes</h2>
@@ -36,6 +37,14 @@
 </div>
 <p class="tiny" id="public-update-metpif-status" role="status" hidden></p>
 </div>
+<fieldset class="infra-controls">
+<legend>Infraestructuras forestales · ICV</legend>
+<label class="check"><input id="infra-depositos" type="checkbox" autocomplete="off"> Depósitos de agua</label>
+<label class="check"><input id="infra-recarga" type="checkbox" autocomplete="off"> Puntos de agua / recarga</label>
+<label class="check"><input id="infra-cortafuegos" type="checkbox" autocomplete="off"> Áreas cortafuegos</label>
+<label class="check"><input id="infra-viales" type="checkbox" autocomplete="off"> Red viaria forestal</label>
+<p id="infra-status" class="tiny" role="status" hidden></p>
+</fieldset>
 <label class="control-label" for="basemap">Mapa base</label>
 <select id="basemap"><option value="osm">OpenStreetMap</option>
 <option value="imagery">Satélite Esri</option><option value="terrain">Relieve Esri</option></select>
@@ -86,5 +95,6 @@
 <script src="js/perimetro-utils.js"></script>
 <script src="js/visor.js"></script>
 <script src="js/metpif.js?v=1"></script>
+<script src="js/infraestructuras.js?v=1"></script>
 <script src="js/actualizacion-publica.js?v=metpif1"></script>
 </body></html>

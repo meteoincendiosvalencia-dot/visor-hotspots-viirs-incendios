@@ -52,3 +52,17 @@ select,button{font:inherit;border:1px solid #c5d3dd;background:#f7fafb;border-ra
 
 /* Meteorología SIGIF: etiquetas individuales con contorno de contraste. */
 .metpif-controls{display:none;border:1px solid #d5dfe6;background:#f8fafc;border-radius:8px;padding:8px;margin:0 0 10px}.metpif-controls.active{display:block}.metpif-controls .control-label{margin:0 0 4px}.metpif-controls .tiny{margin:6px 0}.metpif-controls #public-update-metpif{background:#155a89;color:#fff;border-color:#155a89}.metpif-number{font:800 14px/1.2 system-ui,sans-serif;color:#090909;-webkit-text-stroke:3px white;paint-order:stroke fill;text-shadow:0 0 2px #fff,1px 1px 1px #fff,-1px -1px 1px #fff;text-align:center;white-space:nowrap;cursor:pointer}.metpif-number.missing{color:#64748b;font-weight:700}.metpif-station small{display:block;color:#526960;margin:5px 0}.metpif-station p{margin:4px 0}.metpif-station h3{margin:0 0 7px;font-size:14px}
+
+/* Infraestructuras cartográficas oficiales: independientes de las capturas VIIRS. */
+.infra-controls{margin:12px 0 8px;padding:3px 9px 5px;border:1px solid #d5dfe6;border-radius:8px;min-width:0}
+.infra-controls legend{font-size:12px;font-weight:700;color:#16405b;padding:0 4px}
+.infra-controls .check{margin:6px 0}
+#infra-status{margin:6px 0;color:#9a3412}
+#infra-legend:not([hidden]){border-top:1px solid #d6e0e8;margin-top:10px;padding-top:4px}
+#infra-legend details{font-size:12px;margin:6px 0}
+#infra-legend summary{cursor:pointer;font-weight:600}
+#infra-legend img{display:block;max-width:100%;height:auto;margin:5px 0 0;background:#fff}
+.legend{max-height:calc(100% - 24px);overflow-y:auto}
+@media (max-width:760px){.legend{max-height:48%}}
+
+#infra-legend img[hidden]{display:none}
