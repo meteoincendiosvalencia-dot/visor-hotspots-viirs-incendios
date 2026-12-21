@@ -16,6 +16,7 @@ map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;map.getP
 map.createPane('descargas');map.getPane('descargas').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageBands=[{max:6,label:'0–6 horas',color:'#dc2a36'},{max:24,label:'6–24 horas',color:'#ef922d'},{max:48,label:'24–48 horas',color:'#d7bd38'},{max:72,label:'48–72 horas',color:'#7a889b'},{max:Infinity,label:'Más de 72 h o sin fecha',color:'#9691a0'}];
+let fuelBase=HOST+'assets/scott/cv25/';
 let points=[],published=[],capture=null,fuel=null,slope=null,ndmiOverlay=null,ndmiRequestId=0;
 let fuelLayers=new Map(),slopeLayers=new Map(),alpha=.8;
 const status=s=>$('status').textContent=s;
@@ -103,7 +104,7 @@ function displayTiles(m,tiles,enabled,baseUrl,pane){
  for(const [key,layer] of tiles)if(!wanted.has(key)){map.removeLayer(layer);tiles.delete(key);}
 }
 function renderOverlays(){
- displayTiles(fuel,fuelLayers,$('show-fuel').checked,HOST+'assets/scott/color/','combustible');
+ displayTiles(fuel,fuelLayers,$('show-fuel').checked,fuelBase+'color/','combustible');
  displayTiles(slope,slopeLayers,$('show-slope').checked,REL+'datos/pendiente/','pendiente');
 }
 async function getJSON(url){
@@ -124,7 +125,7 @@ function rows(items,target){
 async function toggleFuel(){
  if(!$('show-fuel').checked){renderOverlays();return;}
  try{
-  fuel=fuel||await getJSON(HOST+'assets/scott/manifest.json');
+  if(!fuel){try{fuel=await getJSON(fuelBase+'manifest.json');}catch(e){fuelBase=HOST+'assets/scott/';fuel=await getJSON(fuelBase+'manifest.json');}}
   if(!Array.isArray(fuel.tiles))throw Error('No hay mosaicos');
   rows(fuel.legend,$('fuel-legend-rows'));renderOverlays();
  }catch(e){$('show-fuel').checked=false;status('No se pudo cargar combustible: '+e.message);}
@@ -170,7 +171,7 @@ async function toggleNDMI(){
   if(seq!==ndmiRequestId||!$('show-ndmi').checked)return;
   ndmiOverlay=overlay.addTo(map);
   rows(m.legend,$('ndmi-legend-rows'));
-  $('ndmi-date').textContent='Sentinel-2 · Datos: '+(m.data_date||'fecha no disponible');
+  $('ndmi-date').textContent='Sentinel-2 · Datos: '+(m.data_date||'fecha no disponible')+' · '+(m.clip_scope||'Provincia de Valencia');
   $('ndmi-legend').hidden=false;
  }catch(e){
   if(seq!==ndmiRequestId)return;

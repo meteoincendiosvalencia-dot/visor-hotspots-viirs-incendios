@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const FUEL_TILES='https://meteoincendiosvalencia-dot.github.io/visor-vegetacion/assets/scott/color/';
+let FUEL_TILES='https://meteoincendiosvalencia-dot.github.io/visor-vegetacion/assets/scott/cv25/color/';
 const map=L.map('map',{center:[39.35,-0.5],zoom:8,preferCanvas:true});
 // WMTS oficial de máxima actualidad. Matriz GoogleMapsCompatible, teselas de 256 px.
 const baseMaps={
@@ -128,7 +128,7 @@ function drawLegend(){
 async function toggleFuel(){
  if(!$('show-fuel').checked){displayFuel();drawLegend();return;}
  try{
-  if(!fuel)fuel=await getJSON('datos/scott_manifest.json');
+  if(!fuel){try{fuel=await getJSON('https://meteoincendiosvalencia-dot.github.io/visor-vegetacion/assets/scott/cv25/manifest.json');}catch(e){FUEL_TILES='https://meteoincendiosvalencia-dot.github.io/visor-vegetacion/assets/scott/color/';fuel=await getJSON('datos/scott_manifest.json');}}
   if(!Array.isArray(fuel.tiles)||!Array.isArray(fuel.legend))throw Error('Manifiesto no válido');
   displayFuel();drawLegend();
  }catch(e){$('show-fuel').checked=false;drawLegend();status('Combustible no disponible: '+e.message);}
