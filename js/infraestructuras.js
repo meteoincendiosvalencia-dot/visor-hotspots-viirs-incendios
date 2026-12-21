@@ -7,8 +7,6 @@
  const inventory=root+'0509_InfraestructurasPIF?language=spa';
  const definitions=[
   {id:'infra-depositos',title:'Depósitos de agua',url:inventory,name:'Depositos',z:490},
-  {id:'infra-cortafuegos',title:'Cortafuegos · Planes forestales',url:plans,name:'Cortafuegos.AreasCortafuegos',z:460},
-  {id:'infra-cortafuegos-ia',title:'Cortafuegos · IA 2023',url:inventory,name:'AreasCortafuegos',z:465},
   {id:'infra-viales',title:'Red viaria forestal',url:plans,name:'Viales.VialesActual',z:470}
  ];
  const legend=document.getElementById('infra-legend');
@@ -60,7 +58,7 @@
   });
  }
  const note=document.createElement('p');note.className='note';
- note.textContent='Inventario y planificación: no confirma agua disponible, accesibilidad ni mantenimiento actuales. IA: detección en imágenes aéreas de 2023.';
+ note.textContent='Inventario y planificación: no confirma agua disponible, accesibilidad ni mantenimiento actuales.';
  legend.append(note);
  opacity.addEventListener('input',()=>{
   for(const d of active())if(d.layer)d.layer.setOpacity(Number(opacity.value)/100);

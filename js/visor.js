@@ -2,12 +2,17 @@
 const $=id=>document.getElementById(id);
 const FUEL_TILES='https://meteoincendiosvalencia-dot.github.io/visor-vegetacion/assets/scott/color/';
 const map=L.map('map',{center:[39.35,-0.5],zoom:8,preferCanvas:true});
+// WMTS oficial de máxima actualidad. Matriz GoogleMapsCompatible, teselas de 256 px.
 const baseMaps={
+ ortofoto:L.tileLayer('https://terramapas.icv.gva.es/mapabase_ortofoto/wmts/1.0.0/01_8bits_01_RGB_05_PNG/default/GMEPSG3857/{z}/{y}/{x}.png',{maxZoom:20,maxNativeZoom:20,tileSize:256,noWrap:true,bounds:[[37.43,-1.87],[41.10,1.05]],updateWhenIdle:true,attribution:'© Institut Cartogràfic Valencià · Ortofoto de máxima actualidad (CC BY 4.0)'}),
  osm:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
  imagery:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'}),
  terrain:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'© Esri'})
 };
 let activeBase=baseMaps.osm.addTo(map);
+const baseStatus=$('basemap-status');
+baseMaps.ortofoto.on('loading',()=>{if(activeBase===baseMaps.ortofoto){baseStatus.hidden=true;baseStatus.textContent='';}});
+baseMaps.ortofoto.on('tileerror',()=>{if(activeBase===baseMaps.ortofoto){baseStatus.textContent='No se han podido cargar todas las teselas de la ortofoto ICV.';baseStatus.hidden=false;}});
 L.control.scale({imperial:false}).addTo(map);
 map.createPane('combustible');map.getPane('combustible').style.zIndex=410;map.getPane('combustible').style.pointerEvents='none';
 map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPane('pendiente').style.pointerEvents='none';
@@ -428,6 +433,7 @@ $('show-hotspots').addEventListener('change',drawPoints);
 $('show-fuel').addEventListener('change',toggleFuel);
 $('show-slope').addEventListener('change',updateSlope);
 $('basemap').addEventListener('change',()=>{
+ baseStatus.hidden=true;baseStatus.textContent='';
  map.removeLayer(activeBase);activeBase=baseMaps[$('basemap').value];activeBase.addTo(map);activeBase.bringToBack();
 });
 $('opacity').addEventListener('input',()=>{
