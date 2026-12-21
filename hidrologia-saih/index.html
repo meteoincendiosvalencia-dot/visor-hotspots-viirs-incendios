@@ -61,6 +61,7 @@
     .maplegend{background:#fff;border:1px solid #c3d1db;border-radius:9px;box-shadow:0 2px 9px rgba(0,0,0,.09);padding:7px 10px;font-size:11px;line-height:1.7}
     .maplegend .dot{margin-right:5px}
     .maplegend div{white-space:nowrap}
+    #flowClear[hidden],#flowUnmatched[hidden]{display:none}
     .marker-pin{width:11px;height:11px;margin:2px auto;border:1.5px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.48)}
     .marker-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#080808;font:850 15px/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;-webkit-text-stroke:3.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,2px 0 1px #fff,-2px 0 1px #fff,0 2px 1px #fff,0 -2px 1px #fff,2px 2px 1px #fff,-2px -2px 1px #fff,2px -2px 1px #fff,-2px 2px 1px #fff,0 1px 3px #78909c;cursor:pointer}
     #map .leaflet-tile-pane{filter:saturate(.72) brightness(1.035)}
@@ -179,12 +180,24 @@
           <label class="filter"><input type="checkbox" data-type="aforo"><span class="dot" style="background:#246cbd"></span>Aforos de ríos<small id="countAfo">—</small></label>
           <label class="filter"><input type="checkbox" data-type="pluviometro"><span class="dot" style="background:#c07c22"></span>Inventario SAIH<small id="countLlu">—</small></label>
         </div>
+        <div class="source-card" style="margin-top:7px">
+          <div class="source-body" style="border-top:0">
+            <div class="section-heading"><strong>Caudal · SAIH CHJ</strong><span class="unit">m³/s</span></div>
+            <a href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer">Descargar boletín PDF oficial ↗</a>
+            <input id="flowFile" type="file" accept=".pdf,application/pdf" hidden>
+            <button id="flowImport" class="button full" type="button" disabled>Importar PDF de caudales</button>
+            <p id="flowPdfStatus" role="status" aria-live="polite">Ningún PDF importado.</p>
+            <p>Captura local. Lecturas de más de 60 min o no válidas: —.</p>
+            <details id="flowUnmatched" hidden><summary id="flowUnmatchedSummary"></summary><p id="flowUnmatchedList"></p></details>
+            <button id="flowClear" class="button full" type="button" hidden>Borrar captura local</button>
+          </div>
+        </div>
         <details class="hydro-details">
           <summary>Estado de los datos hidrológicos</summary>
           <div class="hydro-status" id="weeklyStatus" role="status" aria-live="polite">Comprobando parte semanal de embalses CHJ…</div>
           <div id="dataStatus" role="status" aria-live="polite">Comprobando lecturas SAIH recientes…</div>
           <button id="btnData" class="button full" type="button">Cargar últimos datos publicados</button>
-          <p class="muted">Caudales: consulta directa en el SAIH oficial.</p>
+          <p class="muted">El boletín PDF de caudales se importa de forma manual en este navegador.</p>
         </details>
       </section>
       <section class="section precipitation-section" id="rainControls">
@@ -587,7 +600,7 @@ el("forecastUpdate").addEventListener("click",async function(){
   finally{b.disabled=false}
 });
 
-var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos</div><div><span class="dot" style="background:#c07c22"></span>Inventario SAIH</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
+var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos (m³/s)</div><div><span class="dot" style="background:#c07c22"></span>Inventario SAIH</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
 map.addControl(new Legend());
 types.forEach(function(t){layers[t]=L.layerGroup().addTo(map)});
 function asDate(iso){var t=Date.parse(iso||"");return Number.isFinite(t)?t:NaN}
@@ -603,10 +616,108 @@ function weeklyValue(feature){
   return record&&Number.isFinite(record.volume_hm3)&&Number.isFinite(record.percent)?record:null;
 }
 function stationValue(feature){var p=feature.properties,reading=readings[p.variable];if(!reading||!Number.isFinite(Number(reading.value)))return null;var when=asDate(reading.measured_at_utc);if(!Number.isFinite(when)||when>Date.now()+5*60000||Date.now()-when>90*60000)return null;return {value:Number(reading.value),time:new Date(when).toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"})}}
+
+/* Importación local de boletines de caudal CHJ. No se envían archivos a servidores. */
+var flowCapture=null, flowById=new Map(), flowReady=false;
+var flowKey="metvlc.saih.caudales.pdf.v1";
+var flowAliases={
+"EA 99 SALIDA ULLDECONA":"284","MC CERVERA DEL MAESTRE":"291","EA 145 SALIDA DE ARENÓS":"294","MC VALL D'ALBA":"290",
+"EA 14 TRAMACASTILLA":"296","EA 149 GEA DE ALBARRACÍN":"299","EA 28 VILLALBA ALTA":"295","EA 15 TERUEL TURIA":"500","EA 103 TORREALTA":"298","EA 104 LOS SANTOS":"367","EA 18 ZAGRA":"309",
+"MC CARRAIXET BÉTERA":"280","EA 147 SALIDA LORIGUILLA":"312","MC RAMBLA CASTELLANA":"281","MC VILAMARXANT":"282","MC RAMBLA POYO N-III":"283",
+"EA 126 MOLINO DE JUAN ROMERO":"308","EA 32 CUENCA":"301","EA 91 SAN LORENZO DE LA PARRILLA":"302","EA 87 MARIMOTA":"355","EA 107 SALIDA ALARCÓN":"304","EA 139 VÍLLORA":"356","EA 140 RIO HUÉRCEMES":"354","EA 141 SAN MARTÍN":"506","EA 130 SALIDA CONTRERAS":"344",
+"EA 36 LOS FRAILES":"317","EA 137 TÍRIEZ":"329","EA 97 MONTEMAYOR":"316","EA 138 BALAZOTE":"360","EA 144 ALCALÁ DEL JÚCAR":"330",
+"EA 42 SALIDA DE TOUS":"320","MC ESTUBENY":"324","EA 29 MONTAVERNER":"315","MC MANUEL":"325","MC VERNISSA":"341","AZUD FONT D'EN CARRÓS":"338","MC GALLINERA L'ATZÚBIA":"340",
+"EMBALSE DE SICHAR":"538","EMBALSE DE L'ALCORA":"465","EMBALSE DE MARÍA CRISTINA":"537","EMBALSE DE ALGAR":"463","EMBALSE DE BENAGÉBER":"475","EMBALSE DE FORATA":"479","EMBALSE DE BELLÚS":"482","EMBALSE DE BENIARRÉS":"492","EMBALSE DE GUADALEST":"485","EMBALSE DE AMADORIO":"491"};
+function flowNorm(s){return normalize(s).replace(/[’‘]/g,"'").replace(/\s+/g," ")}
+var flowIds=new Map(Object.entries(flowAliases).map(function(pair){return [flowNorm(pair[0]),pair[1]]}));
+function flowNum(s){s=s.trim();if(!/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?$/.test(s))return null;var n=Number(s.replace(/\./g,"").replace(",","."));return Number.isFinite(n)?n:null}
+function flowDate(s){var m=s.match(/^(\d{2})\/(\d{2})\/(\d{4}),\s*(\d{2}):(\d{2}):(\d{2})$/);if(!m)return NaN;var n=Date.UTC(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]),d=new Date(n);return d.getUTCDate()===+m[1]&&d.getUTCMonth()===+m[2]-1&&d.getUTCHours()===+m[4]&&d.getUTCMinutes()===+m[5]&&d.getUTCSeconds()===+m[6]?n:NaN}
+function flowRows(pages){
+  var title=pages[0].items.map(function(i){return i.str}).join(" "),match=title.match(/Generado:\s*(\d{2}\/\d{2}\/\d{4},\s*\d{2}:\d{2}:\d{2})/);
+  if(!flowNorm(title).includes("boletin de seguimiento hidrologico del saih jucar")||!match||!Number.isFinite(flowDate(match[1])))throw Error("No se reconoce el boletín CHJ o su fecha.");
+  var output=[],keys=new Set();
+  pages.forEach(function(page){
+    var lines=[],last=null;
+    var items=page.items.filter(function(i){return i.str&&i.str.trim()&&i.transform}).map(function(i){return {s:i.str.trim(),x:i.transform[4]*841.89/page.width,y:(page.height-i.transform[5])*595.28/page.height}}).sort(function(a,b){return a.y-b.y||a.x-b.x});
+    items.forEach(function(i){if(!last||Math.abs(last.y-i.y)>1.6){last={y:i.y,items:[]};lines.push(last)}last.items.push(i)});
+    var prev=null,header=false;
+    lines.forEach(function(line){
+      var cells=Array(8).fill("");line.items.sort(function(a,b){return a.x-b.x}).forEach(function(i){var c=[160,290,370,463,554,633,713].filter(function(x){return i.x>=x}).length;cells[c]+=(cells[c]?" ":"")+i.s});
+      if(flowNorm(cells[0])==="punto"&&flowNorm(cells[1])==="variable"){header=true;return}
+      if(/^\d{2}:\d{2}$/.test(cells[6])||/^(OK|EN FALLO|SIN DATO ACTUAL)$/.test(cells[7])){
+        if(!cells[0]||!/^CAUDAL\b/i.test(cells[1]))throw Error("Fila de caudal incompleta.");
+        var status=cells[7],time=/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(cells[6])?cells[6]:null;
+        prev={name:cells[0],variable:cells[1],value:flowNum(cells[2]),thresholds:cells.slice(3,6).map(flowNum),time:time,status:status||"SIN ESTADO",y:line.y};output.push(prev);
+      }else if(prev&&line.y-prev.y<12&&line.y>prev.y&&!cells.slice(2).some(Boolean)){
+        if(cells[0])prev.name+=" "+cells[0];if(cells[1])prev.variable+=" "+cells[1];prev.y=line.y;
+      }else prev=null;
+    });
+    if(!header)throw Error("Página sin cabecera de caudales.");
+  });
+  if(output.length<10||output.length>500)throw Error("Número de registros inesperado.");
+  output.forEach(function(r){delete r.y;var k=flowNorm(r.name);if(keys.has(k))throw Error("Estación duplicada: "+r.name);keys.add(k)});
+  return {version:1,generated:match[1],records:output};
+}
+async function flowRead(file){
+  if(!file||file.size<100||file.size>10000000)throw Error("Selecciona un PDF de hasta 10 MB.");
+  var pdfjs=await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/build/pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/build/pdf.worker.mjs";
+  var doc=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,standardFontDataUrl:"https://cdn.jsdelivr.net/npm/pdfjs-dist@5.6.205/standard_fonts/"}).promise;
+  try{
+    if(doc.numPages>20)throw Error("PDF demasiado extenso.");
+    var pages=[];
+    for(var i=1;i<=doc.numPages;i++){var p=await doc.getPage(i),v=p.getViewport({scale:1});pages.push({width:v.width,height:v.height,items:(await p.getTextContent()).items})}
+    return flowRows(pages);
+  }finally{await doc.destroy()}
+}
+function flowAssociate(data,features){
+  var linked=new Map(),unmatched=[],available=new Map(features.map(function(f){return [String(f.properties.id),f.properties.tipo]}));
+  data.records.forEach(function(r){var id=flowIds.get(flowNorm(r.name)),type=/^EMBALSE DE\b/.test(r.name)?"embalse":"aforo";if(id&&available.get(id)===type&&!linked.has(id))linked.set(id,r);else unmatched.push(r.name)});
+  return {linked:linked,unmatched:unmatched};
+}
+function flowNow(){var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()),d={};parts.forEach(function(p){d[p.type]=p.value});return Date.UTC(+d.year,+d.month-1,+d.day,+d.hour,+d.minute,+d.second)}
+function flowAge(r){
+  if(!flowCapture||!r.time)return Infinity;var generated=flowDate(flowCapture.generated),d=new Date(generated),t=r.time.split(":"),when=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),+t[0],+t[1]);if(when>generated)when-=86400000;return (flowNow()-when)/60000;
+}
+function flowValid(r){return r&&r.status==="OK"&&Number.isFinite(r.value)&&flowAge(r)>=-5&&flowAge(r)<=60}
+function flowFormat(n){return n.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function flowRecord(f){return flowById.get(String(f.properties.id))}
+function flowPopup(f,r){
+  var valid=flowValid(r),thresholds=r.thresholds.map(function(v){return v===null?"—":flowFormat(v)});
+  return '<div class="popdata"><div class="popmuted">BOLETÍN SAIH CHJ · '+esc(flowCapture.generated)+'</div><strong>'+esc(valid?flowFormat(r.value)+" m³/s":"Sin caudal reciente válido")+'</strong><div>'+esc(r.variable)+'</div><div>Hora indicada: '+esc(r.time||"—")+' · '+esc(r.status)+'</div>'+
+    (!valid&&r.value!==null?'<div>Valor del PDF (no actual): '+esc(flowFormat(r.value))+' m³/s</div>':'')+
+    '<div class="popmuted">Umbrales amarillo / naranja / rojo (m³/s): '+esc(thresholds.join(" / "))+'</div><div class="popmuted">Captura manual · provisional. No es una conexión en directo.</div></div>';
+}
+function flowSet(data){
+  var result=flowAssociate(data,all);flowCapture=data;flowById=result.linked;
+  el("flowPdfStatus").textContent="PDF "+data.generated+" · "+result.linked.size+"/"+data.records.length+" registros vinculados.";
+  el("flowUnmatched").hidden=!result.unmatched.length;el("flowUnmatchedList").textContent=result.unmatched.join(" · ");
+  el("flowUnmatchedSummary").textContent=result.unmatched.length+" sin ubicación confirmada";el("flowClear").hidden=false;
+}
+function flowInit(){
+  flowReady=true;el("flowImport").disabled=false;
+  try{var data=JSON.parse(localStorage.getItem(flowKey)||"null");if(data&&data.version===1&&Number.isFinite(flowDate(data.generated))&&Array.isArray(data.records)&&data.records.length<=500&&data.records.every(function(r){return typeof r.name==="string"&&typeof r.variable==="string"&&Array.isArray(r.thresholds)&&r.thresholds.length===3&&typeof r.status==="string"&&(r.value===null||Number.isFinite(r.value))&&(r.time===null||/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time))}))flowSet(data)}catch(e){}
+}
+el("flowImport").addEventListener("click",function(){el("flowFile").click()});
+el("flowFile").addEventListener("change",async function(){
+  var f=this.files[0];this.value="";if(!f||!flowReady)return;
+  var b=el("flowImport"),old=el("flowPdfStatus").textContent;b.disabled=true;el("flowClear").disabled=true;el("flowPdfStatus").textContent="Leyendo PDF…";
+  try{
+    var data=await flowRead(f);if(flowCapture&&flowDate(data.generated)<flowDate(flowCapture.generated))throw Error("El PDF es anterior a la captura cargada. Borra la captura para importar una antigua.");
+    if(!flowAssociate(data,all).linked.size)throw Error("Ninguna estación tiene correspondencia confirmada.");
+    flowSet(data);try{localStorage.setItem(flowKey,JSON.stringify(data))}catch(e){el("flowPdfStatus").textContent+=" · No se pudo guardar en el navegador."}
+    selected.add("aforo");document.querySelector('[data-type="aforo"]').checked=true;draw();
+  }catch(e){el("flowPdfStatus").textContent="No se importó: "+e.message+(flowCapture?" · Se conserva la captura anterior. "+old:"")}
+  finally{b.disabled=false;el("flowClear").disabled=false}
+});
+el("flowClear").addEventListener("click",function(){flowCapture=null;flowById.clear();try{localStorage.removeItem(flowKey)}catch(e){}el("flowPdfStatus").textContent="Ningún PDF importado.";el("flowUnmatched").hidden=true;el("flowClear").hidden=true;draw()});
+/* Actualiza únicamente las etiquetas locales cuando dejan de ser recientes. */
+setInterval(function(){if(!flowCapture)return;filtered().forEach(function(f){if(f.properties.tipo==="aforo"&&flowRecord(f)){var m=markers.get(f.properties.id),v=markerValue(f);if(m&&m._flowLabel!==v){m._flowLabel=v;m.setIcon(markerIcon(f,v));if(m.isPopupOpen()&&!forecastEnabled())m.setPopupContent(function(){return forecastEnabled()?forecastContent(m.getLatLng(),f.properties.nombre):content(f)})}}})},60000);
+
 function content(f){if(isRain(f))return rainContent(f);var p=f.properties,r=stationValue(f),out='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">'+esc(LABELS[p.tipo])+' · '+esc(p.municipio||"Municipio no indicado")+'</div><div class="popmuted">Código: '+esc(p.id)+' · Variable: '+esc(p.variable)+'</div>';
-var w=weeklyValue(f);
-if(r)out+='<div class="popdata"><strong>'+esc(r.value.toLocaleString("es-ES",{maximumFractionDigits:2}))+' '+esc(p.unidad)+'</strong><div>Lectura: '+esc(r.time)+' (provisional)</div></div>';
-else if(!w)out+='<div class="popdata"><strong>Sin lectura actual verificada</strong><div>Consultar datos oficiales en SAIH Júcar.</div></div>';
+var w=weeklyValue(f),fr=flowRecord(f);
+if(r&&!(fr&&p.tipo==="aforo"))out+='<div class="popdata"><strong>'+esc(r.value.toLocaleString("es-ES",{maximumFractionDigits:2}))+' '+esc(p.unidad)+'</strong><div>Lectura: '+esc(r.time)+' (provisional)</div></div>';
+else if(!w&&!fr)out+='<div class="popdata"><strong>Sin lectura actual verificada</strong><div>Consultar datos oficiales en SAIH Júcar.</div></div>';
 if(w&&weeklyReport){
   var dt=weeklyReport.report_date;
   var number=function(v){return Number(v).toLocaleString("es-ES",{maximumFractionDigits:2})};
@@ -619,10 +730,12 @@ if(w&&weeklyReport){
     '<div class="popmuted">No es lectura en tiempo real. Informe oficial fechado.</div></div>'+
     '<a href="'+esc(weeklyReport.source_url)+'" target="_blank" rel="noopener noreferrer">Ver parte semanal CHJ ↗</a><br>';
 }
+if(fr)out+=flowPopup(f,fr);
 var official=p.tipo==="aforo"?["https://saih.chj.es/aforos","Consultar caudales oficiales"]:p.tipo==="pluviometro"?["https://saih.chj.es/mapa-lluvias","Consultar lluvia oficial"]:["https://saih.chj.es/","Abrir SAIH oficial"];
 return out+'<a href="'+official[0]+'" target="_blank" rel="noopener noreferrer">'+official[1]+'</a>'}
 function markerValue(f){
   if(isRain(f)){var v=rainNumber(f);return v===null?'—':formatRain(v)}
+  if(f.properties.tipo==="aforo"&&flowRecord(f)){var r=flowRecord(f);return flowValid(r)?flowFormat(r.value):"—"}
   var w=weeklyValue(f);
   return w&&weeklyReport?w.percent.toLocaleString("es-ES",{maximumFractionDigits:2})+" %":null;
 }
@@ -652,6 +765,7 @@ shown.forEach(function(f){
     m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:icon,title:p.nombre,zIndexOffset:z,riseOnHover:true});
     markers.set(p.id,m);
   }else{m.setIcon(icon);m.setZIndexOffset(z)}
+  m._flowLabel=value;
   m.bindPopup(function(){return forecastEnabled()?forecastContent(m.getLatLng(),p.nombre):content(f)});layers[p.tipo].addLayer(m);
 });
 var names={embalse:0,aforo:0,pluviometro:0,lluvia:0,siar:0,embnet:0,metpif:0};shown.forEach(function(f){names[f.properties.tipo]++});
@@ -849,7 +963,7 @@ document.querySelectorAll("input[data-type]").forEach(function(input){input.addE
 el("stationSearch").addEventListener("input",function(e){search=normalize(e.target.value);draw()});
 fetch("../datos/comunitat_valenciana.geojson").then(function(r){if(!r.ok)throw Error("Sin contorno");return r.json()}).then(function(g){cvBoundary=L.geoJSON(g,{style:{color:"#334155",weight:2,fill:false,opacity:.8},interactive:false}).addTo(map)}).catch(function(){/* El mapa no depende del contorno */});
 fetch("datos/estaciones.geojson").then(function(r){if(!r.ok)throw Error("Catálogo no disponible ("+r.status+")");return r.json()}).then(function(g){if(g.type!=="FeatureCollection"||!Array.isArray(g.features))throw Error("Formato de estaciones inválido");all=g.features.filter(function(f){return f&&f.geometry&&f.geometry.type==="Point"&&f.properties&&types.includes(f.properties.tipo)&&Number.isFinite(f.geometry.coordinates[0])&&Number.isFinite(f.geometry.coordinates[1])});
-var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
+var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;flowInit();draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
 }).catch(function(e){el("listCount").textContent="Error de cartografía: "+e.message;status("No se puede utilizar el mapa sin catálogo de estaciones.","warn")});
 })();
 </script>
