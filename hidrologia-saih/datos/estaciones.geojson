@@ -1,1 +1,4310 @@
-{"type":"FeatureCollection","metadata":{"title":"Estaciones hidrológicas del SAIH Júcar — catálogo de referencia","source":"https://github.com/carlos-48/chj_saih/blob/main/all_stations_json_to_csv.csv","official_reference":"https://saih.chj.es/","capture_date":null,"notice":"Coordenadas y nombres auxiliares, no verificados como red operativa vigente. Datos numéricos históricos descartados deliberadamente."},"features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2177013,40.0980519]},"properties":{"id":"465","nombre":"Embalse Alcora","municipio":"Alcora","tipo":"embalse","variable":"1E02EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2037936,40.3639061]},"properties":{"id":"472","nombre":"Embalse Arquillo de San Blas","municipio":"Teruel","tipo":"embalse","variable":"3E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.8648393,39.3405191]},"properties":{"id":"479","nombre":"Embalse Forata","municipio":"Yátova","tipo":"embalse","variable":"7E03EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9221064,40.2104038]},"properties":{"id":"473","nombre":"Embalse La Toba","municipio":"Uña","tipo":"embalse","variable":"4E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1626441,40.0283101]},"properties":{"id":"537","nombre":"Embalse María Cristina","municipio":"Castelló","tipo":"embalse","variable":"1E06EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1118723,39.564429]},"properties":{"id":"474","nombre":"Embalse Alarcón","municipio":"Alarcón","tipo":"embalse","variable":"4E02EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1000284,39.7266488]},"properties":{"id":"475","nombre":"Embalse Benagéber","municipio":"Benagéber","tipo":"embalse","variable":"6E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.5024742,39.5429203]},"properties":{"id":"489","nombre":"Embalse Contreras","municipio":"Villargordo del Cabriel","tipo":"embalse","variable":"5E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2331501,40.0105599]},"properties":{"id":"538","nombre":"Embalse de Sitjar","municipio":"Onda","tipo":"embalse","variable":"1E05EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3310813,39.9366328]},"properties":{"id":"540","nombre":"Embalse Onda","municipio":"Alcudia de Veo","tipo":"embalse","variable":"1E04EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5242284,39.8895209]},"properties":{"id":"541","nombre":"Embalse Regajo","municipio":"Jérica","tipo":"embalse","variable":"0E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.2331424,40.6707332]},"properties":{"id":"464","nombre":"Embalse Ulldecona","municipio":"La Pobla de Benifassà","tipo":"embalse","variable":"1E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5583164,40.0873813]},"properties":{"id":"539","nombre":"Embalse Arenós","municipio":"Montanejos","tipo":"embalse","variable":"2E02EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2644855,38.5338012]},"properties":{"id":"491","nombre":"Embalse de Amadorio","municipio":"Vila Joiosa","tipo":"embalse","variable":"8E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4773599,38.9397481]},"properties":{"id":"482","nombre":"Embalse de Bellús","municipio":"Bellús","tipo":"embalse","variable":"7E10EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3544587,38.813416]},"properties":{"id":"492","nombre":"Embalse de Beniarrés","municipio":"Beniarrés","tipo":"embalse","variable":"9E01EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1922129,38.6796386]},"properties":{"id":"485","nombre":"Embalse de Guadalest","municipio":"Guadalest","tipo":"embalse","variable":"8E02EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9135184,39.6637592]},"properties":{"id":"476","nombre":"Embalse Loriguilla","municipio":"Loriguilla","tipo":"embalse","variable":"6E02EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6483946,39.1297049]},"properties":{"id":"480","nombre":"Embalse Tous","municipio":"Tous","tipo":"embalse","variable":"7E04EVI1MAMR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7322337,39.2226971]},"properties":{"id":"142","nombre":"Acueducto de Millares","municipio":"Millares","tipo":"pluviometro","variable":"7L03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1969657,38.8329396]},"properties":{"id":"191","nombre":"Adsubia-Rambla Gallinera","municipio":"Adsubia","tipo":"pluviometro","variable":"9O02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1969657,38.8329396]},"properties":{"id":"340","nombre":"Adsubia-Rambla Gallinera","municipio":"Adsubia","tipo":"aforo","variable":"9O02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6412925,38.4447128]},"properties":{"id":"181","nombre":"Agost","municipio":"Agost","tipo":"pluviometro","variable":"8P04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5061656,38.7679475]},"properties":{"id":"197","nombre":"Agres","municipio":"Agres","tipo":"pluviometro","variable":"9P04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.512885,38.3317768]},"properties":{"id":"182","nombre":"Alacant","municipio":"Alacant","tipo":"pluviometro","variable":"8P05AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.4361373,40.4303251]},"properties":{"id":"83","nombre":"Albarracín","municipio":"Albarracín","tipo":"pluviometro","variable":"3N02BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.2153166,40.3017097]},"properties":{"id":"517","nombre":"Alcalá de Xivert","municipio":"Alcalá de Xivert","tipo":"pluviometro","variable":"1P05AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.4262214,39.195899]},"properties":{"id":"171","nombre":"Alcalá del Júcar","municipio":"Alcalá del Júcar","tipo":"pluviometro","variable":"7R01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.4262214,39.195899]},"properties":{"id":"330","nombre":"Alcalá del Júcar","municipio":"Alcalá del Júcar","tipo":"aforo","variable":"7R01JF01MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4802347,38.7061433]},"properties":{"id":"194","nombre":"Alcoi","municipio":"Alcoi","tipo":"pluviometro","variable":"9P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2795826,39.8369957]},"properties":{"id":"523","nombre":"Alfondeguilla","municipio":"Alfondeguilla","tipo":"pluviometro","variable":"0P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.3260936,39.7428693]},"properties":{"id":"123","nombre":"Aliaguilla","municipio":"Aliaguilla","tipo":"pluviometro","variable":"6P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9037557,39.7250047]},"properties":{"id":"101","nombre":"Almodóvar del Pinar","municipio":"Almodóvar del Pinar","tipo":"pluviometro","variable":"4P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9842954,39.9357215]},"properties":{"id":"121","nombre":"Alpuente","municipio":"Alpuente","tipo":"pluviometro","variable":"6N01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0745239,38.6253347]},"properties":{"id":"172","nombre":"Altea-Azud de Manden","municipio":"Altea","tipo":"pluviometro","variable":"8A01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0745239,38.6253347]},"properties":{"id":"331","nombre":"Altea-Azud de Manden","municipio":"Altea","tipo":"aforo","variable":"8A01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6077126,39.8437811]},"properties":{"id":"525","nombre":"Altura","municipio":"Altura","tipo":"pluviometro","variable":"0P03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4432014,39.1482472]},"properties":{"id":"150","nombre":"Alzira-Barranc de la Casella","municipio":"Alzira","tipo":"pluviometro","variable":"7O07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2581991,38.5301852]},"properties":{"id":"187","nombre":"Amadorio-Vila Joiosa","municipio":"Vila Joiosa","tipo":"pluviometro","variable":"8S01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.843703,39.8158903]},"properties":{"id":"527","nombre":"Andilla","municipio":"Andilla","tipo":"pluviometro","variable":"0P04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5968352,39.0807944]},"properties":{"id":"134","nombre":"Antella","municipio":"Antella","tipo":"pluviometro","variable":"7E06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5968352,39.0807944]},"properties":{"id":"554","nombre":"Antella","municipio":"Antella","tipo":"aforo","variable":"7E06DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.0711161,39.9518543]},"properties":{"id":"95","nombre":"Arcas de Villar","municipio":"Arcas de Villar","tipo":"pluviometro","variable":"4N02BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1478238,40.692832]},"properties":{"id":"86","nombre":"Argente","municipio":"Argente","tipo":"pluviometro","variable":"3N05BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2067908,38.9033028]},"properties":{"id":"189","nombre":"Assut d'En Carròs","municipio":"Villalonga","tipo":"pluviometro","variable":"9L01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2067908,38.9033028]},"properties":{"id":"338","nombre":"Assut d'En Carròs","municipio":"Villalonga","tipo":"aforo","variable":"9L01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1405738,40.2455261]},"properties":{"id":"203","nombre":"Atzeneta del Maestrat","municipio":"Atzeneta del Maestrat","tipo":"pluviometro","variable":"1O04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1018644,39.0506137]},"properties":{"id":"160","nombre":"Ayora","municipio":"Ayora","tipo":"pluviometro","variable":"7P06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2148855,39.0855666]},"properties":{"id":"159","nombre":"Ayora-La Hunde","municipio":"Ayora","tipo":"pluviometro","variable":"7P05AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9444351,39.6711507]},"properties":{"id":"96","nombre":"Barchín del Hoyo","municipio":"Barchín del Hoyo","tipo":"pluviometro","variable":"4N03BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.3352839,39.8182073]},"properties":{"id":"92","nombre":"Belmontejo","municipio":"Belmontejo","tipo":"pluviometro","variable":"4L01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2099242,40.279612]},"properties":{"id":"518","nombre":"Benafigos","municipio":"Benafigos","tipo":"pluviometro","variable":"1P06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7473676,38.7372413]},"properties":{"id":"179","nombre":"Beneixama","municipio":"Beneixama","tipo":"pluviometro","variable":"8P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.6461216,39.9423984]},"properties":{"id":"108","nombre":"Boniches","municipio":"Boniches","tipo":"pluviometro","variable":"5N02BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7821683,39.6047648]},"properties":{"id":"17","nombre":"Bugarra","municipio":"Bugarra","tipo":"pluviometro","variable":"0A01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9554394,39.7185605]},"properties":{"id":"115","nombre":"Calles","municipio":"Calles","tipo":"pluviometro","variable":"6A02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0986547,38.6497752]},"properties":{"id":"174","nombre":"Callosa d'en Sarrià","municipio":"Callosa d'en Sarrià","tipo":"pluviometro","variable":"8L01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2713446,38.8844334]},"properties":{"id":"188","nombre":"Canales Altos del Serpis","municipio":"Villalonga","tipo":"pluviometro","variable":"9C01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5709137,39.0630938]},"properties":{"id":"151","nombre":"Carcer","municipio":"Carcer","tipo":"pluviometro","variable":"7O08AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5422262,39.2271022]},"properties":{"id":"153","nombre":"Carlet","municipio":"Carlet","tipo":"pluviometro","variable":"7O10AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4742408,39.6082121]},"properties":{"id":"28","nombre":"Carraixet-Bétera","municipio":"Bétera","tipo":"pluviometro","variable":"0O01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4742408,39.6082121]},"properties":{"id":"280","nombre":"Carraixet-Bétera","municipio":"Bétera","tipo":"aforo","variable":"0O01DQG2MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7128828,39.6949165]},"properties":{"id":"531","nombre":"Casinos","municipio":"Casinos","tipo":"pluviometro","variable":"0P06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0085835,40.493357]},"properties":{"id":"514","nombre":"Catí","municipio":"Catí","tipo":"pluviometro","variable":"1P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2811267,39.545749]},"properties":{"id":"155","nombre":"Caudete de las Fuentes","municipio":"Caudete de las Fuentes","tipo":"pluviometro","variable":"7P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.3015241,40.4677243]},"properties":{"id":"55","nombre":"Cervera del Maestre","municipio":"Cervera del Maestre","tipo":"pluviometro","variable":"1O02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.3015241,40.4677243]},"properties":{"id":"291","nombre":"Cervera del Maestre","municipio":"Cervera del Maestre","tipo":"aforo","variable":"1O02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.7757831,38.8643644]},"properties":{"id":"148","nombre":"Chinchilla","municipio":"Chinchilla","tipo":"pluviometro","variable":"7O05AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7354424,39.4572733]},"properties":{"id":"40","nombre":"Chiva","municipio":"Chiva","tipo":"pluviometro","variable":"0P09AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.0521941,40.2116683]},"properties":{"id":"97","nombre":"Ciudad Encantada","municipio":"Valdecabras","tipo":"pluviometro","variable":"4N04BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.0963596,39.2623687]},"properties":{"id":"125","nombre":"Cofrentes","municipio":"Cofrentes","tipo":"pluviometro","variable":"7A01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.0963596,39.2623687]},"properties":{"id":"313","nombre":"Cofrentes","municipio":"Cofrentes","tipo":"aforo","variable":"7A01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2564974,38.6944188]},"properties":{"id":"183","nombre":"Confrides","municipio":"Confrides","tipo":"pluviometro","variable":"8P06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1406345,40.0747767]},"properties":{"id":"88","nombre":"Cuenca","municipio":"Cuenca","tipo":"pluviometro","variable":"4A01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1406345,40.0747767]},"properties":{"id":"301","nombre":"Cuenca","municipio":"Cuenca","tipo":"aforo","variable":"4A01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2857064,39.6729534]},"properties":{"id":"26","nombre":"Depósito de Sagunto","municipio":"Sagunto","tipo":"pluviometro","variable":"0L03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9533786,39.702641]},"properties":{"id":"117","nombre":"Domeño","municipio":"Domeño","tipo":"pluviometro","variable":"6C01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7622825,39.2892735]},"properties":{"id":"165","nombre":"Dos Aguas-Sierra Ave","municipio":"Dos Aguas","tipo":"pluviometro","variable":"7P11AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.3449223,39.8183162]},"properties":{"id":"355","nombre":"E.A 87 Marimota-Belmontejo","municipio":"Belmontejo","tipo":"aforo","variable":"4R04DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1178126,38.9022248]},"properties":{"id":"360","nombre":"E.A 138 Balazote","municipio":"Balazote","tipo":"aforo","variable":"7R03DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.5730886,39.7497819]},"properties":{"id":"506","nombre":"E.A 141 Villora, río San Martín","municipio":"Víllora","tipo":"aforo","variable":"4R02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.7043785,39.7203461]},"properties":{"id":"354","nombre":"E.A. 140 Huércemes","municipio":"Huércemes","tipo":"aforo","variable":"4R03DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.6348898,39.7386504]},"properties":{"id":"356","nombre":"E.A.139 Villora, río Cabriel","municipio":"Víllora","tipo":"aforo","variable":"5R01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.0970933,39.4471797]},"properties":{"id":"93","nombre":"El Picazo","municipio":"El Picazo","tipo":"pluviometro","variable":"4L02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9197612,40.469836]},"properties":{"id":"85","nombre":"El Pobo","municipio":"El Pobo","tipo":"pluviometro","variable":"3N04BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3145526,39.6050064]},"properties":{"id":"528","nombre":"El Puig ","municipio":"El Puig","tipo":"pluviometro","variable":"0C01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7479998,39.9837902]},"properties":{"id":"522","nombre":"El Toro","municipio":"El Toro","tipo":"pluviometro","variable":"0P07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7972752,38.4819465]},"properties":{"id":"176","nombre":"Elda","municipio":"Elda","tipo":"pluviometro","variable":"8O02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1118723,39.564429]},"properties":{"id":"91","nombre":"Embalse Alarcón","municipio":"Alarcón","tipo":"pluviometro","variable":"4E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1118723,39.564429]},"properties":{"id":"304","nombre":"Embalse Alarcón","municipio":"Alarcón","tipo":"aforo","variable":"4E02DQG2MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2177013,40.0980519]},"properties":{"id":"44","nombre":"Embalse Alcora","municipio":"Alcora","tipo":"pluviometro","variable":"1E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3766656,39.788003]},"properties":{"id":"463","nombre":"Embalse Algar","municipio":"Algar de Palancia","tipo":"embalse","variable":"0E04EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5583164,40.0873813]},"properties":{"id":"66","nombre":"Embalse Arenós","municipio":"Montanejos","tipo":"pluviometro","variable":"2E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5583164,40.0873813]},"properties":{"id":"294","nombre":"Embalse Arenós","municipio":"Montanejos","tipo":"aforo","variable":"2E02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2037936,40.3639061]},"properties":{"id":"81","nombre":"Embalse Arquillo de San Blas","municipio":"Teruel","tipo":"pluviometro","variable":"3E01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1000284,39.7266488]},"properties":{"id":"118","nombre":"Embalse Benagéber","municipio":"Benagéber","tipo":"pluviometro","variable":"6E01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9394879,39.595906]},"properties":{"id":"120","nombre":"Embalse Buseo","municipio":"Chera","tipo":"pluviometro","variable":"6E03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.4993799,39.5385466]},"properties":{"id":"113","nombre":"Embalse Contreras","municipio":"Villargordo del Cabriel","tipo":"pluviometro","variable":"5S01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.5024742,39.5429203]},"properties":{"id":"344","nombre":"Embalse Contreras","municipio":"Villargordo del Cabriel","tipo":"aforo","variable":"5E01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1582094,38.8728339]},"properties":{"id":"138","nombre":"Embalse de Almansa","municipio":"Almansa","tipo":"pluviometro","variable":"7E11AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4773599,38.9397481]},"properties":{"id":"137","nombre":"Embalse de Bellús","municipio":"Bellús","tipo":"pluviometro","variable":"7E10AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3552431,38.8152447]},"properties":{"id":"200","nombre":"Embalse de Beniarrés","municipio":"Beniarrés","tipo":"pluviometro","variable":"9S01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9185803,39.2615952]},"properties":{"id":"139","nombre":"Embalse de Cortes II","municipio":"Cortes de Pallás","tipo":"pluviometro","variable":"7E12AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6984619,39.1282092]},"properties":{"id":"136","nombre":"Embalse de Escalona","municipio":"Navarrés","tipo":"pluviometro","variable":"7E09AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6984619,39.1282092]},"properties":{"id":"481","nombre":"Embalse de Escalona","municipio":"Navarrés","tipo":"embalse","variable":"7E09EVI1MVVR","unidad":"hm³"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1922129,38.6796386]},"properties":{"id":"173","nombre":"Embalse de Guadalest","municipio":"Guadalest","tipo":"pluviometro","variable":"8E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9198294,39.2354263]},"properties":{"id":"201","nombre":"Embalse de La Muela","municipio":"Cortes de Pallás","tipo":"pluviometro","variable":"7E13AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2359907,40.0107089]},"properties":{"id":"64","nombre":"Embalse de Sitjar","municipio":"Onda","tipo":"pluviometro","variable":"1S01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.8600611,39.2712105]},"properties":{"id":"131","nombre":"Embalse del Naranjero","municipio":"Cortes de Pallás","tipo":"pluviometro","variable":"7E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.8648393,39.3405191]},"properties":{"id":"132","nombre":"Embalse Forata","municipio":"Yátova","tipo":"pluviometro","variable":"7E03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9221064,40.2104038]},"properties":{"id":"90","nombre":"Embalse La Toba","municipio":"Uña","tipo":"pluviometro","variable":"4E01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9135184,39.6637592]},"properties":{"id":"119","nombre":"Embalse Loriguilla","municipio":"Loriguilla","tipo":"pluviometro","variable":"6E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9135184,39.6637592]},"properties":{"id":"312","nombre":"Embalse Loriguilla","municipio":"Loriguilla","tipo":"aforo","variable":"6E02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7320882,40.141948]},"properties":{"id":"293","nombre":"Embalse Los Toranes","municipio":"Sarrión","tipo":"aforo","variable":"2E01DQG2MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7320882,40.141948]},"properties":{"id":"519","nombre":"Embalse Los Toranes","municipio":"Sarrión","tipo":"pluviometro","variable":"2E01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1626441,40.0283101]},"properties":{"id":"47","nombre":"Embalse María Cristina","municipio":"Castelló","tipo":"pluviometro","variable":"1E06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7432576,40.2804968]},"properties":{"id":"67","nombre":"Embalse Mora de Rubielos","municipio":"Mora de Rubielos","tipo":"pluviometro","variable":"2E03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3310813,39.9366328]},"properties":{"id":"46","nombre":"Embalse Onda","municipio":"Alcudia de Veo","tipo":"pluviometro","variable":"1E04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5242284,39.8895209]},"properties":{"id":"20","nombre":"Embalse Regajo","municipio":"Jérica","tipo":"pluviometro","variable":"0E01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5242284,39.8895209]},"properties":{"id":"275","nombre":"Embalse Regajo","municipio":"Jérica","tipo":"aforo","variable":"0E01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3205366,40.0268209]},"properties":{"id":"45","nombre":"Embalse Ribesalbes","municipio":"Fanzara","tipo":"pluviometro","variable":"1E03BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3205366,40.0268209]},"properties":{"id":"286","nombre":"Embalse Ribesalbes","municipio":"Fanzara","tipo":"aforo","variable":"1E03DQG3MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6483946,39.1297049]},"properties":{"id":"133","nombre":"Embalse Tous","municipio":"Tous","tipo":"pluviometro","variable":"7E04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6483946,39.1297049]},"properties":{"id":"320","nombre":"Embalse Tous","municipio":"Tous","tipo":"aforo","variable":"7E04DQG1MVMR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.2331424,40.6707332]},"properties":{"id":"43","nombre":"Embalse Ulldecona","municipio":"La Pobla de Benifassà","tipo":"pluviometro","variable":"1E01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.2331424,40.6707332]},"properties":{"id":"284","nombre":"Embalse Ulldecona","municipio":"La Pobla de Benifassà","tipo":"aforo","variable":"1E01DQG2MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9223289,38.9591455]},"properties":{"id":"161","nombre":"Enguera","municipio":"Enguera","tipo":"pluviometro","variable":"7P07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7350582,39.0011047]},"properties":{"id":"164","nombre":"Enguera-Benalí","municipio":"Enguera","tipo":"pluviometro","variable":"7P10AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.6125501,39.6706864]},"properties":{"id":"105","nombre":"Enguídanos","municipio":"Enguídanos","tipo":"pluviometro","variable":"5A03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6189302,39.0184059]},"properties":{"id":"146","nombre":"Estubeny","municipio":"Estubeny","tipo":"pluviometro","variable":"7O03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6189302,39.0184059]},"properties":{"id":"324","nombre":"Estubeny","municipio":"Estubeny","tipo":"aforo","variable":"7O03DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.8840388,38.8030044]},"properties":{"id":"162","nombre":"Font de la Figuera","municipio":"Font de la Figuera","tipo":"pluviometro","variable":"7P08AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.8933789,40.3227857]},"properties":{"id":"72","nombre":"Formiche Alto","municipio":"Formiche Alto","tipo":"pluviometro","variable":"2O01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.5129748,39.2573815]},"properties":{"id":"167","nombre":"Fuentealbilla-Cerro del Aguila","municipio":"Fuentealbilla","tipo":"pluviometro","variable":"7P13AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2907843,40.3939442]},"properties":{"id":"80","nombre":"Gea de Albarracín","municipio":"Gea de Albarracín","tipo":"pluviometro","variable":"3A05BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2907843,40.3939442]},"properties":{"id":"299","nombre":"Gea de Albarracín","municipio":"Gea de Albarracín","tipo":"aforo","variable":"3A05DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.6749067,39.515164]},"properties":{"id":"112","nombre":"Graja de Iniesta","municipio":"Graja de Iniesta","tipo":"pluviometro","variable":"5P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.7242253,40.4233338]},"properties":{"id":"87","nombre":"Griegos","municipio":"Griegos","tipo":"pluviometro","variable":"3N06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7155393,40.4413946]},"properties":{"id":"82","nombre":"Gúdar","municipio":"Gúdar","tipo":"pluviometro","variable":"3N01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.4285718,38.9583964]},"properties":{"id":"168","nombre":"Higueruela","municipio":"Higueruela","tipo":"pluviometro","variable":"7P14AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4093183,39.195049]},"properties":{"id":"126","nombre":"Huerto Mulet","municipio":"Algemesí","tipo":"pluviometro","variable":"7A02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5695042,38.6309537]},"properties":{"id":"180","nombre":"Ibi","municipio":"Ibi","tipo":"pluviometro","variable":"8P03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0609985,38.5563436]},"properties":{"id":"185","nombre":"L'Alfás del Pi","municipio":"l'Alfás del Pi","tipo":"pluviometro","variable":"8P08AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.8504992,40.0569625]},"properties":{"id":"98","nombre":"La Cierva","municipio":"La Cierva","tipo":"pluviometro","variable":"4N05BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.1675102,40.6943419]},"properties":{"id":"510","nombre":"La Pobla de Benifassà","municipio":"La Pobla de Benifassà","tipo":"pluviometro","variable":"1N04BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5068384,39.5198904]},"properties":{"id":"22","nombre":"La Presa (Manises)","municipio":"Manises","tipo":"pluviometro","variable":"0E03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1526509,39.2114692]},"properties":{"id":"157","nombre":"La Roda","municipio":"La Roda","tipo":"pluviometro","variable":"7P03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.3300049,40.6119839]},"properties":{"id":"511","nombre":"La Senia","municipio":"La Senia","tipo":"pluviometro","variable":"1P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.6724454,40.1773218]},"properties":{"id":"107","nombre":"Laguna del Marquesado","municipio":"Laguna del Marquesado","tipo":"pluviometro","variable":"5N01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.3716348,39.910938]},"properties":{"id":"111","nombre":"Landete","municipio":"Landete","tipo":"pluviometro","variable":"5P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9624277,38.83877]},"properties":{"id":"140","nombre":"Los Anguijes","municipio":"Los Anguijes","tipo":"pluviometro","variable":"7L01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.7494137,39.1376087]},"properties":{"id":"129","nombre":"Los Frailes","municipio":"Valdeganga","tipo":"pluviometro","variable":"7A05AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.7494137,39.1376087]},"properties":{"id":"317","nombre":"Los Frailes","municipio":"Valdeganga","tipo":"aforo","variable":"7A05DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.288647,40.1080844]},"properties":{"id":"367","nombre":"Los Santos","municipio":"Castielfabib","tipo":"aforo","variable":"3R01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2922295,40.139157]},"properties":{"id":"63","nombre":"Lucena del Cid","municipio":"Lucena del Cid","tipo":"pluviometro","variable":"1P08AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4946463,39.0417032]},"properties":{"id":"147","nombre":"Manuel","municipio":"Manuel","tipo":"pluviometro","variable":"7O04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4946463,39.0417032]},"properties":{"id":"325","nombre":"Manuel","municipio":"Manuel","tipo":"aforo","variable":"7O04DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5690107,39.7033244]},"properties":{"id":"18","nombre":"Marines","municipio":"Marines","tipo":"pluviometro","variable":"0A02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3674451,38.7312263]},"properties":{"id":"199","nombre":"Millena","municipio":"Millena","tipo":"pluviometro","variable":"9P06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7591949,38.8712961]},"properties":{"id":"145","nombre":"Moixent","municipio":"Moixent","tipo":"pluviometro","variable":"7O01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.847394,40.2221616]},"properties":{"id":"106","nombre":"Molino Juan Romero","municipio":"Beamud","tipo":"pluviometro","variable":"5A04BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.847394,40.2221616]},"properties":{"id":"308","nombre":"Molino Juan Romero","municipio":"Beamud","tipo":"aforo","variable":"5A04DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4960795,38.8913189]},"properties":{"id":"127","nombre":"Montaverner","municipio":"Montaverner","tipo":"pluviometro","variable":"7A03AA02MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4960795,38.8913189]},"properties":{"id":"315","nombre":"Montaverner","municipio":"Montaverner","tipo":"aforo","variable":"7A03DQG2MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.2243479,38.7251325]},"properties":{"id":"316","nombre":"Montemayor","municipio":"Casas de Lazaro","tipo":"aforo","variable":"7A04DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4411854,40.3604476]},"properties":{"id":"542","nombre":"Mosqueruela","municipio":"Mosqueruela","tipo":"pluviometro","variable":"1N01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.03945,38.7481481]},"properties":{"id":"195","nombre":"Murla","municipio":"Murla","tipo":"pluviometro","variable":"9P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4136422,38.781478]},"properties":{"id":"193","nombre":"Muro de Alcoi","municipio":"Muro de Alcoi","tipo":"pluviometro","variable":"9O04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4563447,38.4374429]},"properties":{"id":"177","nombre":"Mutxamel","municipio":"Mutxamel","tipo":"pluviometro","variable":"8O03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6358439,40.2343911]},"properties":{"id":"68","nombre":"Nogueruelas","municipio":"Nogueruelas","tipo":"pluviometro","variable":"2N01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6096538,38.804755]},"properties":{"id":"163","nombre":"Ontinyent","municipio":"Ontinyent","tipo":"pluviometro","variable":"7P09AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.7501465,38.4481259]},"properties":{"id":"184","nombre":"Petrer","municipio":"Petrer","tipo":"pluviometro","variable":"8P07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4801044,39.3925236]},"properties":{"id":"534","nombre":"Picassent","municipio":"Picassent","tipo":"pluviometro","variable":"0L02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6282543,40.0285513]},"properties":{"id":"75","nombre":"Pina de Montalgrao","municipio":"Pina de Montalgrao","tipo":"pluviometro","variable":"2P03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3349545,38.9841414]},"properties":{"id":"196","nombre":"Pinet","municipio":"Pinet","tipo":"pluviometro","variable":"9P03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4800364,39.6840936]},"properties":{"id":"532","nombre":"Portacoeli","municipio":"Serra","tipo":"pluviometro","variable":"0P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4581777,40.266997]},"properties":{"id":"70","nombre":"Puertomingalvo","municipio":"Puertomingalvo","tipo":"pluviometro","variable":"2N03BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9323376,39.3532214]},"properties":{"id":"100","nombre":"Quintanar del Rey","municipio":"Quintanar del Rey","tipo":"pluviometro","variable":"4O01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6639703,39.6282123]},"properties":{"id":"29","nombre":"Rambla Castellana","municipio":"Pedralba","tipo":"pluviometro","variable":"0O02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6639703,39.6282123]},"properties":{"id":"281","nombre":"Rambla Castellana","municipio":"Pedralba","tipo":"aforo","variable":"0O02DQG0MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5819318,39.4747037]},"properties":{"id":"31","nombre":"Rambla del Poyo","municipio":"Riba-roja","tipo":"pluviometro","variable":"0O04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5819318,39.4747037]},"properties":{"id":"283","nombre":"Rambla del Poyo","municipio":"Riba-roja","tipo":"aforo","variable":"0O04DQG0MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5900624,39.3242041]},"properties":{"id":"152","nombre":"Real de Montroy","municipio":"Real de Montroy","tipo":"pluviometro","variable":"7O09AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9910669,39.7764087]},"properties":{"id":"124","nombre":"Remedio de Chelva","municipio":"Chelva","tipo":"pluviometro","variable":"6P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1264033,39.5887563]},"properties":{"id":"27","nombre":"Remedio de Utiel","municipio":"Utiel","tipo":"pluviometro","variable":"0N01BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4390258,39.4840917]},"properties":{"id":"533","nombre":"Repartiment","municipio":"Quart de Poblet","tipo":"pluviometro","variable":"0E02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.336011,39.2017009]},"properties":{"id":"135","nombre":"Riola-Sueca","municipio":"Riola","tipo":"pluviometro","variable":"7E07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2470896,38.9355311]},"properties":{"id":"192","nombre":"Rótova, río Vernissa","municipio":"Rótova","tipo":"pluviometro","variable":"9O03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2470896,38.9355311]},"properties":{"id":"341","nombre":"Rótova, río Vernissa","municipio":"Rótova","tipo":"aforo","variable":"9O03DQG4MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.2309518,39.9982927]},"properties":{"id":"348","nombre":"Salto del Colmenar","municipio":"Onda","tipo":"aforo","variable":"1E09DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.5056983,40.1029816]},"properties":{"id":"109","nombre":"Salvacañete","municipio":"Salvacañete","tipo":"pluviometro","variable":"5N03BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.2881969,39.8521566]},"properties":{"id":"89","nombre":"San Lorenzo de la Parrilla","municipio":"San Lorenzo de la Parrilla","tipo":"pluviometro","variable":"4A02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.2881969,39.8521566]},"properties":{"id":"302","nombre":"San Lorenzo de la Parrilla","municipio":"San Lorenzo de la Parrilla","tipo":"aforo","variable":"4A02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0960814,39.9533724]},"properties":{"id":"48","nombre":"Santa Quiteria","municipio":"Vila-Real","tipo":"pluviometro","variable":"1E07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0960814,39.9533724]},"properties":{"id":"289","nombre":"Santa Quiteria","municipio":"Vila-Real","tipo":"aforo","variable":"1E07DQG4MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0310678,40.3002134]},"properties":{"id":"53","nombre":"Sarratella","municipio":"Sarratella","tipo":"pluviometro","variable":"1N05BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.815014,38.5803225]},"properties":{"id":"186","nombre":"Sax","municipio":"Sax","tipo":"pluviometro","variable":"8P10AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.400376,39.6910293]},"properties":{"id":"536","nombre":"Serra","municipio":"Serra","tipo":"pluviometro","variable":"0P08AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9091093,39.4857011]},"properties":{"id":"535","nombre":"Siete Aguas","municipio":"Siete Aguas","tipo":"pluviometro","variable":"7P12AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4150951,39.8069818]},"properties":{"id":"524","nombre":"Sot de Ferrer","municipio":"Sot de Ferrer","tipo":"pluviometro","variable":"0L01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9152375,39.0898357]},"properties":{"id":"144","nombre":"Teresa de Cofrentes-Caroig","municipio":"Teresa de Cofrentes","tipo":"pluviometro","variable":"7N02BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1110232,40.3442303]},"properties":{"id":"78","nombre":"Teruel","municipio":"Teruel","tipo":"pluviometro","variable":"3A03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1110232,40.3442303]},"properties":{"id":"500","nombre":"Teruel","municipio":"Teruel","tipo":"aforo","variable":"3A03DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.2670301,38.9011301]},"properties":{"id":"170","nombre":"Tiriez","municipio":"Tiriez","tipo":"pluviometro","variable":"7P16AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.2670301,38.9011301]},"properties":{"id":"329","nombre":"Tiriez","municipio":"Tiriez","tipo":"aforo","variable":"7P16DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4182569,38.6092679]},"properties":{"id":"178","nombre":"Torre de les Maçanes","municipio":"Torre de les Maçanes","tipo":"pluviometro","variable":"8P01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2583912,40.1157861]},"properties":{"id":"79","nombre":"Torrealta","municipio":"Torrebaja","tipo":"pluviometro","variable":"3A04AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2583912,40.1157861]},"properties":{"id":"298","nombre":"Torrealta","municipio":"Torrebaja","tipo":"aforo","variable":"3A04DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9890429,40.0559988]},"properties":{"id":"69","nombre":"Torrijas","municipio":"Torrijas","tipo":"pluviometro","variable":"2N02BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.3338664,40.5599234]},"properties":{"id":"202","nombre":"Traiguera","municipio":"Traiguera","tipo":"pluviometro","variable":"1O03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.5772741,40.4174467]},"properties":{"id":"296","nombre":"Tramacastilla","municipio":"Tramacastilla","tipo":"aforo","variable":"3A02DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.818183,40.2533788]},"properties":{"id":"74","nombre":"Valbona","municipio":"Valbona","tipo":"pluviometro","variable":"2P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.4115655,40.2985632]},"properties":{"id":"84","nombre":"Valdecuenca","municipio":"Valdecuenca","tipo":"pluviometro","variable":"3N03BA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6374244,40.3816685]},"properties":{"id":"71","nombre":"Valdelinares","municipio":"Valdelinares","tipo":"pluviometro","variable":"2N04BA02MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.3578693,39.4763377]},"properties":{"id":"509","nombre":"Valencia","municipio":"Valencia","tipo":"pluviometro","variable":"0S01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0795027,40.197539]},"properties":{"id":"54","nombre":"Vall d'Alba","municipio":"Vall d'Alba","tipo":"pluviometro","variable":"1O01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0795027,40.197539]},"properties":{"id":"290","nombre":"Vall d'Alba","municipio":"Vall d'Alba","tipo":"aforo","variable":"1O01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.087186,38.8190258]},"properties":{"id":"198","nombre":"Vall de Gallinera","municipio":"Vall de Gallinera","tipo":"pluviometro","variable":"9P05AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1053738,38.7822343]},"properties":{"id":"190","nombre":"Vall de Laguart- Isbert","municipio":"Vall de Laguart","tipo":"pluviometro","variable":"9O01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0600814,40.0910373]},"properties":{"id":"520","nombre":"Vilafamés","municipio":"Vilafamés","tipo":"pluviometro","variable":"1P07AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6424385,39.593227]},"properties":{"id":"30","nombre":"Vilamarxant","municipio":"Vilamarxant","tipo":"pluviometro","variable":"0O03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.6424385,39.593227]},"properties":{"id":"282","nombre":"Vilamarxant","municipio":"Vilamarxant","tipo":"aforo","variable":"0O03DQG0MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9761514,40.6141922]},"properties":{"id":"76","nombre":"Villalba Alta","municipio":"Perales de Alfambra","tipo":"pluviometro","variable":"3A01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.9761514,40.6141922]},"properties":{"id":"295","nombre":"Villalba Alta","municipio":"Perales de Alfambra","tipo":"aforo","variable":"3A01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.6036973,39.3636456]},"properties":{"id":"156","nombre":"Villamalea","municipio":"Villamalea","tipo":"pluviometro","variable":"7P02AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.5170966,39.0656894]},"properties":{"id":"149","nombre":"Villanueva  de Castellón","municipio":"Villanueva de Castellon","tipo":"pluviometro","variable":"7O06AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.343427,39.3401205]},"properties":{"id":"110","nombre":"Villatoya","municipio":"Villatoya","tipo":"pluviometro","variable":"5O01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.16018,40.5163362]},"properties":{"id":"513","nombre":"Xert","municipio":"Xert","tipo":"pluviometro","variable":"1P03AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1449328,39.8423687]},"properties":{"id":"114","nombre":"Zagra","municipio":"Tuéjar","tipo":"pluviometro","variable":"6A01AA01MVCR","unidad":"l/m²"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-1.1449328,39.8423687]},"properties":{"id":"309","nombre":"Zagra","municipio":"Tuéjar","tipo":"aforo","variable":"6A01DQG1MVVR","unidad":"m³/s"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-2.1358613,40.2617303]},"properties":{"id":"94","nombre":"Zarzuela","municipio":"Zarzuela","tipo":"pluviometro","variable":"4N01BA01MVCR","unidad":"l/m²"}}]}
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Estaciones hidrológicas del SAIH Júcar — catálogo de referencia",
+    "source": "https://github.com/carlos-48/chj_saih/blob/main/all_stations_json_to_csv.csv",
+    "official_reference": "https://saih.chj.es/",
+    "capture_date": null,
+    "notice": "Coordenadas y nombres auxiliares, no verificados como red operativa vigente. Datos numéricos históricos descartados deliberadamente.",
+    "additional_sources": [
+      {
+        "source": "Ministerio para la Transición Ecológica y el Reto Demográfico · capa caudales_et",
+        "url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "license": "CC BY 4.0",
+        "notice": "Seis puntos de control cotejados con el PDF CHJ del 21/12/2026. Posiciones de inventario, sin lecturas."
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2177013,
+          40.0980519
+        ]
+      },
+      "properties": {
+        "id": "465",
+        "nombre": "Embalse Alcora",
+        "municipio": "Alcora",
+        "tipo": "embalse",
+        "variable": "1E02EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2037936,
+          40.3639061
+        ]
+      },
+      "properties": {
+        "id": "472",
+        "nombre": "Embalse Arquillo de San Blas",
+        "municipio": "Teruel",
+        "tipo": "embalse",
+        "variable": "3E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8648393,
+          39.3405191
+        ]
+      },
+      "properties": {
+        "id": "479",
+        "nombre": "Embalse Forata",
+        "municipio": "Yátova",
+        "tipo": "embalse",
+        "variable": "7E03EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9221064,
+          40.2104038
+        ]
+      },
+      "properties": {
+        "id": "473",
+        "nombre": "Embalse La Toba",
+        "municipio": "Uña",
+        "tipo": "embalse",
+        "variable": "4E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1626441,
+          40.0283101
+        ]
+      },
+      "properties": {
+        "id": "537",
+        "nombre": "Embalse María Cristina",
+        "municipio": "Castelló",
+        "tipo": "embalse",
+        "variable": "1E06EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1118723,
+          39.564429
+        ]
+      },
+      "properties": {
+        "id": "474",
+        "nombre": "Embalse Alarcón",
+        "municipio": "Alarcón",
+        "tipo": "embalse",
+        "variable": "4E02EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1000284,
+          39.7266488
+        ]
+      },
+      "properties": {
+        "id": "475",
+        "nombre": "Embalse Benagéber",
+        "municipio": "Benagéber",
+        "tipo": "embalse",
+        "variable": "6E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5024742,
+          39.5429203
+        ]
+      },
+      "properties": {
+        "id": "489",
+        "nombre": "Embalse Contreras",
+        "municipio": "Villargordo del Cabriel",
+        "tipo": "embalse",
+        "variable": "5E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2331501,
+          40.0105599
+        ]
+      },
+      "properties": {
+        "id": "538",
+        "nombre": "Embalse de Sitjar",
+        "municipio": "Onda",
+        "tipo": "embalse",
+        "variable": "1E05EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3310813,
+          39.9366328
+        ]
+      },
+      "properties": {
+        "id": "540",
+        "nombre": "Embalse Onda",
+        "municipio": "Alcudia de Veo",
+        "tipo": "embalse",
+        "variable": "1E04EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5242284,
+          39.8895209
+        ]
+      },
+      "properties": {
+        "id": "541",
+        "nombre": "Embalse Regajo",
+        "municipio": "Jérica",
+        "tipo": "embalse",
+        "variable": "0E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.2331424,
+          40.6707332
+        ]
+      },
+      "properties": {
+        "id": "464",
+        "nombre": "Embalse Ulldecona",
+        "municipio": "La Pobla de Benifassà",
+        "tipo": "embalse",
+        "variable": "1E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5583164,
+          40.0873813
+        ]
+      },
+      "properties": {
+        "id": "539",
+        "nombre": "Embalse Arenós",
+        "municipio": "Montanejos",
+        "tipo": "embalse",
+        "variable": "2E02EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2644855,
+          38.5338012
+        ]
+      },
+      "properties": {
+        "id": "491",
+        "nombre": "Embalse de Amadorio",
+        "municipio": "Vila Joiosa",
+        "tipo": "embalse",
+        "variable": "8E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4773599,
+          38.9397481
+        ]
+      },
+      "properties": {
+        "id": "482",
+        "nombre": "Embalse de Bellús",
+        "municipio": "Bellús",
+        "tipo": "embalse",
+        "variable": "7E10EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3544587,
+          38.813416
+        ]
+      },
+      "properties": {
+        "id": "492",
+        "nombre": "Embalse de Beniarrés",
+        "municipio": "Beniarrés",
+        "tipo": "embalse",
+        "variable": "9E01EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1922129,
+          38.6796386
+        ]
+      },
+      "properties": {
+        "id": "485",
+        "nombre": "Embalse de Guadalest",
+        "municipio": "Guadalest",
+        "tipo": "embalse",
+        "variable": "8E02EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9135184,
+          39.6637592
+        ]
+      },
+      "properties": {
+        "id": "476",
+        "nombre": "Embalse Loriguilla",
+        "municipio": "Loriguilla",
+        "tipo": "embalse",
+        "variable": "6E02EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6483946,
+          39.1297049
+        ]
+      },
+      "properties": {
+        "id": "480",
+        "nombre": "Embalse Tous",
+        "municipio": "Tous",
+        "tipo": "embalse",
+        "variable": "7E04EVI1MAMR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7322337,
+          39.2226971
+        ]
+      },
+      "properties": {
+        "id": "142",
+        "nombre": "Acueducto de Millares",
+        "municipio": "Millares",
+        "tipo": "pluviometro",
+        "variable": "7L03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1969657,
+          38.8329396
+        ]
+      },
+      "properties": {
+        "id": "191",
+        "nombre": "Adsubia-Rambla Gallinera",
+        "municipio": "Adsubia",
+        "tipo": "pluviometro",
+        "variable": "9O02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1969657,
+          38.8329396
+        ]
+      },
+      "properties": {
+        "id": "340",
+        "nombre": "Adsubia-Rambla Gallinera",
+        "municipio": "Adsubia",
+        "tipo": "aforo",
+        "variable": "9O02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6412925,
+          38.4447128
+        ]
+      },
+      "properties": {
+        "id": "181",
+        "nombre": "Agost",
+        "municipio": "Agost",
+        "tipo": "pluviometro",
+        "variable": "8P04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5061656,
+          38.7679475
+        ]
+      },
+      "properties": {
+        "id": "197",
+        "nombre": "Agres",
+        "municipio": "Agres",
+        "tipo": "pluviometro",
+        "variable": "9P04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.512885,
+          38.3317768
+        ]
+      },
+      "properties": {
+        "id": "182",
+        "nombre": "Alacant",
+        "municipio": "Alacant",
+        "tipo": "pluviometro",
+        "variable": "8P05AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4361373,
+          40.4303251
+        ]
+      },
+      "properties": {
+        "id": "83",
+        "nombre": "Albarracín",
+        "municipio": "Albarracín",
+        "tipo": "pluviometro",
+        "variable": "3N02BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.2153166,
+          40.3017097
+        ]
+      },
+      "properties": {
+        "id": "517",
+        "nombre": "Alcalá de Xivert",
+        "municipio": "Alcalá de Xivert",
+        "tipo": "pluviometro",
+        "variable": "1P05AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4262214,
+          39.195899
+        ]
+      },
+      "properties": {
+        "id": "171",
+        "nombre": "Alcalá del Júcar",
+        "municipio": "Alcalá del Júcar",
+        "tipo": "pluviometro",
+        "variable": "7R01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4262214,
+          39.195899
+        ]
+      },
+      "properties": {
+        "id": "330",
+        "nombre": "Alcalá del Júcar",
+        "municipio": "Alcalá del Júcar",
+        "tipo": "aforo",
+        "variable": "7R01JF01MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4802347,
+          38.7061433
+        ]
+      },
+      "properties": {
+        "id": "194",
+        "nombre": "Alcoi",
+        "municipio": "Alcoi",
+        "tipo": "pluviometro",
+        "variable": "9P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2795826,
+          39.8369957
+        ]
+      },
+      "properties": {
+        "id": "523",
+        "nombre": "Alfondeguilla",
+        "municipio": "Alfondeguilla",
+        "tipo": "pluviometro",
+        "variable": "0P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.3260936,
+          39.7428693
+        ]
+      },
+      "properties": {
+        "id": "123",
+        "nombre": "Aliaguilla",
+        "municipio": "Aliaguilla",
+        "tipo": "pluviometro",
+        "variable": "6P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9037557,
+          39.7250047
+        ]
+      },
+      "properties": {
+        "id": "101",
+        "nombre": "Almodóvar del Pinar",
+        "municipio": "Almodóvar del Pinar",
+        "tipo": "pluviometro",
+        "variable": "4P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9842954,
+          39.9357215
+        ]
+      },
+      "properties": {
+        "id": "121",
+        "nombre": "Alpuente",
+        "municipio": "Alpuente",
+        "tipo": "pluviometro",
+        "variable": "6N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0745239,
+          38.6253347
+        ]
+      },
+      "properties": {
+        "id": "172",
+        "nombre": "Altea-Azud de Manden",
+        "municipio": "Altea",
+        "tipo": "pluviometro",
+        "variable": "8A01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0745239,
+          38.6253347
+        ]
+      },
+      "properties": {
+        "id": "331",
+        "nombre": "Altea-Azud de Manden",
+        "municipio": "Altea",
+        "tipo": "aforo",
+        "variable": "8A01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6077126,
+          39.8437811
+        ]
+      },
+      "properties": {
+        "id": "525",
+        "nombre": "Altura",
+        "municipio": "Altura",
+        "tipo": "pluviometro",
+        "variable": "0P03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4432014,
+          39.1482472
+        ]
+      },
+      "properties": {
+        "id": "150",
+        "nombre": "Alzira-Barranc de la Casella",
+        "municipio": "Alzira",
+        "tipo": "pluviometro",
+        "variable": "7O07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2581991,
+          38.5301852
+        ]
+      },
+      "properties": {
+        "id": "187",
+        "nombre": "Amadorio-Vila Joiosa",
+        "municipio": "Vila Joiosa",
+        "tipo": "pluviometro",
+        "variable": "8S01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.843703,
+          39.8158903
+        ]
+      },
+      "properties": {
+        "id": "527",
+        "nombre": "Andilla",
+        "municipio": "Andilla",
+        "tipo": "pluviometro",
+        "variable": "0P04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5968352,
+          39.0807944
+        ]
+      },
+      "properties": {
+        "id": "134",
+        "nombre": "Antella",
+        "municipio": "Antella",
+        "tipo": "pluviometro",
+        "variable": "7E06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5968352,
+          39.0807944
+        ]
+      },
+      "properties": {
+        "id": "554",
+        "nombre": "Antella",
+        "municipio": "Antella",
+        "tipo": "aforo",
+        "variable": "7E06DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0711161,
+          39.9518543
+        ]
+      },
+      "properties": {
+        "id": "95",
+        "nombre": "Arcas de Villar",
+        "municipio": "Arcas de Villar",
+        "tipo": "pluviometro",
+        "variable": "4N02BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1478238,
+          40.692832
+        ]
+      },
+      "properties": {
+        "id": "86",
+        "nombre": "Argente",
+        "municipio": "Argente",
+        "tipo": "pluviometro",
+        "variable": "3N05BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2067908,
+          38.9033028
+        ]
+      },
+      "properties": {
+        "id": "189",
+        "nombre": "Assut d'En Carròs",
+        "municipio": "Villalonga",
+        "tipo": "pluviometro",
+        "variable": "9L01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2067908,
+          38.9033028
+        ]
+      },
+      "properties": {
+        "id": "338",
+        "nombre": "Assut d'En Carròs",
+        "municipio": "Villalonga",
+        "tipo": "aforo",
+        "variable": "9L01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1405738,
+          40.2455261
+        ]
+      },
+      "properties": {
+        "id": "203",
+        "nombre": "Atzeneta del Maestrat",
+        "municipio": "Atzeneta del Maestrat",
+        "tipo": "pluviometro",
+        "variable": "1O04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1018644,
+          39.0506137
+        ]
+      },
+      "properties": {
+        "id": "160",
+        "nombre": "Ayora",
+        "municipio": "Ayora",
+        "tipo": "pluviometro",
+        "variable": "7P06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2148855,
+          39.0855666
+        ]
+      },
+      "properties": {
+        "id": "159",
+        "nombre": "Ayora-La Hunde",
+        "municipio": "Ayora",
+        "tipo": "pluviometro",
+        "variable": "7P05AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9444351,
+          39.6711507
+        ]
+      },
+      "properties": {
+        "id": "96",
+        "nombre": "Barchín del Hoyo",
+        "municipio": "Barchín del Hoyo",
+        "tipo": "pluviometro",
+        "variable": "4N03BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.3352839,
+          39.8182073
+        ]
+      },
+      "properties": {
+        "id": "92",
+        "nombre": "Belmontejo",
+        "municipio": "Belmontejo",
+        "tipo": "pluviometro",
+        "variable": "4L01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2099242,
+          40.279612
+        ]
+      },
+      "properties": {
+        "id": "518",
+        "nombre": "Benafigos",
+        "municipio": "Benafigos",
+        "tipo": "pluviometro",
+        "variable": "1P06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7473676,
+          38.7372413
+        ]
+      },
+      "properties": {
+        "id": "179",
+        "nombre": "Beneixama",
+        "municipio": "Beneixama",
+        "tipo": "pluviometro",
+        "variable": "8P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6461216,
+          39.9423984
+        ]
+      },
+      "properties": {
+        "id": "108",
+        "nombre": "Boniches",
+        "municipio": "Boniches",
+        "tipo": "pluviometro",
+        "variable": "5N02BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7821683,
+          39.6047648
+        ]
+      },
+      "properties": {
+        "id": "17",
+        "nombre": "Bugarra",
+        "municipio": "Bugarra",
+        "tipo": "pluviometro",
+        "variable": "0A01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9554394,
+          39.7185605
+        ]
+      },
+      "properties": {
+        "id": "115",
+        "nombre": "Calles",
+        "municipio": "Calles",
+        "tipo": "pluviometro",
+        "variable": "6A02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0986547,
+          38.6497752
+        ]
+      },
+      "properties": {
+        "id": "174",
+        "nombre": "Callosa d'en Sarrià",
+        "municipio": "Callosa d'en Sarrià",
+        "tipo": "pluviometro",
+        "variable": "8L01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2713446,
+          38.8844334
+        ]
+      },
+      "properties": {
+        "id": "188",
+        "nombre": "Canales Altos del Serpis",
+        "municipio": "Villalonga",
+        "tipo": "pluviometro",
+        "variable": "9C01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5709137,
+          39.0630938
+        ]
+      },
+      "properties": {
+        "id": "151",
+        "nombre": "Carcer",
+        "municipio": "Carcer",
+        "tipo": "pluviometro",
+        "variable": "7O08AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5422262,
+          39.2271022
+        ]
+      },
+      "properties": {
+        "id": "153",
+        "nombre": "Carlet",
+        "municipio": "Carlet",
+        "tipo": "pluviometro",
+        "variable": "7O10AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4742408,
+          39.6082121
+        ]
+      },
+      "properties": {
+        "id": "28",
+        "nombre": "Carraixet-Bétera",
+        "municipio": "Bétera",
+        "tipo": "pluviometro",
+        "variable": "0O01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4742408,
+          39.6082121
+        ]
+      },
+      "properties": {
+        "id": "280",
+        "nombre": "Carraixet-Bétera",
+        "municipio": "Bétera",
+        "tipo": "aforo",
+        "variable": "0O01DQG2MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7128828,
+          39.6949165
+        ]
+      },
+      "properties": {
+        "id": "531",
+        "nombre": "Casinos",
+        "municipio": "Casinos",
+        "tipo": "pluviometro",
+        "variable": "0P06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0085835,
+          40.493357
+        ]
+      },
+      "properties": {
+        "id": "514",
+        "nombre": "Catí",
+        "municipio": "Catí",
+        "tipo": "pluviometro",
+        "variable": "1P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2811267,
+          39.545749
+        ]
+      },
+      "properties": {
+        "id": "155",
+        "nombre": "Caudete de las Fuentes",
+        "municipio": "Caudete de las Fuentes",
+        "tipo": "pluviometro",
+        "variable": "7P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.3015241,
+          40.4677243
+        ]
+      },
+      "properties": {
+        "id": "55",
+        "nombre": "Cervera del Maestre",
+        "municipio": "Cervera del Maestre",
+        "tipo": "pluviometro",
+        "variable": "1O02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.3015241,
+          40.4677243
+        ]
+      },
+      "properties": {
+        "id": "291",
+        "nombre": "Cervera del Maestre",
+        "municipio": "Cervera del Maestre",
+        "tipo": "aforo",
+        "variable": "1O02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.7757831,
+          38.8643644
+        ]
+      },
+      "properties": {
+        "id": "148",
+        "nombre": "Chinchilla",
+        "municipio": "Chinchilla",
+        "tipo": "pluviometro",
+        "variable": "7O05AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7354424,
+          39.4572733
+        ]
+      },
+      "properties": {
+        "id": "40",
+        "nombre": "Chiva",
+        "municipio": "Chiva",
+        "tipo": "pluviometro",
+        "variable": "0P09AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0521941,
+          40.2116683
+        ]
+      },
+      "properties": {
+        "id": "97",
+        "nombre": "Ciudad Encantada",
+        "municipio": "Valdecabras",
+        "tipo": "pluviometro",
+        "variable": "4N04BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.0963596,
+          39.2623687
+        ]
+      },
+      "properties": {
+        "id": "125",
+        "nombre": "Cofrentes",
+        "municipio": "Cofrentes",
+        "tipo": "pluviometro",
+        "variable": "7A01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.0963596,
+          39.2623687
+        ]
+      },
+      "properties": {
+        "id": "313",
+        "nombre": "Cofrentes",
+        "municipio": "Cofrentes",
+        "tipo": "aforo",
+        "variable": "7A01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2564974,
+          38.6944188
+        ]
+      },
+      "properties": {
+        "id": "183",
+        "nombre": "Confrides",
+        "municipio": "Confrides",
+        "tipo": "pluviometro",
+        "variable": "8P06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1406345,
+          40.0747767
+        ]
+      },
+      "properties": {
+        "id": "88",
+        "nombre": "Cuenca",
+        "municipio": "Cuenca",
+        "tipo": "pluviometro",
+        "variable": "4A01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1406345,
+          40.0747767
+        ]
+      },
+      "properties": {
+        "id": "301",
+        "nombre": "Cuenca",
+        "municipio": "Cuenca",
+        "tipo": "aforo",
+        "variable": "4A01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2857064,
+          39.6729534
+        ]
+      },
+      "properties": {
+        "id": "26",
+        "nombre": "Depósito de Sagunto",
+        "municipio": "Sagunto",
+        "tipo": "pluviometro",
+        "variable": "0L03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9533786,
+          39.702641
+        ]
+      },
+      "properties": {
+        "id": "117",
+        "nombre": "Domeño",
+        "municipio": "Domeño",
+        "tipo": "pluviometro",
+        "variable": "6C01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7622825,
+          39.2892735
+        ]
+      },
+      "properties": {
+        "id": "165",
+        "nombre": "Dos Aguas-Sierra Ave",
+        "municipio": "Dos Aguas",
+        "tipo": "pluviometro",
+        "variable": "7P11AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.3449223,
+          39.8183162
+        ]
+      },
+      "properties": {
+        "id": "355",
+        "nombre": "E.A 87 Marimota-Belmontejo",
+        "municipio": "Belmontejo",
+        "tipo": "aforo",
+        "variable": "4R04DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1178126,
+          38.9022248
+        ]
+      },
+      "properties": {
+        "id": "360",
+        "nombre": "E.A 138 Balazote",
+        "municipio": "Balazote",
+        "tipo": "aforo",
+        "variable": "7R03DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5730886,
+          39.7497819
+        ]
+      },
+      "properties": {
+        "id": "506",
+        "nombre": "E.A 141 Villora, río San Martín",
+        "municipio": "Víllora",
+        "tipo": "aforo",
+        "variable": "4R02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.7043785,
+          39.7203461
+        ]
+      },
+      "properties": {
+        "id": "354",
+        "nombre": "E.A. 140 Huércemes",
+        "municipio": "Huércemes",
+        "tipo": "aforo",
+        "variable": "4R03DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6348898,
+          39.7386504
+        ]
+      },
+      "properties": {
+        "id": "356",
+        "nombre": "E.A.139 Villora, río Cabriel",
+        "municipio": "Víllora",
+        "tipo": "aforo",
+        "variable": "5R01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0970933,
+          39.4471797
+        ]
+      },
+      "properties": {
+        "id": "93",
+        "nombre": "El Picazo",
+        "municipio": "El Picazo",
+        "tipo": "pluviometro",
+        "variable": "4L02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9197612,
+          40.469836
+        ]
+      },
+      "properties": {
+        "id": "85",
+        "nombre": "El Pobo",
+        "municipio": "El Pobo",
+        "tipo": "pluviometro",
+        "variable": "3N04BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3145526,
+          39.6050064
+        ]
+      },
+      "properties": {
+        "id": "528",
+        "nombre": "El Puig ",
+        "municipio": "El Puig",
+        "tipo": "pluviometro",
+        "variable": "0C01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7479998,
+          39.9837902
+        ]
+      },
+      "properties": {
+        "id": "522",
+        "nombre": "El Toro",
+        "municipio": "El Toro",
+        "tipo": "pluviometro",
+        "variable": "0P07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7972752,
+          38.4819465
+        ]
+      },
+      "properties": {
+        "id": "176",
+        "nombre": "Elda",
+        "municipio": "Elda",
+        "tipo": "pluviometro",
+        "variable": "8O02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1118723,
+          39.564429
+        ]
+      },
+      "properties": {
+        "id": "91",
+        "nombre": "Embalse Alarcón",
+        "municipio": "Alarcón",
+        "tipo": "pluviometro",
+        "variable": "4E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1118723,
+          39.564429
+        ]
+      },
+      "properties": {
+        "id": "304",
+        "nombre": "Embalse Alarcón",
+        "municipio": "Alarcón",
+        "tipo": "aforo",
+        "variable": "4E02DQG2MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2177013,
+          40.0980519
+        ]
+      },
+      "properties": {
+        "id": "44",
+        "nombre": "Embalse Alcora",
+        "municipio": "Alcora",
+        "tipo": "pluviometro",
+        "variable": "1E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3766656,
+          39.788003
+        ]
+      },
+      "properties": {
+        "id": "463",
+        "nombre": "Embalse Algar",
+        "municipio": "Algar de Palancia",
+        "tipo": "embalse",
+        "variable": "0E04EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5583164,
+          40.0873813
+        ]
+      },
+      "properties": {
+        "id": "66",
+        "nombre": "Embalse Arenós",
+        "municipio": "Montanejos",
+        "tipo": "pluviometro",
+        "variable": "2E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5583164,
+          40.0873813
+        ]
+      },
+      "properties": {
+        "id": "294",
+        "nombre": "Embalse Arenós",
+        "municipio": "Montanejos",
+        "tipo": "aforo",
+        "variable": "2E02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2037936,
+          40.3639061
+        ]
+      },
+      "properties": {
+        "id": "81",
+        "nombre": "Embalse Arquillo de San Blas",
+        "municipio": "Teruel",
+        "tipo": "pluviometro",
+        "variable": "3E01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1000284,
+          39.7266488
+        ]
+      },
+      "properties": {
+        "id": "118",
+        "nombre": "Embalse Benagéber",
+        "municipio": "Benagéber",
+        "tipo": "pluviometro",
+        "variable": "6E01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9394879,
+          39.595906
+        ]
+      },
+      "properties": {
+        "id": "120",
+        "nombre": "Embalse Buseo",
+        "municipio": "Chera",
+        "tipo": "pluviometro",
+        "variable": "6E03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4993799,
+          39.5385466
+        ]
+      },
+      "properties": {
+        "id": "113",
+        "nombre": "Embalse Contreras",
+        "municipio": "Villargordo del Cabriel",
+        "tipo": "pluviometro",
+        "variable": "5S01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5024742,
+          39.5429203
+        ]
+      },
+      "properties": {
+        "id": "344",
+        "nombre": "Embalse Contreras",
+        "municipio": "Villargordo del Cabriel",
+        "tipo": "aforo",
+        "variable": "5E01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1582094,
+          38.8728339
+        ]
+      },
+      "properties": {
+        "id": "138",
+        "nombre": "Embalse de Almansa",
+        "municipio": "Almansa",
+        "tipo": "pluviometro",
+        "variable": "7E11AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4773599,
+          38.9397481
+        ]
+      },
+      "properties": {
+        "id": "137",
+        "nombre": "Embalse de Bellús",
+        "municipio": "Bellús",
+        "tipo": "pluviometro",
+        "variable": "7E10AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3552431,
+          38.8152447
+        ]
+      },
+      "properties": {
+        "id": "200",
+        "nombre": "Embalse de Beniarrés",
+        "municipio": "Beniarrés",
+        "tipo": "pluviometro",
+        "variable": "9S01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9185803,
+          39.2615952
+        ]
+      },
+      "properties": {
+        "id": "139",
+        "nombre": "Embalse de Cortes II",
+        "municipio": "Cortes de Pallás",
+        "tipo": "pluviometro",
+        "variable": "7E12AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6984619,
+          39.1282092
+        ]
+      },
+      "properties": {
+        "id": "136",
+        "nombre": "Embalse de Escalona",
+        "municipio": "Navarrés",
+        "tipo": "pluviometro",
+        "variable": "7E09AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6984619,
+          39.1282092
+        ]
+      },
+      "properties": {
+        "id": "481",
+        "nombre": "Embalse de Escalona",
+        "municipio": "Navarrés",
+        "tipo": "embalse",
+        "variable": "7E09EVI1MVVR",
+        "unidad": "hm³"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1922129,
+          38.6796386
+        ]
+      },
+      "properties": {
+        "id": "173",
+        "nombre": "Embalse de Guadalest",
+        "municipio": "Guadalest",
+        "tipo": "pluviometro",
+        "variable": "8E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9198294,
+          39.2354263
+        ]
+      },
+      "properties": {
+        "id": "201",
+        "nombre": "Embalse de La Muela",
+        "municipio": "Cortes de Pallás",
+        "tipo": "pluviometro",
+        "variable": "7E13AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2359907,
+          40.0107089
+        ]
+      },
+      "properties": {
+        "id": "64",
+        "nombre": "Embalse de Sitjar",
+        "municipio": "Onda",
+        "tipo": "pluviometro",
+        "variable": "1S01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8600611,
+          39.2712105
+        ]
+      },
+      "properties": {
+        "id": "131",
+        "nombre": "Embalse del Naranjero",
+        "municipio": "Cortes de Pallás",
+        "tipo": "pluviometro",
+        "variable": "7E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8648393,
+          39.3405191
+        ]
+      },
+      "properties": {
+        "id": "132",
+        "nombre": "Embalse Forata",
+        "municipio": "Yátova",
+        "tipo": "pluviometro",
+        "variable": "7E03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9221064,
+          40.2104038
+        ]
+      },
+      "properties": {
+        "id": "90",
+        "nombre": "Embalse La Toba",
+        "municipio": "Uña",
+        "tipo": "pluviometro",
+        "variable": "4E01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9135184,
+          39.6637592
+        ]
+      },
+      "properties": {
+        "id": "119",
+        "nombre": "Embalse Loriguilla",
+        "municipio": "Loriguilla",
+        "tipo": "pluviometro",
+        "variable": "6E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9135184,
+          39.6637592
+        ]
+      },
+      "properties": {
+        "id": "312",
+        "nombre": "Embalse Loriguilla",
+        "municipio": "Loriguilla",
+        "tipo": "aforo",
+        "variable": "6E02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7320882,
+          40.141948
+        ]
+      },
+      "properties": {
+        "id": "293",
+        "nombre": "Embalse Los Toranes",
+        "municipio": "Sarrión",
+        "tipo": "aforo",
+        "variable": "2E01DQG2MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7320882,
+          40.141948
+        ]
+      },
+      "properties": {
+        "id": "519",
+        "nombre": "Embalse Los Toranes",
+        "municipio": "Sarrión",
+        "tipo": "pluviometro",
+        "variable": "2E01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1626441,
+          40.0283101
+        ]
+      },
+      "properties": {
+        "id": "47",
+        "nombre": "Embalse María Cristina",
+        "municipio": "Castelló",
+        "tipo": "pluviometro",
+        "variable": "1E06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7432576,
+          40.2804968
+        ]
+      },
+      "properties": {
+        "id": "67",
+        "nombre": "Embalse Mora de Rubielos",
+        "municipio": "Mora de Rubielos",
+        "tipo": "pluviometro",
+        "variable": "2E03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3310813,
+          39.9366328
+        ]
+      },
+      "properties": {
+        "id": "46",
+        "nombre": "Embalse Onda",
+        "municipio": "Alcudia de Veo",
+        "tipo": "pluviometro",
+        "variable": "1E04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5242284,
+          39.8895209
+        ]
+      },
+      "properties": {
+        "id": "20",
+        "nombre": "Embalse Regajo",
+        "municipio": "Jérica",
+        "tipo": "pluviometro",
+        "variable": "0E01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5242284,
+          39.8895209
+        ]
+      },
+      "properties": {
+        "id": "275",
+        "nombre": "Embalse Regajo",
+        "municipio": "Jérica",
+        "tipo": "aforo",
+        "variable": "0E01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3205366,
+          40.0268209
+        ]
+      },
+      "properties": {
+        "id": "45",
+        "nombre": "Embalse Ribesalbes",
+        "municipio": "Fanzara",
+        "tipo": "pluviometro",
+        "variable": "1E03BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3205366,
+          40.0268209
+        ]
+      },
+      "properties": {
+        "id": "286",
+        "nombre": "Embalse Ribesalbes",
+        "municipio": "Fanzara",
+        "tipo": "aforo",
+        "variable": "1E03DQG3MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6483946,
+          39.1297049
+        ]
+      },
+      "properties": {
+        "id": "133",
+        "nombre": "Embalse Tous",
+        "municipio": "Tous",
+        "tipo": "pluviometro",
+        "variable": "7E04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6483946,
+          39.1297049
+        ]
+      },
+      "properties": {
+        "id": "320",
+        "nombre": "Embalse Tous",
+        "municipio": "Tous",
+        "tipo": "aforo",
+        "variable": "7E04DQG1MVMR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.2331424,
+          40.6707332
+        ]
+      },
+      "properties": {
+        "id": "43",
+        "nombre": "Embalse Ulldecona",
+        "municipio": "La Pobla de Benifassà",
+        "tipo": "pluviometro",
+        "variable": "1E01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.2331424,
+          40.6707332
+        ]
+      },
+      "properties": {
+        "id": "284",
+        "nombre": "Embalse Ulldecona",
+        "municipio": "La Pobla de Benifassà",
+        "tipo": "aforo",
+        "variable": "1E01DQG2MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9223289,
+          38.9591455
+        ]
+      },
+      "properties": {
+        "id": "161",
+        "nombre": "Enguera",
+        "municipio": "Enguera",
+        "tipo": "pluviometro",
+        "variable": "7P07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7350582,
+          39.0011047
+        ]
+      },
+      "properties": {
+        "id": "164",
+        "nombre": "Enguera-Benalí",
+        "municipio": "Enguera",
+        "tipo": "pluviometro",
+        "variable": "7P10AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6125501,
+          39.6706864
+        ]
+      },
+      "properties": {
+        "id": "105",
+        "nombre": "Enguídanos",
+        "municipio": "Enguídanos",
+        "tipo": "pluviometro",
+        "variable": "5A03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6189302,
+          39.0184059
+        ]
+      },
+      "properties": {
+        "id": "146",
+        "nombre": "Estubeny",
+        "municipio": "Estubeny",
+        "tipo": "pluviometro",
+        "variable": "7O03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6189302,
+          39.0184059
+        ]
+      },
+      "properties": {
+        "id": "324",
+        "nombre": "Estubeny",
+        "municipio": "Estubeny",
+        "tipo": "aforo",
+        "variable": "7O03DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8840388,
+          38.8030044
+        ]
+      },
+      "properties": {
+        "id": "162",
+        "nombre": "Font de la Figuera",
+        "municipio": "Font de la Figuera",
+        "tipo": "pluviometro",
+        "variable": "7P08AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.8933789,
+          40.3227857
+        ]
+      },
+      "properties": {
+        "id": "72",
+        "nombre": "Formiche Alto",
+        "municipio": "Formiche Alto",
+        "tipo": "pluviometro",
+        "variable": "2O01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5129748,
+          39.2573815
+        ]
+      },
+      "properties": {
+        "id": "167",
+        "nombre": "Fuentealbilla-Cerro del Aguila",
+        "municipio": "Fuentealbilla",
+        "tipo": "pluviometro",
+        "variable": "7P13AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2907843,
+          40.3939442
+        ]
+      },
+      "properties": {
+        "id": "80",
+        "nombre": "Gea de Albarracín",
+        "municipio": "Gea de Albarracín",
+        "tipo": "pluviometro",
+        "variable": "3A05BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2907843,
+          40.3939442
+        ]
+      },
+      "properties": {
+        "id": "299",
+        "nombre": "Gea de Albarracín",
+        "municipio": "Gea de Albarracín",
+        "tipo": "aforo",
+        "variable": "3A05DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6749067,
+          39.515164
+        ]
+      },
+      "properties": {
+        "id": "112",
+        "nombre": "Graja de Iniesta",
+        "municipio": "Graja de Iniesta",
+        "tipo": "pluviometro",
+        "variable": "5P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.7242253,
+          40.4233338
+        ]
+      },
+      "properties": {
+        "id": "87",
+        "nombre": "Griegos",
+        "municipio": "Griegos",
+        "tipo": "pluviometro",
+        "variable": "3N06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7155393,
+          40.4413946
+        ]
+      },
+      "properties": {
+        "id": "82",
+        "nombre": "Gúdar",
+        "municipio": "Gúdar",
+        "tipo": "pluviometro",
+        "variable": "3N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4285718,
+          38.9583964
+        ]
+      },
+      "properties": {
+        "id": "168",
+        "nombre": "Higueruela",
+        "municipio": "Higueruela",
+        "tipo": "pluviometro",
+        "variable": "7P14AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4093183,
+          39.195049
+        ]
+      },
+      "properties": {
+        "id": "126",
+        "nombre": "Huerto Mulet",
+        "municipio": "Algemesí",
+        "tipo": "pluviometro",
+        "variable": "7A02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5695042,
+          38.6309537
+        ]
+      },
+      "properties": {
+        "id": "180",
+        "nombre": "Ibi",
+        "municipio": "Ibi",
+        "tipo": "pluviometro",
+        "variable": "8P03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0609985,
+          38.5563436
+        ]
+      },
+      "properties": {
+        "id": "185",
+        "nombre": "L'Alfás del Pi",
+        "municipio": "l'Alfás del Pi",
+        "tipo": "pluviometro",
+        "variable": "8P08AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.8504992,
+          40.0569625
+        ]
+      },
+      "properties": {
+        "id": "98",
+        "nombre": "La Cierva",
+        "municipio": "La Cierva",
+        "tipo": "pluviometro",
+        "variable": "4N05BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.1675102,
+          40.6943419
+        ]
+      },
+      "properties": {
+        "id": "510",
+        "nombre": "La Pobla de Benifassà",
+        "municipio": "La Pobla de Benifassà",
+        "tipo": "pluviometro",
+        "variable": "1N04BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5068384,
+          39.5198904
+        ]
+      },
+      "properties": {
+        "id": "22",
+        "nombre": "La Presa (Manises)",
+        "municipio": "Manises",
+        "tipo": "pluviometro",
+        "variable": "0E03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1526509,
+          39.2114692
+        ]
+      },
+      "properties": {
+        "id": "157",
+        "nombre": "La Roda",
+        "municipio": "La Roda",
+        "tipo": "pluviometro",
+        "variable": "7P03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.3300049,
+          40.6119839
+        ]
+      },
+      "properties": {
+        "id": "511",
+        "nombre": "La Senia",
+        "municipio": "La Senia",
+        "tipo": "pluviometro",
+        "variable": "1P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6724454,
+          40.1773218
+        ]
+      },
+      "properties": {
+        "id": "107",
+        "nombre": "Laguna del Marquesado",
+        "municipio": "Laguna del Marquesado",
+        "tipo": "pluviometro",
+        "variable": "5N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.3716348,
+          39.910938
+        ]
+      },
+      "properties": {
+        "id": "111",
+        "nombre": "Landete",
+        "municipio": "Landete",
+        "tipo": "pluviometro",
+        "variable": "5P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9624277,
+          38.83877
+        ]
+      },
+      "properties": {
+        "id": "140",
+        "nombre": "Los Anguijes",
+        "municipio": "Los Anguijes",
+        "tipo": "pluviometro",
+        "variable": "7L01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.7494137,
+          39.1376087
+        ]
+      },
+      "properties": {
+        "id": "129",
+        "nombre": "Los Frailes",
+        "municipio": "Valdeganga",
+        "tipo": "pluviometro",
+        "variable": "7A05AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.7494137,
+          39.1376087
+        ]
+      },
+      "properties": {
+        "id": "317",
+        "nombre": "Los Frailes",
+        "municipio": "Valdeganga",
+        "tipo": "aforo",
+        "variable": "7A05DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.288647,
+          40.1080844
+        ]
+      },
+      "properties": {
+        "id": "367",
+        "nombre": "Los Santos",
+        "municipio": "Castielfabib",
+        "tipo": "aforo",
+        "variable": "3R01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2922295,
+          40.139157
+        ]
+      },
+      "properties": {
+        "id": "63",
+        "nombre": "Lucena del Cid",
+        "municipio": "Lucena del Cid",
+        "tipo": "pluviometro",
+        "variable": "1P08AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4946463,
+          39.0417032
+        ]
+      },
+      "properties": {
+        "id": "147",
+        "nombre": "Manuel",
+        "municipio": "Manuel",
+        "tipo": "pluviometro",
+        "variable": "7O04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4946463,
+          39.0417032
+        ]
+      },
+      "properties": {
+        "id": "325",
+        "nombre": "Manuel",
+        "municipio": "Manuel",
+        "tipo": "aforo",
+        "variable": "7O04DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5690107,
+          39.7033244
+        ]
+      },
+      "properties": {
+        "id": "18",
+        "nombre": "Marines",
+        "municipio": "Marines",
+        "tipo": "pluviometro",
+        "variable": "0A02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3674451,
+          38.7312263
+        ]
+      },
+      "properties": {
+        "id": "199",
+        "nombre": "Millena",
+        "municipio": "Millena",
+        "tipo": "pluviometro",
+        "variable": "9P06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7591949,
+          38.8712961
+        ]
+      },
+      "properties": {
+        "id": "145",
+        "nombre": "Moixent",
+        "municipio": "Moixent",
+        "tipo": "pluviometro",
+        "variable": "7O01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.847394,
+          40.2221616
+        ]
+      },
+      "properties": {
+        "id": "106",
+        "nombre": "Molino Juan Romero",
+        "municipio": "Beamud",
+        "tipo": "pluviometro",
+        "variable": "5A04BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.847394,
+          40.2221616
+        ]
+      },
+      "properties": {
+        "id": "308",
+        "nombre": "Molino Juan Romero",
+        "municipio": "Beamud",
+        "tipo": "aforo",
+        "variable": "5A04DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4960795,
+          38.8913189
+        ]
+      },
+      "properties": {
+        "id": "127",
+        "nombre": "Montaverner",
+        "municipio": "Montaverner",
+        "tipo": "pluviometro",
+        "variable": "7A03AA02MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4960795,
+          38.8913189
+        ]
+      },
+      "properties": {
+        "id": "315",
+        "nombre": "Montaverner",
+        "municipio": "Montaverner",
+        "tipo": "aforo",
+        "variable": "7A03DQG2MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.2243479,
+          38.7251325
+        ]
+      },
+      "properties": {
+        "id": "316",
+        "nombre": "Montemayor",
+        "municipio": "Casas de Lazaro",
+        "tipo": "aforo",
+        "variable": "7A04DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4411854,
+          40.3604476
+        ]
+      },
+      "properties": {
+        "id": "542",
+        "nombre": "Mosqueruela",
+        "municipio": "Mosqueruela",
+        "tipo": "pluviometro",
+        "variable": "1N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.03945,
+          38.7481481
+        ]
+      },
+      "properties": {
+        "id": "195",
+        "nombre": "Murla",
+        "municipio": "Murla",
+        "tipo": "pluviometro",
+        "variable": "9P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4136422,
+          38.781478
+        ]
+      },
+      "properties": {
+        "id": "193",
+        "nombre": "Muro de Alcoi",
+        "municipio": "Muro de Alcoi",
+        "tipo": "pluviometro",
+        "variable": "9O04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4563447,
+          38.4374429
+        ]
+      },
+      "properties": {
+        "id": "177",
+        "nombre": "Mutxamel",
+        "municipio": "Mutxamel",
+        "tipo": "pluviometro",
+        "variable": "8O03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6358439,
+          40.2343911
+        ]
+      },
+      "properties": {
+        "id": "68",
+        "nombre": "Nogueruelas",
+        "municipio": "Nogueruelas",
+        "tipo": "pluviometro",
+        "variable": "2N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6096538,
+          38.804755
+        ]
+      },
+      "properties": {
+        "id": "163",
+        "nombre": "Ontinyent",
+        "municipio": "Ontinyent",
+        "tipo": "pluviometro",
+        "variable": "7P09AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.7501465,
+          38.4481259
+        ]
+      },
+      "properties": {
+        "id": "184",
+        "nombre": "Petrer",
+        "municipio": "Petrer",
+        "tipo": "pluviometro",
+        "variable": "8P07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4801044,
+          39.3925236
+        ]
+      },
+      "properties": {
+        "id": "534",
+        "nombre": "Picassent",
+        "municipio": "Picassent",
+        "tipo": "pluviometro",
+        "variable": "0L02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6282543,
+          40.0285513
+        ]
+      },
+      "properties": {
+        "id": "75",
+        "nombre": "Pina de Montalgrao",
+        "municipio": "Pina de Montalgrao",
+        "tipo": "pluviometro",
+        "variable": "2P03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3349545,
+          38.9841414
+        ]
+      },
+      "properties": {
+        "id": "196",
+        "nombre": "Pinet",
+        "municipio": "Pinet",
+        "tipo": "pluviometro",
+        "variable": "9P03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4800364,
+          39.6840936
+        ]
+      },
+      "properties": {
+        "id": "532",
+        "nombre": "Portacoeli",
+        "municipio": "Serra",
+        "tipo": "pluviometro",
+        "variable": "0P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4581777,
+          40.266997
+        ]
+      },
+      "properties": {
+        "id": "70",
+        "nombre": "Puertomingalvo",
+        "municipio": "Puertomingalvo",
+        "tipo": "pluviometro",
+        "variable": "2N03BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.9323376,
+          39.3532214
+        ]
+      },
+      "properties": {
+        "id": "100",
+        "nombre": "Quintanar del Rey",
+        "municipio": "Quintanar del Rey",
+        "tipo": "pluviometro",
+        "variable": "4O01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6639703,
+          39.6282123
+        ]
+      },
+      "properties": {
+        "id": "29",
+        "nombre": "Rambla Castellana",
+        "municipio": "Pedralba",
+        "tipo": "pluviometro",
+        "variable": "0O02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6639703,
+          39.6282123
+        ]
+      },
+      "properties": {
+        "id": "281",
+        "nombre": "Rambla Castellana",
+        "municipio": "Pedralba",
+        "tipo": "aforo",
+        "variable": "0O02DQG0MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5819318,
+          39.4747037
+        ]
+      },
+      "properties": {
+        "id": "31",
+        "nombre": "Rambla del Poyo",
+        "municipio": "Riba-roja",
+        "tipo": "pluviometro",
+        "variable": "0O04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5819318,
+          39.4747037
+        ]
+      },
+      "properties": {
+        "id": "283",
+        "nombre": "Rambla del Poyo",
+        "municipio": "Riba-roja",
+        "tipo": "aforo",
+        "variable": "0O04DQG0MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5900624,
+          39.3242041
+        ]
+      },
+      "properties": {
+        "id": "152",
+        "nombre": "Real de Montroy",
+        "municipio": "Real de Montroy",
+        "tipo": "pluviometro",
+        "variable": "7O09AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9910669,
+          39.7764087
+        ]
+      },
+      "properties": {
+        "id": "124",
+        "nombre": "Remedio de Chelva",
+        "municipio": "Chelva",
+        "tipo": "pluviometro",
+        "variable": "6P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1264033,
+          39.5887563
+        ]
+      },
+      "properties": {
+        "id": "27",
+        "nombre": "Remedio de Utiel",
+        "municipio": "Utiel",
+        "tipo": "pluviometro",
+        "variable": "0N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4390258,
+          39.4840917
+        ]
+      },
+      "properties": {
+        "id": "533",
+        "nombre": "Repartiment",
+        "municipio": "Quart de Poblet",
+        "tipo": "pluviometro",
+        "variable": "0E02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.336011,
+          39.2017009
+        ]
+      },
+      "properties": {
+        "id": "135",
+        "nombre": "Riola-Sueca",
+        "municipio": "Riola",
+        "tipo": "pluviometro",
+        "variable": "7E07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2470896,
+          38.9355311
+        ]
+      },
+      "properties": {
+        "id": "192",
+        "nombre": "Rótova, río Vernissa",
+        "municipio": "Rótova",
+        "tipo": "pluviometro",
+        "variable": "9O03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2470896,
+          38.9355311
+        ]
+      },
+      "properties": {
+        "id": "341",
+        "nombre": "Rótova, río Vernissa",
+        "municipio": "Rótova",
+        "tipo": "aforo",
+        "variable": "9O03DQG4MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.2309518,
+          39.9982927
+        ]
+      },
+      "properties": {
+        "id": "348",
+        "nombre": "Salto del Colmenar",
+        "municipio": "Onda",
+        "tipo": "aforo",
+        "variable": "1E09DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5056983,
+          40.1029816
+        ]
+      },
+      "properties": {
+        "id": "109",
+        "nombre": "Salvacañete",
+        "municipio": "Salvacañete",
+        "tipo": "pluviometro",
+        "variable": "5N03BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.2881969,
+          39.8521566
+        ]
+      },
+      "properties": {
+        "id": "89",
+        "nombre": "San Lorenzo de la Parrilla",
+        "municipio": "San Lorenzo de la Parrilla",
+        "tipo": "pluviometro",
+        "variable": "4A02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.2881969,
+          39.8521566
+        ]
+      },
+      "properties": {
+        "id": "302",
+        "nombre": "San Lorenzo de la Parrilla",
+        "municipio": "San Lorenzo de la Parrilla",
+        "tipo": "aforo",
+        "variable": "4A02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0960814,
+          39.9533724
+        ]
+      },
+      "properties": {
+        "id": "48",
+        "nombre": "Santa Quiteria",
+        "municipio": "Vila-Real",
+        "tipo": "pluviometro",
+        "variable": "1E07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0960814,
+          39.9533724
+        ]
+      },
+      "properties": {
+        "id": "289",
+        "nombre": "Santa Quiteria",
+        "municipio": "Vila-Real",
+        "tipo": "aforo",
+        "variable": "1E07DQG4MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0310678,
+          40.3002134
+        ]
+      },
+      "properties": {
+        "id": "53",
+        "nombre": "Sarratella",
+        "municipio": "Sarratella",
+        "tipo": "pluviometro",
+        "variable": "1N05BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.815014,
+          38.5803225
+        ]
+      },
+      "properties": {
+        "id": "186",
+        "nombre": "Sax",
+        "municipio": "Sax",
+        "tipo": "pluviometro",
+        "variable": "8P10AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.400376,
+          39.6910293
+        ]
+      },
+      "properties": {
+        "id": "536",
+        "nombre": "Serra",
+        "municipio": "Serra",
+        "tipo": "pluviometro",
+        "variable": "0P08AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9091093,
+          39.4857011
+        ]
+      },
+      "properties": {
+        "id": "535",
+        "nombre": "Siete Aguas",
+        "municipio": "Siete Aguas",
+        "tipo": "pluviometro",
+        "variable": "7P12AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4150951,
+          39.8069818
+        ]
+      },
+      "properties": {
+        "id": "524",
+        "nombre": "Sot de Ferrer",
+        "municipio": "Sot de Ferrer",
+        "tipo": "pluviometro",
+        "variable": "0L01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9152375,
+          39.0898357
+        ]
+      },
+      "properties": {
+        "id": "144",
+        "nombre": "Teresa de Cofrentes-Caroig",
+        "municipio": "Teresa de Cofrentes",
+        "tipo": "pluviometro",
+        "variable": "7N02BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1110232,
+          40.3442303
+        ]
+      },
+      "properties": {
+        "id": "78",
+        "nombre": "Teruel",
+        "municipio": "Teruel",
+        "tipo": "pluviometro",
+        "variable": "3A03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1110232,
+          40.3442303
+        ]
+      },
+      "properties": {
+        "id": "500",
+        "nombre": "Teruel",
+        "municipio": "Teruel",
+        "tipo": "aforo",
+        "variable": "3A03DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.2670301,
+          38.9011301
+        ]
+      },
+      "properties": {
+        "id": "170",
+        "nombre": "Tiriez",
+        "municipio": "Tiriez",
+        "tipo": "pluviometro",
+        "variable": "7P16AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.2670301,
+          38.9011301
+        ]
+      },
+      "properties": {
+        "id": "329",
+        "nombre": "Tiriez",
+        "municipio": "Tiriez",
+        "tipo": "aforo",
+        "variable": "7P16DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.4182569,
+          38.6092679
+        ]
+      },
+      "properties": {
+        "id": "178",
+        "nombre": "Torre de les Maçanes",
+        "municipio": "Torre de les Maçanes",
+        "tipo": "pluviometro",
+        "variable": "8P01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2583912,
+          40.1157861
+        ]
+      },
+      "properties": {
+        "id": "79",
+        "nombre": "Torrealta",
+        "municipio": "Torrebaja",
+        "tipo": "pluviometro",
+        "variable": "3A04AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2583912,
+          40.1157861
+        ]
+      },
+      "properties": {
+        "id": "298",
+        "nombre": "Torrealta",
+        "municipio": "Torrebaja",
+        "tipo": "aforo",
+        "variable": "3A04DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9890429,
+          40.0559988
+        ]
+      },
+      "properties": {
+        "id": "69",
+        "nombre": "Torrijas",
+        "municipio": "Torrijas",
+        "tipo": "pluviometro",
+        "variable": "2N02BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.3338664,
+          40.5599234
+        ]
+      },
+      "properties": {
+        "id": "202",
+        "nombre": "Traiguera",
+        "municipio": "Traiguera",
+        "tipo": "pluviometro",
+        "variable": "1O03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5772741,
+          40.4174467
+        ]
+      },
+      "properties": {
+        "id": "296",
+        "nombre": "Tramacastilla",
+        "municipio": "Tramacastilla",
+        "tipo": "aforo",
+        "variable": "3A02DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.818183,
+          40.2533788
+        ]
+      },
+      "properties": {
+        "id": "74",
+        "nombre": "Valbona",
+        "municipio": "Valbona",
+        "tipo": "pluviometro",
+        "variable": "2P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4115655,
+          40.2985632
+        ]
+      },
+      "properties": {
+        "id": "84",
+        "nombre": "Valdecuenca",
+        "municipio": "Valdecuenca",
+        "tipo": "pluviometro",
+        "variable": "3N03BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6374244,
+          40.3816685
+        ]
+      },
+      "properties": {
+        "id": "71",
+        "nombre": "Valdelinares",
+        "municipio": "Valdelinares",
+        "tipo": "pluviometro",
+        "variable": "2N04BA02MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.3578693,
+          39.4763377
+        ]
+      },
+      "properties": {
+        "id": "509",
+        "nombre": "Valencia",
+        "municipio": "Valencia",
+        "tipo": "pluviometro",
+        "variable": "0S01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0795027,
+          40.197539
+        ]
+      },
+      "properties": {
+        "id": "54",
+        "nombre": "Vall d'Alba",
+        "municipio": "Vall d'Alba",
+        "tipo": "pluviometro",
+        "variable": "1O01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0795027,
+          40.197539
+        ]
+      },
+      "properties": {
+        "id": "290",
+        "nombre": "Vall d'Alba",
+        "municipio": "Vall d'Alba",
+        "tipo": "aforo",
+        "variable": "1O01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.087186,
+          38.8190258
+        ]
+      },
+      "properties": {
+        "id": "198",
+        "nombre": "Vall de Gallinera",
+        "municipio": "Vall de Gallinera",
+        "tipo": "pluviometro",
+        "variable": "9P05AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1053738,
+          38.7822343
+        ]
+      },
+      "properties": {
+        "id": "190",
+        "nombre": "Vall de Laguart- Isbert",
+        "municipio": "Vall de Laguart",
+        "tipo": "pluviometro",
+        "variable": "9O01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0600814,
+          40.0910373
+        ]
+      },
+      "properties": {
+        "id": "520",
+        "nombre": "Vilafamés",
+        "municipio": "Vilafamés",
+        "tipo": "pluviometro",
+        "variable": "1P07AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6424385,
+          39.593227
+        ]
+      },
+      "properties": {
+        "id": "30",
+        "nombre": "Vilamarxant",
+        "municipio": "Vilamarxant",
+        "tipo": "pluviometro",
+        "variable": "0O03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.6424385,
+          39.593227
+        ]
+      },
+      "properties": {
+        "id": "282",
+        "nombre": "Vilamarxant",
+        "municipio": "Vilamarxant",
+        "tipo": "aforo",
+        "variable": "0O03DQG0MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9761514,
+          40.6141922
+        ]
+      },
+      "properties": {
+        "id": "76",
+        "nombre": "Villalba Alta",
+        "municipio": "Perales de Alfambra",
+        "tipo": "pluviometro",
+        "variable": "3A01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.9761514,
+          40.6141922
+        ]
+      },
+      "properties": {
+        "id": "295",
+        "nombre": "Villalba Alta",
+        "municipio": "Perales de Alfambra",
+        "tipo": "aforo",
+        "variable": "3A01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.6036973,
+          39.3636456
+        ]
+      },
+      "properties": {
+        "id": "156",
+        "nombre": "Villamalea",
+        "municipio": "Villamalea",
+        "tipo": "pluviometro",
+        "variable": "7P02AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5170966,
+          39.0656894
+        ]
+      },
+      "properties": {
+        "id": "149",
+        "nombre": "Villanueva  de Castellón",
+        "municipio": "Villanueva de Castellon",
+        "tipo": "pluviometro",
+        "variable": "7O06AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.343427,
+          39.3401205
+        ]
+      },
+      "properties": {
+        "id": "110",
+        "nombre": "Villatoya",
+        "municipio": "Villatoya",
+        "tipo": "pluviometro",
+        "variable": "5O01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.16018,
+          40.5163362
+        ]
+      },
+      "properties": {
+        "id": "513",
+        "nombre": "Xert",
+        "municipio": "Xert",
+        "tipo": "pluviometro",
+        "variable": "1P03AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1449328,
+          39.8423687
+        ]
+      },
+      "properties": {
+        "id": "114",
+        "nombre": "Zagra",
+        "municipio": "Tuéjar",
+        "tipo": "pluviometro",
+        "variable": "6A01AA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1449328,
+          39.8423687
+        ]
+      },
+      "properties": {
+        "id": "309",
+        "nombre": "Zagra",
+        "municipio": "Tuéjar",
+        "tipo": "aforo",
+        "variable": "6A01DQG1MVVR",
+        "unidad": "m³/s"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.1358613,
+          40.2617303
+        ]
+      },
+      "properties": {
+        "id": "94",
+        "nombre": "Zarzuela",
+        "municipio": "Zarzuela",
+        "tipo": "pluviometro",
+        "variable": "4N01BA01MVCR",
+        "unidad": "l/m²"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.711426,
+          39.940924
+        ]
+      },
+      "properties": {
+        "id": "miteco-515",
+        "nombre": "Pajaroncillo",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Cabriel",
+        "unidad": "m³/s",
+        "coordinate_source": "MITECO · inventario SAIH",
+        "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "coordinate_source_id": "caudales_et.515",
+        "inventory_code": "AFORO  PAJARONCILLO"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.759074,
+          38.871947
+        ]
+      },
+      "properties": {
+        "id": "miteco-388",
+        "nombre": "Moixent",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Canyoles",
+        "unidad": "m³/s",
+        "coordinate_source": "MITECO · inventario SAIH",
+        "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "coordinate_source_id": "caudales_et.388",
+        "inventory_code": "AFORO  MOIXENT"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.097045,
+          39.447849
+        ]
+      },
+      "properties": {
+        "id": "miteco-503",
+        "nombre": "El Picazo",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Júcar",
+        "unidad": "m³/s",
+        "coordinate_source": "MITECO · inventario SAIH",
+        "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "coordinate_source_id": "caudales_et.503",
+        "inventory_code": "AFORO  EL PICAZO"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.409177,
+          39.195709
+        ]
+      },
+      "properties": {
+        "id": "miteco-517",
+        "nombre": "Huerto Mulet",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Júcar",
+        "unidad": "m³/s",
+        "coordinate_source": "MITECO · inventario SAIH",
+        "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "coordinate_source_id": "caudales_et.517",
+        "inventory_code": "AFORO  HUERTO MULET"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.470955,
+          39.201355
+        ]
+      },
+      "properties": {
+        "id": "miteco-518",
+        "nombre": "Guadassuar",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Magro",
+        "unidad": "m³/s",
+        "coordinate_source": "MITECO · inventario SAIH",
+        "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "coordinate_source_id": "caudales_et.518",
+        "inventory_code": "AFORO  GUADASSUAR"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.438886,
+          39.484759
+        ]
+      },
+      "properties": {
+        "id": "miteco-391",
+        "nombre": "Azud Repartiment",
+        "municipio": "",
+        "tipo": "aforo",
+        "variable": "Caudal río Turia",
+        "unidad": "m³/s",
+        "coordinate_source": "MITECO · inventario SAIH",
+        "coordinate_source_url": "https://gis.miteco.gob.es/geoserver/agua/caudales_et/wms",
+        "coordinate_source_id": "caudales_et.391",
+        "inventory_code": "AFORO  REPARTIMENT"
+      }
+    }
+  ]
+}
