@@ -4,7 +4,7 @@
     "Valencia-Cullera",
     "Murcia-Fortuna"
   ],
-  "captured_at": "2026-12-20T17:19:41.234412+00:00",
+  "captured_at": "2026-12-21T10:10:02.849728+00:00",
   "bounds": [
     [
       36.0,
@@ -16,14 +16,20 @@
     ]
   ],
   "projection": "EPSG:3857",
-  "method": "máximo de clases de color; sin suma",
+  "method": "máximo de clases de color; sin suma; cobertura parcial identificada",
   "products": {
     "reflectividad": {
       "image": "reflectividad.png",
-      "observed_at": "2026-12-20T16:00:00+00:00",
+      "observed_at": "2026-12-21T09:00:00+00:00",
       "unit": "dBZ",
       "max_age_minutes": 90,
-      "echo_pixels": 581,
+      "echo_pixels": 313,
+      "coverage": "combined",
+      "skew_minutes": 0,
+      "source_observed_at": {
+        "Valencia-Cullera": "2026-12-21T09:00:00+00:00",
+        "Murcia-Fortuna": "2026-12-21T09:00:00+00:00"
+      },
       "legend": [
         {
           "min": 12.0,
@@ -139,10 +145,16 @@
     },
     "acumulado_1h": {
       "image": "acumulado_1h.png",
-      "observed_at": "2026-12-20T16:00:00+00:00",
+      "observed_at": "2026-12-21T09:00:00+00:00",
       "unit": "mm",
       "max_age_minutes": 180,
-      "echo_pixels": 82,
+      "echo_pixels": 162,
+      "coverage": "combined",
+      "skew_minutes": 0,
+      "source_observed_at": {
+        "Valencia-Cullera": "2026-12-21T09:00:00+00:00",
+        "Murcia-Fortuna": "2026-12-21T09:00:00+00:00"
+      },
       "legend": [
         {
           "min": 0.5,
@@ -248,10 +260,16 @@
     },
     "acumulado_6h": {
       "image": "acumulado_6h.png",
-      "observed_at": "2026-12-20T12:00:00+00:00",
+      "observed_at": "2026-12-21T06:00:00+00:00",
       "unit": "mm",
       "max_age_minutes": 480,
-      "echo_pixels": 527,
+      "echo_pixels": 641,
+      "coverage": "combined",
+      "skew_minutes": 0,
+      "source_observed_at": {
+        "Valencia-Cullera": "2026-12-21T06:00:00+00:00",
+        "Murcia-Fortuna": "2026-12-21T06:00:00+00:00"
+      },
       "legend": [
         {
           "min": 0.5,
@@ -354,6 +372,17 @@
           ]
         }
       ]
+    }
+  },
+  "updates": {
+    "reflectividad": {
+      "status": "updated"
+    },
+    "acumulado_1h": {
+      "status": "updated"
+    },
+    "acumulado_6h": {
+      "status": "updated"
     }
   }
 }
