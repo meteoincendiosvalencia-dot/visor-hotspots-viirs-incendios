@@ -192,7 +192,7 @@ async function loadPublished(){
    points=[];
    dots.clearLayers();
    status('Sin impactos publicados.');
-  }else redraw();
+  }else {redraw();document.dispatchEvent(new CustomEvent('metvlc:publication',{detail:{type:'rayos',capturedAt:capture}}));}
  }catch(e){points=[];capture=null;redraw();status('No se pudieron cargar los datos SIGIF.');}
 }
 function normalizeDate(s){

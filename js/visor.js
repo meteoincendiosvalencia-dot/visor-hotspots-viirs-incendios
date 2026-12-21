@@ -73,6 +73,7 @@ async function loadHotspots(){
   }
   if(data.type!=='FeatureCollection'||!Array.isArray(data.features))throw Error('GeoJSON no válido');
   points=data.features;drawPoints();updatePolygonStatistics();
+  document.dispatchEvent(new CustomEvent('metvlc:publication',{detail:{type:'viirs',capturedAt:manifest.captured_at}}));
   status(points.length+' detecciones · '+$('period').selectedOptions[0].text+
     (points.length===0?'. No constan detecciones publicadas en este periodo; esto no descarta incendios.':''));
  }catch(e){if(seq===fetchSeq){points=[];drawPoints();updatePolygonStatistics();status('No se pudieron leer las detecciones: '+e.message);}}
