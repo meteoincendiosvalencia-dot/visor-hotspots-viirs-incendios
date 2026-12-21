@@ -2,43 +2,25 @@
   "status": "published",
   "source": "Embalses.net · Júcar",
   "source_url": "https://www.embalses.net/cuenca-7-jucar.html",
-  "captured_at": "2026-12-20T11:39:00Z",
+  "captured_at": "2026-12-21T10:13:20.659134+00:00",
   "measurement_time_verified": false,
   "selection_radius_km": 25,
   "catalog": [
     {
-      "code": "244",
-      "name": "Salvacañete",
+      "code": "1439",
+      "name": "Requena Cerrito",
       "coordinates": [
-        -1.503606,
-        40.1030603
+        -1.2323883,
+        39.5046673
       ],
       "related": [
         {
-          "name": "Los Santos",
-          "distance_km": 18.3
+          "name": "Embalse Contreras",
+          "distance_km": 23.6
         },
         {
-          "name": "Torrealta",
-          "distance_km": 20.9
-        }
-      ]
-    },
-    {
-      "code": "1109",
-      "name": "Mariana - Cantera",
-      "coordinates": [
-        -2.1414819,
-        40.1525297
-      ],
-      "related": [
-        {
-          "name": "Cuenca",
-          "distance_km": 8.6
-        },
-        {
-          "name": "Embalse La Toba",
-          "distance_km": 19.7
+          "name": "Embalse Contreras",
+          "distance_km": 23.6
         }
       ]
     },
@@ -61,226 +43,42 @@
       ]
     },
     {
-      "code": "437",
-      "name": "Segorbe",
+      "code": "1092",
+      "name": "Vall d'Uixó",
       "coordinates": [
-        -0.4852815,
-        39.7955687
+        -0.2304536,
+        39.7958613
       ],
       "related": [
         {
           "name": "Embalse Algar",
-          "distance_km": 9.3
-        },
-        {
-          "name": "Embalse Regajo",
-          "distance_km": 11
-        },
-        {
-          "name": "Embalse Regajo",
-          "distance_km": 11
-        }
-      ]
-    },
-    {
-      "code": "1430",
-      "name": "Benifaió",
-      "coordinates": [
-        -0.4618662,
-        39.2806274
-      ],
-      "related": [
-        {
-          "name": "Embalse Tous",
-          "distance_km": 23.2
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 23.2
-        },
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 23.9
-        }
-      ]
-    },
-    {
-      "code": "1432",
-      "name": "Tavernes de Valldigna",
-      "coordinates": [
-        -0.2380292,
-        39.0952608
-      ],
-      "related": [
-        {
-          "name": "Rótova, río Vernissa",
-          "distance_km": 17.8
-        },
-        {
-          "name": "Assut d'En Carròs",
-          "distance_km": 21.5
-        },
-        {
-          "name": "Manuel",
-          "distance_km": 22.9
-        }
-      ]
-    },
-    {
-      "code": "1441",
-      "name": "Algimia de Alfara",
-      "coordinates": [
-        -0.360124,
-        39.7516784
-      ],
-      "related": [
-        {
-          "name": "Embalse Algar",
-          "distance_km": 4.3
-        },
-        {
-          "name": "Carraixet-Bétera",
-          "distance_km": 18.7
+          "distance_km": 12.5
         },
         {
           "name": "Embalse Onda",
-          "distance_km": 20.7
-        }
-      ]
-    },
-    {
-      "code": "987",
-      "name": "Planes",
-      "coordinates": [
-        -0.3529076,
-        38.7847604
-      ],
-      "related": [
-        {
-          "name": "Embalse de Beniarrés",
-          "distance_km": 3.2
+          "distance_km": 17.9
         },
         {
-          "name": "Adsubia-Rambla Gallinera",
-          "distance_km": 14.5
+          "name": "Santa Quiteria",
+          "distance_km": 20.9
+        }
+      ]
+    },
+    {
+      "code": "244",
+      "name": "Salvacañete",
+      "coordinates": [
+        -1.503606,
+        40.1030603
+      ],
+      "related": [
+        {
+          "name": "Los Santos",
+          "distance_km": 18.3
         },
         {
-          "name": "Montaverner",
-          "distance_km": 17.2
-        }
-      ]
-    },
-    {
-      "code": "1439",
-      "name": "Requena Cerrito",
-      "coordinates": [
-        -1.2323883,
-        39.5046673
-      ],
-      "related": [
-        {
-          "name": "Embalse Contreras",
-          "distance_km": 23.6
-        },
-        {
-          "name": "Embalse Contreras",
-          "distance_km": 23.6
-        }
-      ]
-    },
-    {
-      "code": "1104",
-      "name": "El Picazo",
-      "coordinates": [
-        -2.0915716,
-        39.4547824
-      ],
-      "related": [
-        {
-          "name": "Embalse Alarcón",
-          "distance_km": 12.3
-        },
-        {
-          "name": "Embalse Alarcón",
-          "distance_km": 12.3
-        }
-      ]
-    },
-    {
-      "code": "415",
-      "name": "Alcalá del Júcar",
-      "coordinates": [
-        -1.4355539,
-        39.1986125
-      ],
-      "related": [
-        {
-          "name": "Alcalá del Júcar",
-          "distance_km": 0.9
-        }
-      ]
-    },
-    {
-      "code": "1000",
-      "name": "Tarazona de la Mancha",
-      "coordinates": [
-        -1.9258615,
-        39.2363348
-      ],
-      "related": [
-        {
-          "name": "Los Frailes",
-          "distance_km": 18.8
-        }
-      ]
-    },
-    {
-      "code": "439",
-      "name": "Cedrillas",
-      "coordinates": [
-        -0.8494386,
-        40.4305622
-      ],
-      "related": [
-        {
-          "name": "Villalba Alta",
-          "distance_km": 23.1
-        },
-        {
-          "name": "Teruel",
-          "distance_km": 24.1
-        }
-      ]
-    },
-    {
-      "code": "996",
-      "name": "La Gineta",
-      "coordinates": [
-        -2.0142696,
-        39.0997636
-      ],
-      "related": [
-        {
-          "name": "Los Frailes",
-          "distance_km": 23.2
-        },
-        {
-          "name": "E.A 138 Balazote",
-          "distance_km": 23.7
-        }
-      ]
-    },
-    {
-      "code": "1444",
-      "name": "Picassent",
-      "coordinates": [
-        -0.4976324,
-        39.3624843
-      ],
-      "related": [
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 14.4
+          "name": "Torrealta",
+          "distance_km": 20.9
         }
       ]
     },
@@ -307,308 +105,6 @@
       ]
     },
     {
-      "code": "997",
-      "name": "Motilleja",
-      "coordinates": [
-        -1.7697811,
-        39.1647501
-      ],
-      "related": [
-        {
-          "name": "Los Frailes",
-          "distance_km": 3.5
-        }
-      ]
-    },
-    {
-      "code": "420",
-      "name": "Bicorp",
-      "coordinates": [
-        -0.7900008,
-        39.1336165
-      ],
-      "related": [
-        {
-          "name": "Embalse de Escalona",
-          "distance_km": 7.9
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 12.2
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 12.2
-        }
-      ]
-    },
-    {
-      "code": "1452",
-      "name": "Bétera",
-      "coordinates": [
-        -0.4677865,
-        39.5985024
-      ],
-      "related": [
-        {
-          "name": "Carraixet-Bétera",
-          "distance_km": 1.2
-        },
-        {
-          "name": "Vilamarxant",
-          "distance_km": 15
-        },
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 16.9
-        }
-      ]
-    },
-    {
-      "code": "1448",
-      "name": "Requena - Campo Arcís 2",
-      "coordinates": [
-        -1.1648442,
-        39.4345699
-      ],
-      "related": [
-        {
-          "name": "Cofrentes",
-          "distance_km": 20
-        }
-      ]
-    },
-    {
-      "code": "418",
-      "name": "Zarra",
-      "coordinates": [
-        -1.1011061,
-        39.0827887
-      ],
-      "related": [
-        {
-          "name": "Cofrentes",
-          "distance_km": 20
-        }
-      ]
-    },
-    {
-      "code": "1450",
-      "name": "Gandia Marxuquera",
-      "coordinates": [
-        -0.2506841,
-        38.9642969
-      ],
-      "related": [
-        {
-          "name": "Rótova, río Vernissa",
-          "distance_km": 3.2
-        },
-        {
-          "name": "Assut d'En Carròs",
-          "distance_km": 7.8
-        },
-        {
-          "name": "Adsubia-Rambla Gallinera",
-          "distance_km": 15.3
-        }
-      ]
-    },
-    {
-      "code": "1435",
-      "name": "Moncada Ivia",
-      "coordinates": [
-        -0.3989602,
-        39.5877292
-      ],
-      "related": [
-        {
-          "name": "Carraixet-Bétera",
-          "distance_km": 6.8
-        },
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 20.1
-        },
-        {
-          "name": "Vilamarxant",
-          "distance_km": 20.9
-        }
-      ]
-    },
-    {
-      "code": "1431",
-      "name": "Cheste",
-      "coordinates": [
-        -0.7444395,
-        39.5188889
-      ],
-      "related": [
-        {
-          "name": "Vilamarxant",
-          "distance_km": 12
-        },
-        {
-          "name": "Rambla Castellana",
-          "distance_km": 14
-        },
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 14.8
-        }
-      ]
-    },
-    {
-      "code": "1098",
-      "name": "Segorbe",
-      "coordinates": [
-        -0.4830876,
-        39.8172947
-      ],
-      "related": [
-        {
-          "name": "Embalse Regajo",
-          "distance_km": 8.8
-        },
-        {
-          "name": "Embalse Regajo",
-          "distance_km": 8.8
-        },
-        {
-          "name": "Embalse Algar",
-          "distance_km": 9.7
-        }
-      ]
-    },
-    {
-      "code": "432",
-      "name": "Chelva",
-      "coordinates": [
-        -0.9930609,
-        39.7533399
-      ],
-      "related": [
-        {
-          "name": "Embalse Benagéber",
-          "distance_km": 9.6
-        },
-        {
-          "name": "Embalse Loriguilla",
-          "distance_km": 12.1
-        },
-        {
-          "name": "Embalse Loriguilla",
-          "distance_km": 12.1
-        }
-      ]
-    },
-    {
-      "code": "425",
-      "name": "Utiel",
-      "coordinates": [
-        -1.2447222,
-        39.5755624
-      ],
-      "related": [
-        {
-          "name": "Embalse Benagéber",
-          "distance_km": 20.9
-        },
-        {
-          "name": "Embalse Contreras",
-          "distance_km": 22.4
-        },
-        {
-          "name": "Embalse Contreras",
-          "distance_km": 22.4
-        }
-      ]
-    },
-    {
-      "code": "1428",
-      "name": "Pedralba",
-      "coordinates": [
-        -0.7175861,
-        39.5670139
-      ],
-      "related": [
-        {
-          "name": "Vilamarxant",
-          "distance_km": 7.1
-        },
-        {
-          "name": "Rambla Castellana",
-          "distance_km": 8.2
-        },
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 15.5
-        }
-      ]
-    },
-    {
-      "code": "1099",
-      "name": "Vila-Real Eea",
-      "coordinates": [
-        -0.1372589,
-        39.944923
-      ],
-      "related": [
-        {
-          "name": "Santa Quiteria",
-          "distance_km": 3.6
-        },
-        {
-          "name": "Embalse María Cristina",
-          "distance_km": 9.5
-        },
-        {
-          "name": "Salto del Colmenar",
-          "distance_km": 9.9
-        }
-      ]
-    },
-    {
-      "code": "1437",
-      "name": "Carlet Ce Coop",
-      "coordinates": [
-        -0.5459462,
-        39.2264201
-      ],
-      "related": [
-        {
-          "name": "Embalse Tous",
-          "distance_km": 13.9
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 13.9
-        },
-        {
-          "name": "Antella",
-          "distance_km": 16.8
-        }
-      ]
-    },
-    {
-      "code": "1548",
-      "name": "Valencia - Jardines del Reál",
-      "coordinates": [
-        -0.366389,
-        39.480556
-      ],
-      "related": [
-        {
-          "name": "Carraixet-Bétera",
-          "distance_km": 16.9
-        },
-        {
-          "name": "Rambla del Poyo",
-          "distance_km": 18.5
-        }
-      ]
-    },
-    {
       "code": "411",
       "name": "Alcoy",
       "coordinates": [
@@ -631,50 +127,6 @@
       ]
     },
     {
-      "code": "433",
-      "name": "Llíria",
-      "coordinates": [
-        -0.653892,
-        39.6638977
-      ],
-      "related": [
-        {
-          "name": "Rambla Castellana",
-          "distance_km": 4.1
-        },
-        {
-          "name": "Vilamarxant",
-          "distance_km": 7.9
-        },
-        {
-          "name": "Carraixet-Bétera",
-          "distance_km": 16.6
-        }
-      ]
-    },
-    {
-      "code": "1100",
-      "name": "Onda",
-      "coordinates": [
-        -0.1916556,
-        39.9677926
-      ],
-      "related": [
-        {
-          "name": "Salto del Colmenar",
-          "distance_km": 4.8
-        },
-        {
-          "name": "Embalse de Sitjar",
-          "distance_km": 5.9
-        },
-        {
-          "name": "Embalse María Cristina",
-          "distance_km": 7.2
-        }
-      ]
-    },
-    {
       "code": "1429",
       "name": "Llíria",
       "coordinates": [
@@ -688,303 +140,77 @@
         },
         {
           "name": "Vilamarxant",
-          "distance_km": 11
+          "distance_km": 11.0
         },
         {
           "name": "Carraixet-Bétera",
-          "distance_km": 16
+          "distance_km": 16.0
         }
       ]
     },
     {
-      "code": "1442",
-      "name": "Algemesí",
+      "code": "1430",
+      "name": "Benifaió",
       "coordinates": [
-        -0.4353656,
-        39.2164417
+        -0.4618662,
+        39.2806274
       ],
       "related": [
         {
-          "name": "Manuel",
-          "distance_km": 20.1
-        },
-        {
-          "name": "Antella",
-          "distance_km": 20.5
+          "name": "Embalse Tous",
+          "distance_km": 23.2
         },
         {
           "name": "Embalse Tous",
-          "distance_km": 20.7
+          "distance_km": 23.2
+        },
+        {
+          "name": "Rambla del Poyo",
+          "distance_km": 23.9
         }
       ]
     },
     {
-      "code": "1094",
-      "name": "Castellón de la Plana - Doñana",
+      "code": "1431",
+      "name": "Cheste",
       "coordinates": [
-        -0.1191495,
-        39.9893422
+        -0.7444395,
+        39.5188889
       ],
       "related": [
         {
-          "name": "Santa Quiteria",
-          "distance_km": 4.5
-        },
-        {
-          "name": "Embalse María Cristina",
-          "distance_km": 5.7
-        },
-        {
-          "name": "Salto del Colmenar",
-          "distance_km": 9.6
-        }
-      ]
-    },
-    {
-      "code": "1449",
-      "name": "Villalonga",
-      "coordinates": [
-        -0.2042579,
-        38.8921106
-      ],
-      "related": [
-        {
-          "name": "Assut d'En Carròs",
-          "distance_km": 1.3
-        },
-        {
-          "name": "Rótova, río Vernissa",
-          "distance_km": 6.1
-        },
-        {
-          "name": "Adsubia-Rambla Gallinera",
-          "distance_km": 6.6
-        }
-      ]
-    },
-    {
-      "code": "414",
-      "name": "Albacete",
-      "coordinates": [
-        -1.8622202,
-        39.0055575
-      ],
-      "related": [
-        {
-          "name": "Los Frailes",
-          "distance_km": 17.6
-        },
-        {
-          "name": "E.A 138 Balazote",
-          "distance_km": 24.9
-        }
-      ]
-    },
-    {
-      "code": "684",
-      "name": "Chinchilla",
-      "coordinates": [
-        -1.6601166,
-        38.93574
-      ],
-      "related": [
-        {
-          "name": "Los Frailes",
-          "distance_km": 23.7
-        }
-      ]
-    },
-    {
-      "code": "1445",
-      "name": "Montesa",
-      "coordinates": [
-        -0.6383798,
-        38.9545021
-      ],
-      "related": [
-        {
-          "name": "Estubeny",
-          "distance_km": 7.3
-        },
-        {
-          "name": "Embalse de Bellús",
-          "distance_km": 14
-        },
-        {
-          "name": "Montaverner",
-          "distance_km": 14.2
-        }
-      ]
-    },
-    {
-      "code": "1453",
-      "name": "Chulilla",
-      "coordinates": [
-        -0.8322414,
-        39.6767797
-      ],
-      "related": [
-        {
-          "name": "Embalse Loriguilla",
-          "distance_km": 7.1
-        },
-        {
-          "name": "Embalse Loriguilla",
-          "distance_km": 7.1
+          "name": "Vilamarxant",
+          "distance_km": 12.0
         },
         {
           "name": "Rambla Castellana",
-          "distance_km": 15.4
-        }
-      ]
-    },
-    {
-      "code": "1344",
-      "name": "Teruel",
-      "coordinates": [
-        -1.1660382,
-        40.347215
-      ],
-      "related": [
-        {
-          "name": "Embalse Arquillo de San Blas",
-          "distance_km": 3.7
+          "distance_km": 14.0
         },
-        {
-          "name": "Teruel",
-          "distance_km": 4.7
-        },
-        {
-          "name": "Gea de Albarracín",
-          "distance_km": 11.8
-        }
-      ]
-    },
-    {
-      "code": "410",
-      "name": "Miramar",
-      "coordinates": [
-        -0.1377779,
-        38.950292
-      ],
-      "related": [
-        {
-          "name": "Assut d'En Carròs",
-          "distance_km": 7.9
-        },
-        {
-          "name": "Rótova, río Vernissa",
-          "distance_km": 9.6
-        },
-        {
-          "name": "Adsubia-Rambla Gallinera",
-          "distance_km": 14
-        }
-      ]
-    },
-    {
-      "code": "434",
-      "name": "Valencia Aeropuerto",
-      "coordinates": [
-        -0.4747235,
-        39.4850159
-      ],
-      "related": [
         {
           "name": "Rambla del Poyo",
-          "distance_km": 9.3
-        },
-        {
-          "name": "Carraixet-Bétera",
-          "distance_km": 13.7
-        },
-        {
-          "name": "Vilamarxant",
-          "distance_km": 18.8
+          "distance_km": 14.8
         }
       ]
     },
     {
-      "code": "1438",
-      "name": "Llutxent Eea",
+      "code": "1432",
+      "name": "Tavernes de Valldigna",
       "coordinates": [
-        -0.3600825,
-        38.9385081
+        -0.2380292,
+        39.0952608
       ],
       "related": [
         {
           "name": "Rótova, río Vernissa",
-          "distance_km": 9.8
+          "distance_km": 17.8
         },
         {
-          "name": "Embalse de Bellús",
-          "distance_km": 10.1
-        },
-        {
-          "name": "Montaverner",
-          "distance_km": 12.9
-        }
-      ]
-    },
-    {
-      "code": "1446",
-      "name": "Xàtiva",
-      "coordinates": [
-        -0.5497109,
-        38.9988027
-      ],
-      "related": [
-        {
-          "name": "Estubeny",
-          "distance_km": 6.4
+          "name": "Assut d'En Carròs",
+          "distance_km": 21.5
         },
         {
           "name": "Manuel",
-          "distance_km": 6.7
-        },
-        {
-          "name": "Embalse de Bellús",
-          "distance_km": 9.1
-        }
-      ]
-    },
-    {
-      "code": "427",
-      "name": "Polinyà de Xúquer",
-      "coordinates": [
-        -0.3719468,
-        39.1847387
-      ],
-      "related": [
-        {
-          "name": "Manuel",
-          "distance_km": 19.1
-        },
-        {
-          "name": "Antella",
-          "distance_km": 22.6
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 24.6
-        }
-      ]
-    },
-    {
-      "code": "993",
-      "name": "Albacete - Melegriz",
-      "coordinates": [
-        -1.9017775,
-        38.9493562
-      ],
-      "related": [
-        {
-          "name": "E.A 138 Balazote",
-          "distance_km": 19.4
-        },
-        {
-          "name": "Los Frailes",
-          "distance_km": 24.7
+          "distance_km": 22.9
         }
       ]
     },
@@ -1011,196 +237,6 @@
       ]
     },
     {
-      "code": "445",
-      "name": "Castellón - Almassora",
-      "coordinates": [
-        -0.0719453,
-        39.9572346
-      ],
-      "related": [
-        {
-          "name": "Santa Quiteria",
-          "distance_km": 2.1
-        },
-        {
-          "name": "Embalse María Cristina",
-          "distance_km": 11.1
-        },
-        {
-          "name": "Salto del Colmenar",
-          "distance_km": 14.3
-        }
-      ]
-    },
-    {
-      "code": "423",
-      "name": "Xàtiva",
-      "coordinates": [
-        -0.5236091,
-        39.0016749
-      ],
-      "related": [
-        {
-          "name": "Manuel",
-          "distance_km": 5.1
-        },
-        {
-          "name": "Embalse de Bellús",
-          "distance_km": 8
-        },
-        {
-          "name": "Estubeny",
-          "distance_km": 8.4
-        }
-      ]
-    },
-    {
-      "code": "1456",
-      "name": "Polinyà de Xúquer",
-      "coordinates": [
-        -0.3943861,
-        39.1955765
-      ],
-      "related": [
-        {
-          "name": "Manuel",
-          "distance_km": 19.2
-        },
-        {
-          "name": "Antella",
-          "distance_km": 21.6
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 23.1
-        }
-      ]
-    },
-    {
-      "code": "429",
-      "name": "Teruel",
-      "coordinates": [
-        -1.1241714,
-        40.3505611
-      ],
-      "related": [
-        {
-          "name": "Teruel",
-          "distance_km": 1.3
-        },
-        {
-          "name": "Embalse Arquillo de San Blas",
-          "distance_km": 6.9
-        },
-        {
-          "name": "Gea de Albarracín",
-          "distance_km": 14.9
-        }
-      ]
-    },
-    {
-      "code": "1451",
-      "name": "Bolbaite",
-      "coordinates": [
-        -0.6901658,
-        39.0691527
-      ],
-      "related": [
-        {
-          "name": "Embalse de Escalona",
-          "distance_km": 6.6
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 7.6
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 7.6
-        }
-      ]
-    },
-    {
-      "code": "424",
-      "name": "Carcaixent",
-      "coordinates": [
-        -0.4458282,
-        39.1133444
-      ],
-      "related": [
-        {
-          "name": "Manuel",
-          "distance_km": 9
-        },
-        {
-          "name": "Antella",
-          "distance_km": 13.5
-        },
-        {
-          "name": "Embalse Tous",
-          "distance_km": 17.6
-        }
-      ]
-    },
-    {
-      "code": "1455",
-      "name": "Bélgida",
-      "coordinates": [
-        -0.4541211,
-        38.8795403
-      ],
-      "related": [
-        {
-          "name": "Montaverner",
-          "distance_km": 3.9
-        },
-        {
-          "name": "Embalse de Bellús",
-          "distance_km": 7
-        },
-        {
-          "name": "Embalse de Beniarrés",
-          "distance_km": 11.3
-        }
-      ]
-    },
-    {
-      "code": "1096",
-      "name": "Ribera de Cabanes - Marina d'Or",
-      "coordinates": [
-        0.1464314,
-        40.1339345
-      ],
-      "related": [
-        {
-          "name": "Vall d'Alba",
-          "distance_km": 20.5
-        }
-      ]
-    },
-    {
-      "code": "443",
-      "name": "Atzeneta del Maestrat",
-      "coordinates": [
-        -0.1697263,
-        40.2272408
-      ],
-      "related": [
-        {
-          "name": "Vall d'Alba",
-          "distance_km": 8.3
-        },
-        {
-          "name": "Embalse Alcora",
-          "distance_km": 14.9
-        },
-        {
-          "name": "Embalse María Cristina",
-          "distance_km": 22.1
-        }
-      ]
-    },
-    {
       "code": "1434",
       "name": "Benavites",
       "coordinates": [
@@ -1219,24 +255,64 @@
       ]
     },
     {
-      "code": "1097",
-      "name": "Nules",
+      "code": "1428",
+      "name": "Pedralba",
       "coordinates": [
-        -0.1683947,
-        39.8772367
+        -0.7175861,
+        39.5670139
       ],
       "related": [
         {
-          "name": "Santa Quiteria",
-          "distance_km": 10.5
+          "name": "Vilamarxant",
+          "distance_km": 7.1
         },
         {
-          "name": "Salto del Colmenar",
-          "distance_km": 14.5
+          "name": "Rambla Castellana",
+          "distance_km": 8.2
         },
         {
-          "name": "Embalse Onda",
-          "distance_km": 15.4
+          "name": "Rambla del Poyo",
+          "distance_km": 15.5
+        }
+      ]
+    },
+    {
+      "code": "1344",
+      "name": "Teruel",
+      "coordinates": [
+        -1.1660382,
+        40.347215
+      ],
+      "related": [
+        {
+          "name": "Embalse Arquillo de San Blas",
+          "distance_km": 3.7
+        },
+        {
+          "name": "Teruel",
+          "distance_km": 4.7
+        },
+        {
+          "name": "Gea de Albarracín",
+          "distance_km": 11.8
+        }
+      ]
+    },
+    {
+      "code": "1109",
+      "name": "Mariana - Cantera",
+      "coordinates": [
+        -2.1414819,
+        40.1525297
+      ],
+      "related": [
+        {
+          "name": "Cuenca",
+          "distance_km": 8.6
+        },
+        {
+          "name": "Embalse La Toba",
+          "distance_km": 19.7
         }
       ]
     },
@@ -1263,6 +339,162 @@
       ]
     },
     {
+      "code": "1094",
+      "name": "Castellón de la Plana - Doñana",
+      "coordinates": [
+        -0.1191495,
+        39.9893422
+      ],
+      "related": [
+        {
+          "name": "Santa Quiteria",
+          "distance_km": 4.5
+        },
+        {
+          "name": "Embalse María Cristina",
+          "distance_km": 5.7
+        },
+        {
+          "name": "Salto del Colmenar",
+          "distance_km": 9.6
+        }
+      ]
+    },
+    {
+      "code": "1096",
+      "name": "Ribera de Cabanes - Marina d'Or",
+      "coordinates": [
+        0.1464314,
+        40.1339345
+      ],
+      "related": [
+        {
+          "name": "Vall d'Alba",
+          "distance_km": 20.5
+        }
+      ]
+    },
+    {
+      "code": "1097",
+      "name": "Nules",
+      "coordinates": [
+        -0.1683947,
+        39.8772367
+      ],
+      "related": [
+        {
+          "name": "Santa Quiteria",
+          "distance_km": 10.5
+        },
+        {
+          "name": "Salto del Colmenar",
+          "distance_km": 14.5
+        },
+        {
+          "name": "Embalse Onda",
+          "distance_km": 15.4
+        }
+      ]
+    },
+    {
+      "code": "1098",
+      "name": "Segorbe",
+      "coordinates": [
+        -0.4830876,
+        39.8172947
+      ],
+      "related": [
+        {
+          "name": "Embalse Regajo",
+          "distance_km": 8.8
+        },
+        {
+          "name": "Embalse Regajo",
+          "distance_km": 8.8
+        },
+        {
+          "name": "Embalse Algar",
+          "distance_km": 9.7
+        }
+      ]
+    },
+    {
+      "code": "1099",
+      "name": "Vila-Real Eea",
+      "coordinates": [
+        -0.1372589,
+        39.944923
+      ],
+      "related": [
+        {
+          "name": "Santa Quiteria",
+          "distance_km": 3.6
+        },
+        {
+          "name": "Embalse María Cristina",
+          "distance_km": 9.5
+        },
+        {
+          "name": "Salto del Colmenar",
+          "distance_km": 9.9
+        }
+      ]
+    },
+    {
+      "code": "1100",
+      "name": "Onda",
+      "coordinates": [
+        -0.1916556,
+        39.9677926
+      ],
+      "related": [
+        {
+          "name": "Salto del Colmenar",
+          "distance_km": 4.8
+        },
+        {
+          "name": "Embalse de Sitjar",
+          "distance_km": 5.9
+        },
+        {
+          "name": "Embalse María Cristina",
+          "distance_km": 7.2
+        }
+      ]
+    },
+    {
+      "code": "1104",
+      "name": "El Picazo",
+      "coordinates": [
+        -2.0915716,
+        39.4547824
+      ],
+      "related": [
+        {
+          "name": "Embalse Alarcón",
+          "distance_km": 12.3
+        },
+        {
+          "name": "Embalse Alarcón",
+          "distance_km": 12.3
+        }
+      ]
+    },
+    {
+      "code": "1000",
+      "name": "Tarazona de la Mancha",
+      "coordinates": [
+        -1.9258615,
+        39.2363348
+      ],
+      "related": [
+        {
+          "name": "Los Frailes",
+          "distance_km": 18.8
+        }
+      ]
+    },
+    {
       "code": "1436",
       "name": "Carcaixent Eea",
       "coordinates": [
@@ -1272,7 +504,7 @@
       "related": [
         {
           "name": "Manuel",
-          "distance_km": 9
+          "distance_km": 9.0
         },
         {
           "name": "Antella",
@@ -1285,24 +517,46 @@
       ]
     },
     {
-      "code": "986",
-      "name": "Altea - Miramar",
+      "code": "1452",
+      "name": "Bétera",
       "coordinates": [
-        -0.0795078,
-        38.6036434
+        -0.4677865,
+        39.5985024
       ],
       "related": [
         {
-          "name": "Altea-Azud de Manden",
-          "distance_km": 2.5
+          "name": "Carraixet-Bétera",
+          "distance_km": 1.2
         },
         {
-          "name": "Embalse de Guadalest",
-          "distance_km": 12.9
+          "name": "Vilamarxant",
+          "distance_km": 15.0
         },
         {
-          "name": "Embalse de Amadorio",
-          "distance_km": 17.9
+          "name": "Rambla del Poyo",
+          "distance_km": 16.9
+        }
+      ]
+    },
+    {
+      "code": "1453",
+      "name": "Chulilla",
+      "coordinates": [
+        -0.8322414,
+        39.6767797
+      ],
+      "related": [
+        {
+          "name": "Embalse Loriguilla",
+          "distance_km": 7.1
+        },
+        {
+          "name": "Embalse Loriguilla",
+          "distance_km": 7.1
+        },
+        {
+          "name": "Rambla Castellana",
+          "distance_km": 15.4
         }
       ]
     },
@@ -1329,24 +583,86 @@
       ]
     },
     {
-      "code": "407",
-      "name": "Benidorm",
+      "code": "1455",
+      "name": "Bélgida",
       "coordinates": [
-        -0.1333334,
-        38.5516844
+        -0.4541211,
+        38.8795403
       ],
       "related": [
         {
-          "name": "Altea-Azud de Manden",
-          "distance_km": 9.7
+          "name": "Montaverner",
+          "distance_km": 3.9
         },
         {
-          "name": "Embalse de Amadorio",
-          "distance_km": 11.6
+          "name": "Embalse de Bellús",
+          "distance_km": 7.0
         },
         {
-          "name": "Embalse de Guadalest",
-          "distance_km": 15.1
+          "name": "Embalse de Beniarrés",
+          "distance_km": 11.3
+        }
+      ]
+    },
+    {
+      "code": "1456",
+      "name": "Polinyà de Xúquer",
+      "coordinates": [
+        -0.3943861,
+        39.1955765
+      ],
+      "related": [
+        {
+          "name": "Manuel",
+          "distance_km": 19.2
+        },
+        {
+          "name": "Antella",
+          "distance_km": 21.6
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 23.1
+        }
+      ]
+    },
+    {
+      "code": "1548",
+      "name": "Valencia - Jardines del Reál",
+      "coordinates": [
+        -0.366389,
+        39.480556
+      ],
+      "related": [
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 16.9
+        },
+        {
+          "name": "Rambla del Poyo",
+          "distance_km": 18.5
+        }
+      ]
+    },
+    {
+      "code": "1549",
+      "name": "Bejís",
+      "coordinates": [
+        -0.703056,
+        39.911389
+      ],
+      "related": [
+        {
+          "name": "Embalse Regajo",
+          "distance_km": 15.4
+        },
+        {
+          "name": "Embalse Regajo",
+          "distance_km": 15.4
+        },
+        {
+          "name": "Embalse Arenós",
+          "distance_km": 23.1
         }
       ]
     },
@@ -1373,6 +689,546 @@
       ]
     },
     {
+      "code": "1451",
+      "name": "Bolbaite",
+      "coordinates": [
+        -0.6901658,
+        39.0691527
+      ],
+      "related": [
+        {
+          "name": "Embalse de Escalona",
+          "distance_km": 6.6
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 7.6
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 7.6
+        }
+      ]
+    },
+    {
+      "code": "1450",
+      "name": "Gandia Marxuquera",
+      "coordinates": [
+        -0.2506841,
+        38.9642969
+      ],
+      "related": [
+        {
+          "name": "Rótova, río Vernissa",
+          "distance_km": 3.2
+        },
+        {
+          "name": "Assut d'En Carròs",
+          "distance_km": 7.8
+        },
+        {
+          "name": "Adsubia-Rambla Gallinera",
+          "distance_km": 15.3
+        }
+      ]
+    },
+    {
+      "code": "1449",
+      "name": "Villalonga",
+      "coordinates": [
+        -0.2042579,
+        38.8921106
+      ],
+      "related": [
+        {
+          "name": "Assut d'En Carròs",
+          "distance_km": 1.3
+        },
+        {
+          "name": "Rótova, río Vernissa",
+          "distance_km": 6.1
+        },
+        {
+          "name": "Adsubia-Rambla Gallinera",
+          "distance_km": 6.6
+        }
+      ]
+    },
+    {
+      "code": "1437",
+      "name": "Carlet Ce Coop",
+      "coordinates": [
+        -0.5459462,
+        39.2264201
+      ],
+      "related": [
+        {
+          "name": "Embalse Tous",
+          "distance_km": 13.9
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 13.9
+        },
+        {
+          "name": "Antella",
+          "distance_km": 16.8
+        }
+      ]
+    },
+    {
+      "code": "1438",
+      "name": "Llutxent Eea",
+      "coordinates": [
+        -0.3600825,
+        38.9385081
+      ],
+      "related": [
+        {
+          "name": "Rótova, río Vernissa",
+          "distance_km": 9.8
+        },
+        {
+          "name": "Embalse de Bellús",
+          "distance_km": 10.1
+        },
+        {
+          "name": "Montaverner",
+          "distance_km": 12.9
+        }
+      ]
+    },
+    {
+      "code": "1441",
+      "name": "Algimia de Alfara",
+      "coordinates": [
+        -0.360124,
+        39.7516784
+      ],
+      "related": [
+        {
+          "name": "Embalse Algar",
+          "distance_km": 4.3
+        },
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 18.7
+        },
+        {
+          "name": "Embalse Onda",
+          "distance_km": 20.7
+        }
+      ]
+    },
+    {
+      "code": "1442",
+      "name": "Algemesí",
+      "coordinates": [
+        -0.4353656,
+        39.2164417
+      ],
+      "related": [
+        {
+          "name": "Manuel",
+          "distance_km": 20.1
+        },
+        {
+          "name": "Antella",
+          "distance_km": 20.5
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 20.7
+        }
+      ]
+    },
+    {
+      "code": "1444",
+      "name": "Picassent",
+      "coordinates": [
+        -0.4976324,
+        39.3624843
+      ],
+      "related": [
+        {
+          "name": "Rambla del Poyo",
+          "distance_km": 14.4
+        }
+      ]
+    },
+    {
+      "code": "1445",
+      "name": "Montesa",
+      "coordinates": [
+        -0.6383798,
+        38.9545021
+      ],
+      "related": [
+        {
+          "name": "Estubeny",
+          "distance_km": 7.3
+        },
+        {
+          "name": "Embalse de Bellús",
+          "distance_km": 14.0
+        },
+        {
+          "name": "Montaverner",
+          "distance_km": 14.2
+        }
+      ]
+    },
+    {
+      "code": "1446",
+      "name": "Xàtiva",
+      "coordinates": [
+        -0.5497109,
+        38.9988027
+      ],
+      "related": [
+        {
+          "name": "Estubeny",
+          "distance_km": 6.4
+        },
+        {
+          "name": "Manuel",
+          "distance_km": 6.7
+        },
+        {
+          "name": "Embalse de Bellús",
+          "distance_km": 9.1
+        }
+      ]
+    },
+    {
+      "code": "1447",
+      "name": "Sagunt",
+      "coordinates": [
+        -0.2937742,
+        39.6481777
+      ],
+      "related": [
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 16.1
+        },
+        {
+          "name": "Embalse Algar",
+          "distance_km": 17.1
+        }
+      ]
+    },
+    {
+      "code": "1448",
+      "name": "Requena - Campo Arcís 2",
+      "coordinates": [
+        -1.1648442,
+        39.4345699
+      ],
+      "related": [
+        {
+          "name": "Cofrentes",
+          "distance_km": 20.0
+        }
+      ]
+    },
+    {
+      "code": "1435",
+      "name": "Moncada Ivia",
+      "coordinates": [
+        -0.3989602,
+        39.5877292
+      ],
+      "related": [
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 6.8
+        },
+        {
+          "name": "Rambla del Poyo",
+          "distance_km": 20.1
+        },
+        {
+          "name": "Vilamarxant",
+          "distance_km": 20.9
+        }
+      ]
+    },
+    {
+      "code": "424",
+      "name": "Carcaixent",
+      "coordinates": [
+        -0.4458282,
+        39.1133444
+      ],
+      "related": [
+        {
+          "name": "Manuel",
+          "distance_km": 9.0
+        },
+        {
+          "name": "Antella",
+          "distance_km": 13.5
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 17.6
+        }
+      ]
+    },
+    {
+      "code": "425",
+      "name": "Utiel",
+      "coordinates": [
+        -1.2447222,
+        39.5755624
+      ],
+      "related": [
+        {
+          "name": "Embalse Benagéber",
+          "distance_km": 20.9
+        },
+        {
+          "name": "Embalse Contreras",
+          "distance_km": 22.4
+        },
+        {
+          "name": "Embalse Contreras",
+          "distance_km": 22.4
+        }
+      ]
+    },
+    {
+      "code": "427",
+      "name": "Polinyà de Xúquer",
+      "coordinates": [
+        -0.3719468,
+        39.1847387
+      ],
+      "related": [
+        {
+          "name": "Manuel",
+          "distance_km": 19.1
+        },
+        {
+          "name": "Antella",
+          "distance_km": 22.6
+        },
+        {
+          "name": "Embalse Tous",
+          "distance_km": 24.6
+        }
+      ]
+    },
+    {
+      "code": "429",
+      "name": "Teruel",
+      "coordinates": [
+        -1.1241714,
+        40.3505611
+      ],
+      "related": [
+        {
+          "name": "Teruel",
+          "distance_km": 1.3
+        },
+        {
+          "name": "Embalse Arquillo de San Blas",
+          "distance_km": 6.9
+        },
+        {
+          "name": "Gea de Albarracín",
+          "distance_km": 14.9
+        }
+      ]
+    },
+    {
+      "code": "431",
+      "name": "Ademuz",
+      "coordinates": [
+        -1.283608,
+        40.0605581
+      ],
+      "related": [
+        {
+          "name": "Los Santos",
+          "distance_km": 5.3
+        },
+        {
+          "name": "Torrealta",
+          "distance_km": 6.5
+        }
+      ]
+    },
+    {
+      "code": "432",
+      "name": "Chelva",
+      "coordinates": [
+        -0.9930609,
+        39.7533399
+      ],
+      "related": [
+        {
+          "name": "Embalse Benagéber",
+          "distance_km": 9.6
+        },
+        {
+          "name": "Embalse Loriguilla",
+          "distance_km": 12.1
+        },
+        {
+          "name": "Embalse Loriguilla",
+          "distance_km": 12.1
+        }
+      ]
+    },
+    {
+      "code": "433",
+      "name": "Llíria",
+      "coordinates": [
+        -0.653892,
+        39.6638977
+      ],
+      "related": [
+        {
+          "name": "Rambla Castellana",
+          "distance_km": 4.1
+        },
+        {
+          "name": "Vilamarxant",
+          "distance_km": 7.9
+        },
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 16.6
+        }
+      ]
+    },
+    {
+      "code": "434",
+      "name": "Valencia Aeropuerto",
+      "coordinates": [
+        -0.4747235,
+        39.4850159
+      ],
+      "related": [
+        {
+          "name": "Rambla del Poyo",
+          "distance_km": 9.3
+        },
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 13.7
+        },
+        {
+          "name": "Vilamarxant",
+          "distance_km": 18.8
+        }
+      ]
+    },
+    {
+      "code": "437",
+      "name": "Segorbe",
+      "coordinates": [
+        -0.4852815,
+        39.7955687
+      ],
+      "related": [
+        {
+          "name": "Embalse Algar",
+          "distance_km": 9.3
+        },
+        {
+          "name": "Embalse Regajo",
+          "distance_km": 11.0
+        },
+        {
+          "name": "Embalse Regajo",
+          "distance_km": 11.0
+        }
+      ]
+    },
+    {
+      "code": "423",
+      "name": "Xàtiva",
+      "coordinates": [
+        -0.5236091,
+        39.0016749
+      ],
+      "related": [
+        {
+          "name": "Manuel",
+          "distance_km": 5.1
+        },
+        {
+          "name": "Embalse de Bellús",
+          "distance_km": 8.0
+        },
+        {
+          "name": "Estubeny",
+          "distance_km": 8.4
+        }
+      ]
+    },
+    {
+      "code": "419",
+      "name": "Mira",
+      "coordinates": [
+        -1.442499,
+        39.7144471
+      ],
+      "related": [
+        {
+          "name": "E.A 141 Villora, río San Martín",
+          "distance_km": 11.8
+        },
+        {
+          "name": "E.A.139 Villora, río Cabriel",
+          "distance_km": 16.7
+        },
+        {
+          "name": "Embalse Contreras",
+          "distance_km": 19.8
+        }
+      ]
+    },
+    {
+      "code": "418",
+      "name": "Zarra",
+      "coordinates": [
+        -1.1011061,
+        39.0827887
+      ],
+      "related": [
+        {
+          "name": "Cofrentes",
+          "distance_km": 20.0
+        }
+      ]
+    },
+    {
+      "code": "407",
+      "name": "Benidorm",
+      "coordinates": [
+        -0.1333334,
+        38.5516844
+      ],
+      "related": [
+        {
+          "name": "Altea-Azud de Manden",
+          "distance_km": 9.7
+        },
+        {
+          "name": "Embalse de Amadorio",
+          "distance_km": 11.6
+        },
+        {
+          "name": "Embalse de Guadalest",
+          "distance_km": 15.1
+        }
+      ]
+    },
+    {
       "code": "409",
       "name": "Oliva",
       "coordinates": [
@@ -1382,7 +1238,7 @@
       "related": [
         {
           "name": "Assut d'En Carròs",
-          "distance_km": 10
+          "distance_km": 10.0
         },
         {
           "name": "Rótova, río Vernissa",
@@ -1391,6 +1247,220 @@
         {
           "name": "Adsubia-Rambla Gallinera",
           "distance_km": 13.8
+        }
+      ]
+    },
+    {
+      "code": "410",
+      "name": "Miramar",
+      "coordinates": [
+        -0.1377779,
+        38.950292
+      ],
+      "related": [
+        {
+          "name": "Assut d'En Carròs",
+          "distance_km": 7.9
+        },
+        {
+          "name": "Rótova, río Vernissa",
+          "distance_km": 9.6
+        },
+        {
+          "name": "Adsubia-Rambla Gallinera",
+          "distance_km": 14.0
+        }
+      ]
+    },
+    {
+      "code": "412",
+      "name": "Barx",
+      "coordinates": [
+        -0.3047239,
+        39.0169563
+      ],
+      "related": [
+        {
+          "name": "Rótova, río Vernissa",
+          "distance_km": 10.3
+        },
+        {
+          "name": "Assut d'En Carròs",
+          "distance_km": 15.2
+        },
+        {
+          "name": "Manuel",
+          "distance_km": 16.6
+        }
+      ]
+    },
+    {
+      "code": "414",
+      "name": "Albacete",
+      "coordinates": [
+        -1.8622202,
+        39.0055575
+      ],
+      "related": [
+        {
+          "name": "Los Frailes",
+          "distance_km": 17.6
+        },
+        {
+          "name": "E.A 138 Balazote",
+          "distance_km": 24.9
+        }
+      ]
+    },
+    {
+      "code": "416",
+      "name": "Jalance",
+      "coordinates": [
+        -1.0944393,
+        39.2083439
+      ],
+      "related": [
+        {
+          "name": "Cofrentes",
+          "distance_km": 6.0
+        },
+        {
+          "name": "Embalse Forata",
+          "distance_km": 24.6
+        }
+      ]
+    },
+    {
+      "code": "438",
+      "name": "Sagunto",
+      "coordinates": [
+        -0.254169,
+        39.7075136
+      ],
+      "related": [
+        {
+          "name": "Embalse Algar",
+          "distance_km": 13.8
+        },
+        {
+          "name": "Carraixet-Bétera",
+          "distance_km": 21.8
+        }
+      ]
+    },
+    {
+      "code": "439",
+      "name": "Cedrillas",
+      "coordinates": [
+        -0.8494386,
+        40.4305622
+      ],
+      "related": [
+        {
+          "name": "Villalba Alta",
+          "distance_km": 23.1
+        },
+        {
+          "name": "Teruel",
+          "distance_km": 24.1
+        }
+      ]
+    },
+    {
+      "code": "986",
+      "name": "Altea - Miramar",
+      "coordinates": [
+        -0.0795078,
+        38.6036434
+      ],
+      "related": [
+        {
+          "name": "Altea-Azud de Manden",
+          "distance_km": 2.5
+        },
+        {
+          "name": "Embalse de Guadalest",
+          "distance_km": 12.9
+        },
+        {
+          "name": "Embalse de Amadorio",
+          "distance_km": 17.9
+        }
+      ]
+    },
+    {
+      "code": "987",
+      "name": "Planes",
+      "coordinates": [
+        -0.3529076,
+        38.7847604
+      ],
+      "related": [
+        {
+          "name": "Embalse de Beniarrés",
+          "distance_km": 3.2
+        },
+        {
+          "name": "Adsubia-Rambla Gallinera",
+          "distance_km": 14.5
+        },
+        {
+          "name": "Montaverner",
+          "distance_km": 17.2
+        }
+      ]
+    },
+    {
+      "code": "993",
+      "name": "Albacete - Melegriz",
+      "coordinates": [
+        -1.9017775,
+        38.9493562
+      ],
+      "related": [
+        {
+          "name": "E.A 138 Balazote",
+          "distance_km": 19.4
+        },
+        {
+          "name": "Los Frailes",
+          "distance_km": 24.7
+        }
+      ]
+    },
+    {
+      "code": "996",
+      "name": "La Gineta",
+      "coordinates": [
+        -2.0142696,
+        39.0997636
+      ],
+      "related": [
+        {
+          "name": "Los Frailes",
+          "distance_km": 23.2
+        },
+        {
+          "name": "E.A 138 Balazote",
+          "distance_km": 23.7
+        }
+      ]
+    },
+    {
+      "code": "976",
+      "name": "Dénia Gata",
+      "coordinates": [
+        0.082579,
+        38.7927245
+      ],
+      "related": [
+        {
+          "name": "Altea-Azud de Manden",
+          "distance_km": 23.1
+        },
+        {
+          "name": "Adsubia-Rambla Gallinera",
+          "distance_km": 24.6
         }
       ]
     },
@@ -1417,60 +1487,52 @@
       ]
     },
     {
-      "code": "976",
-      "name": "Dénia Gata",
+      "code": "445",
+      "name": "Castellón - Almassora",
       "coordinates": [
-        0.082579,
-        38.7927245
+        -0.0719453,
+        39.9572346
       ],
       "related": [
         {
-          "name": "Altea-Azud de Manden",
-          "distance_km": 23.1
+          "name": "Santa Quiteria",
+          "distance_km": 2.1
         },
         {
-          "name": "Adsubia-Rambla Gallinera",
-          "distance_km": 24.6
+          "name": "Embalse María Cristina",
+          "distance_km": 11.1
+        },
+        {
+          "name": "Salto del Colmenar",
+          "distance_km": 14.3
         }
       ]
     },
     {
-      "code": "1447",
-      "name": "Sagunt",
+      "code": "446",
+      "name": "Torreblanca",
       "coordinates": [
-        -0.2937742,
-        39.6481777
+        0.1836153,
+        40.2114058
       ],
       "related": [
         {
-          "name": "Carraixet-Bétera",
-          "distance_km": 16.1
-        },
-        {
-          "name": "Embalse Algar",
-          "distance_km": 17.1
+          "name": "Vall d'Alba",
+          "distance_km": 22.4
         }
       ]
     },
     {
-      "code": "974",
-      "name": "Vila Joiosa - EDAR",
+      "code": "684",
+      "name": "Chinchilla",
       "coordinates": [
-        -0.2561866,
-        38.5279166
+        -1.6601166,
+        38.93574
       ],
       "related": [
         {
-          "name": "Embalse de Amadorio",
-          "distance_km": 1
-        },
-        {
-          "name": "Embalse de Guadalest",
-          "distance_km": 17.8
-        },
-        {
-          "name": "Altea-Azud de Manden",
-          "distance_km": 19.2
+          "name": "Los Frailes",
+          "distance_km": 23.7
         }
       ]
     },
@@ -1493,50 +1555,563 @@
       ]
     },
     {
-      "code": "446",
-      "name": "Torreblanca",
+      "code": "974",
+      "name": "Vila Joiosa - EDAR",
       "coordinates": [
-        0.1836153,
-        40.2114058
+        -0.2561866,
+        38.5279166
       ],
       "related": [
         {
-          "name": "Vall d'Alba",
-          "distance_km": 22.4
+          "name": "Embalse de Amadorio",
+          "distance_km": 1.0
+        },
+        {
+          "name": "Embalse de Guadalest",
+          "distance_km": 17.8
+        },
+        {
+          "name": "Altea-Azud de Manden",
+          "distance_km": 19.2
         }
       ]
     },
     {
-      "code": "440",
-      "name": "Montanejos",
+      "code": "997",
+      "name": "Motilleja",
       "coordinates": [
-        -0.5469412,
-        40.0877894
+        -1.7697811,
+        39.1647501
       ],
       "related": [
         {
-          "name": "Embalse Arenós",
-          "distance_km": 1
-        },
-        {
-          "name": "Embalse Arenós",
-          "distance_km": 1
-        },
-        {
-          "name": "Embalse Los Toranes",
-          "distance_km": 16.9
+          "name": "Los Frailes",
+          "distance_km": 3.5
         }
       ]
     }
   ],
   "stations": {
+    "1439": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0.1,
+        "24h": 0.2
+      }
+    },
+    "2521": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0.6
+      }
+    },
+    "1092": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0.2
+      }
+    },
     "244": {
       "measured_at_utc": null,
       "totals": {
         "1h": 0,
-        "6h": 1.6,
-        "12h": 1.6,
-        "24h": 4.8
+        "6h": 0,
+        "12h": 0,
+        "24h": 0.2
+      }
+    },
+    "428": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0.2
+      }
+    },
+    "411": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0.2
+      }
+    },
+    "1429": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1430": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1431": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1432": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1433": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1434": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1428": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1344": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1109": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1093": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1094": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1096": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1097": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1098": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1099": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1100": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1104": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1000": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1436": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1452": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1453": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1454": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1455": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1456": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1548": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1549": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1550": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1451": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1450": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1449": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1437": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1438": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1441": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1442": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1444": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1445": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1446": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1447": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1448": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "1435": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "424": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "425": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "427": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "429": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "431": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "432": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "433": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "434": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "437": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "423": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "419": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "418": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
       }
     },
     "407": {
@@ -1563,16 +2138,16 @@
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 0.8
+        "24h": 0
       }
     },
-    "411": {
+    "412": {
       "measured_at_utc": null,
       "totals": {
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 1.2
+        "24h": 0
       }
     },
     "414": {
@@ -1581,208 +2156,28 @@
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 1
+        "24h": 0
       }
     },
-    "415": {
+    "416": {
       "measured_at_utc": null,
       "totals": {
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 3.8
+        "24h": 0
       }
     },
-    "418": {
+    "438": {
       "measured_at_utc": null,
       "totals": {
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 2.1
-      }
-    },
-    "420": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 2.2
-      }
-    },
-    "423": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.4
-      }
-    },
-    "424": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "425": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.4
-      }
-    },
-    "427": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.6
-      }
-    },
-    "428": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 2.8
-      }
-    },
-    "429": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.4
-      }
-    },
-    "432": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.4
-      }
-    },
-    "433": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.2
-      }
-    },
-    "434": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.7
-      }
-    },
-    "437": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0.2,
-        "12h": 0.2,
-        "24h": 1
+        "24h": 0
       }
     },
     "439": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 3.2
-      }
-    },
-    "440": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "443": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "445": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.4
-      }
-    },
-    "446": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "684": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.9
-      }
-    },
-    "890": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "974": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "975": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "976": {
       "measured_at_utc": null,
       "totals": {
         "1h": 0,
@@ -1805,8 +2200,8 @@
       "totals": {
         "1h": 0,
         "6h": 0,
-        "12h": 0.2,
-        "24h": 0.4
+        "12h": 0,
+        "24h": 0
       }
     },
     "993": {
@@ -1815,7 +2210,7 @@
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 0.4
+        "24h": 0
       }
     },
     "996": {
@@ -1824,7 +2219,70 @@
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 3.2
+        "24h": 0
+      }
+    },
+    "976": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "975": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "445": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "446": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "684": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "890": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
+      }
+    },
+    "974": {
+      "measured_at_utc": null,
+      "totals": {
+        "1h": 0,
+        "6h": 0,
+        "12h": 0,
+        "24h": 0
       }
     },
     "997": {
@@ -1833,376 +2291,7 @@
         "1h": 0,
         "6h": 0,
         "12h": 0,
-        "24h": 2.6
-      }
-    },
-    "1000": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 3.6
-      }
-    },
-    "1093": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "1094": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1
-      }
-    },
-    "1096": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "1097": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "1098": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.4
-      }
-    },
-    "1099": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.4
-      }
-    },
-    "1100": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.2
-      }
-    },
-    "1104": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 4.2
-      }
-    },
-    "1109": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0.4,
-        "12h": 0.4,
-        "24h": 4.8
-      }
-    },
-    "1344": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.8
-      }
-    },
-    "1428": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.4
-      }
-    },
-    "1429": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1
-      }
-    },
-    "1430": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0.2,
-        "24h": 2.2
-      }
-    },
-    "1431": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.6
-      }
-    },
-    "1432": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0.2,
-        "24h": 1
-      }
-    },
-    "1433": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.4
-      }
-    },
-    "1434": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "1435": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.8
-      }
-    },
-    "1436": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.1
-      }
-    },
-    "1437": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.3
-      }
-    },
-    "1438": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.6
-      }
-    },
-    "1439": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0.1,
-        "24h": 0.2
-      }
-    },
-    "1441": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0.2,
-        "24h": 0.6
-      }
-    },
-    "1442": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1
-      }
-    },
-    "1444": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 3
-      }
-    },
-    "1445": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.8
-      }
-    },
-    "1446": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.6
-      }
-    },
-    "1447": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
         "24h": 0
-      }
-    },
-    "1448": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 2.2
-      }
-    },
-    "1449": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1
-      }
-    },
-    "1450": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.8
-      }
-    },
-    "1451": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.4
-      }
-    },
-    "1452": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 2.2
-      }
-    },
-    "1453": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.8
-      }
-    },
-    "1454": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "1455": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.2
-      }
-    },
-    "1456": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0.4
-      }
-    },
-    "1548": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 1.3
-      }
-    },
-    "1550": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0,
-        "12h": 0,
-        "24h": 0
-      }
-    },
-    "2521": {
-      "measured_at_utc": null,
-      "totals": {
-        "1h": 0,
-        "6h": 0.2,
-        "12h": 0.2,
-        "24h": 1.2
       }
     }
   }
