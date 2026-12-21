@@ -1,0 +1,31 @@
+name: SAIH CHJ · Caudales (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: saih-caudales-manual
+  cancel-in-progress: false
+jobs:
+  captura:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar lector HTML
+        run: python -m pip install lxml==6.1.1
+      - name: Consultar tabla pública (sin superar verificaciones)
+        run: python scripts/actualizar_caudales_saih.py
+      - name: Publicar captura de caudales validada
+        run: |
+          git add -- hidrologia-saih/datos/caudales_saih.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'SAIH: actualizar caudales manualmente'
+          git pull --rebase origin main
+          git push origin HEAD:main
