@@ -27,6 +27,8 @@ PRODUCTS = {"reflectividad": ("PPI.Z_005_240", 90, "dBZ"),
             "acumulado_6h": ("RNN.6HR_CAPPI", 480, "mm")}
 LIMIT = 80 * 1024 * 1024
 UTC = dt.timezone.utc
+MAX_REFLECTIVITY_SKEW_MINUTES = 10
+SITE_NAMES = {"CLL": "Valencia-Cullera", "FTN": "Murcia-Fortuna"}
 
 def download():
     data = bytearray()
@@ -52,6 +54,31 @@ def index_files(archive):
         instant = dt.datetime.strptime(timestamp, "%y%m%d%H%M%S").replace(tzinfo=UTC)
         result[(site, product, instant)] = member
     return result
+
+def select_observations(files, product, now, max_age, max_skew):
+    """Prefer a recent simultaneous pair, otherwise a close pair or a single radar."""
+    dates = {}
+    for site in SITES:
+        available = sorted({date for s, p, date in files if s == site and p == product}, reverse=True)
+        dates[site] = [date for date in available if -5 <= (now-date).total_seconds()/60 <= max_age]
+        print(f"{site} {product}: {len(available)} archivos; recientes: {len(dates[site])}; "
+              f"último: {available[0].isoformat() if available else 'ninguno'}")
+    common = set(dates[SITES[0]]) & set(dates[SITES[1]])
+    if common:
+        instant = max(common)
+        return {site: instant for site in SITES}
+    if max_skew:
+        pairs = [(a, b) for a in dates[SITES[0]] for b in dates[SITES[1]]
+                 if abs((a-b).total_seconds()) <= max_skew*60]
+        if pairs:
+            a, b = max(pairs, key=lambda pair: (min(pair), -abs((pair[0]-pair[1]).total_seconds())))
+            return {SITES[0]: a, SITES[1]: b}
+    available = [(date, site) for site in SITES for date in dates[site]]
+    if not available:
+        return {}
+    instant, site = max(available)
+    return {site: instant}
+
 
 def palette_from(ds):
     data = ast.literal_eval(ds.tags()["ESCALA"])
@@ -97,6 +124,7 @@ def main():
     now = dt.datetime.now(UTC)
     OUT.mkdir(parents=True, exist_ok=True)
     manifest_path = OUT / "manifest.json"
+    prev = {}
     if manifest_path.exists():
         prev = json.loads(manifest_path.read_text())
         age = (now - dt.datetime.fromisoformat(prev["captured_at"])).total_seconds()
@@ -105,21 +133,41 @@ def main():
             return
     with tarfile.open(fileobj=io.BytesIO(download()), mode="r:gz") as archive:
         files = index_files(archive)
-        payload, products = {}, {}
+        print(f"GeoTIFF CLL/FTN reconocidos: {len(files)}")
+        if not files:
+            print("Ejemplos de nombres del archivo:", [Path(m.name).name for m in archive.getmembers() if m.isfile()][:12])
+        print("Productos encontrados:", ", ".join(sorted({p for _, p, _ in files})) or "ninguno")
+        payload, products, updates = {}, {}, {}
+        previous_products = prev.get("products", {})
         for key, (product, max_age, unit) in PRODUCTS.items():
-            dates = [{date for (s,p,date) in files if s == site and p == product} for site in SITES]
-            common = dates[0] & dates[1]
-            fresh = [x for x in common if -5 <= (now-x).total_seconds()/60 <= max_age]
-            if not fresh:
-                raise ValueError(f"{key}: no hay observaciones recientes simultáneas CLL/FTN; no se publica una captura incompleta")
-            instant = max(fresh)
-            a, pa = classify(archive, files[(SITES[0], product, instant)], unit)
-            b, pb = classify(archive, files[(SITES[1], product, instant)], unit)
-            if pa != pb:
-                raise ValueError(f"{key}: escalas incompatibles")
-            # Maximum of displayed classes, not addition of estimates.
-            ranks = np.maximum(a, b)
-            lut = np.array([(0,0,0,0)] + [entry[2] for entry in pa], dtype=np.uint8)
+            previous = previous_products.get(key)
+            selected = select_observations(files, product, now, max_age,
+                                           MAX_REFLECTIVITY_SKEW_MINUTES if key == "reflectividad" else 0)
+            if not selected or (previous and (OUT / (key+".png")).is_file()
+                                and min(selected.values()) < dt.datetime.fromisoformat(previous["observed_at"])):
+                reason = "Sin observaciones recientes compatibles" if not selected else "La captura disponible es anterior a la publicada"
+                print(f"::warning::{key}: {reason}")
+                if previous and (OUT / (key+".png")).is_file():
+                    products[key] = previous
+                    updates[key] = {"status": "retained", "reason": reason}
+                else:
+                    updates[key] = {"status": "unavailable", "reason": reason}
+                continue
+            instant = min(selected.values())  # conservative timestamp: oldest radar
+            ranks, palette = None, None
+            for site, observed in selected.items():
+                current, current_palette = classify(archive, files[(site, product, observed)], unit)
+                if palette is not None and palette != current_palette:
+                    raise ValueError(f"{key}: escalas incompatibles")
+                ranks = current if ranks is None else np.maximum(ranks, current)
+                palette = current_palette
+            coverage = "combined" if len(selected) == len(SITES) else "partial"
+            skew = int((max(selected.values())-instant).total_seconds()/60)
+            if coverage == "partial":
+                print(f"::warning::{key}: cobertura parcial; solo {SITE_NAMES[next(iter(selected))]}")
+            elif skew:
+                print(f"::warning::{key}: imágenes separadas {skew} min")
+            lut = np.array([(0,0,0,0)] + [entry[2] for entry in palette], dtype=np.uint8)
             image = Image.fromarray(lut[ranks], mode="RGBA")
             stream = io.BytesIO()
             image.save(stream, format="PNG", optimize=True)
@@ -127,17 +175,20 @@ def main():
             payload[filename] = stream.getvalue()
             products[key] = {"image": filename, "observed_at": instant.isoformat(), "unit": unit,
                              "max_age_minutes": max_age, "echo_pixels": int(np.count_nonzero(ranks)),
-                             "legend": [{"min": lo, "max": hi, "rgba": c} for lo,hi,c in pa]}
-            print(f"{key}: {instant.isoformat()} / {len(payload[filename]):,} bytes")
-        manifest = {"source":"AEMET", "radars":["Valencia-Cullera","Murcia-Fortuna"],
+                             "coverage": coverage, "skew_minutes": skew,
+                             "source_observed_at": {SITE_NAMES[s]: t.isoformat() for s,t in selected.items()},
+                             "legend": [{"min": lo, "max": hi, "rgba": c} for lo,hi,c in palette]}
+            updates[key] = {"status": "updated"}
+            print(f"{key}: {instant.isoformat()} / {coverage} / {len(payload[filename]):,} bytes")
+        manifest = {"source":"AEMET", "radars":list(SITE_NAMES.values()),
                     "captured_at": now.isoformat(), "bounds":[[SOUTH,WEST],[NORTH,EAST]],
-                    "projection":"EPSG:3857", "method":"máximo de clases de color; sin suma",
-                    "products":products}
-        # Only publish after validating all three products.
+                    "projection":"EPSG:3857", "method":"máximo de clases de color; sin suma; cobertura parcial identificada",
+                    "products":products, "updates":updates}
+        # Preserve last validated images if the new files are unavailable.
         for filename, data in payload.items():
             (OUT/filename).write_bytes(data)
         manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n")
-        print("Captura validada y preparada para publicar.")
+        print(f"Actualización procesada: {len(payload)}/{len(PRODUCTS)} productos nuevos; consultar avisos y fechas.")
 
 if __name__ == "__main__":
     main()
