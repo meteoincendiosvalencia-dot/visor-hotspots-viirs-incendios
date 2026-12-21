@@ -127,14 +127,13 @@
     .mapbox{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none;background:#dfebf0}
     #map{height:100%;min-height:0;width:100%}
     .sidebar{height:100%;min-height:0;max-height:none;overflow-y:auto;overflow-x:hidden;border:0;border-left:1px solid #ccd9e3;border-radius:0;box-shadow:none}
-    .overview-section{padding:10px 12px}
-    .safety-notice{margin:0 0 8px;padding:6px 8px;background:#fff7e6;border:1px solid #ead3a6;border-radius:6px;color:#79531b;font-size:10.5px;line-height:1.35}
-    .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
-    .toolbar .stat{min-width:0;padding:5px 7px;border-color:#d5e0e9}
-    .toolbar .stat b{font-size:15px}.toolbar .stat span{font-size:10px}
-    .toolbar .spacer{display:none}
-    .toolbar .button{min-width:0;text-align:center;padding:6px 5px;font-size:11px}
-    .toolbar .button.primary{grid-column:1/-1}
+    .mapbox{position:relative;isolation:isolate}
+    .map-quick-links{position:absolute;z-index:750;top:10px;left:48px;right:48px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+    .map-quick-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+    .map-quick-actions .button{pointer-events:auto;white-space:nowrap;text-decoration:none;padding:5px 8px;font-size:11px;line-height:1.35;border-radius:5px;box-shadow:0 1px 3px #0002}
+    .map-safety{max-width:100%;text-align:center;color:#79531b;background:rgba(255,251,235,.96);border:1px solid #ead3a6;border-radius:4px;padding:2px 6px;font-size:10px;line-height:1.3}
+    .flow-instructions{margin:0;font-size:11px;line-height:1.4}
+    @media(max-width:720px){.map-quick-links{left:44px;right:44px;top:8px}.map-quick-actions .button{padding:4px 5px;font-size:10px}.map-safety{font-size:9px}}
     .maphint{padding:6px 0;border:0}
     .sources{margin:6px 0 0;overflow-wrap:anywhere}
     .sources a{white-space:normal}
@@ -155,24 +154,19 @@
   <div class="layout">
     <section class="mapbox" aria-label="Mapa de estaciones del SAIH">
       <div id="map"></div>
+      <nav class="map-quick-links" aria-label="Accesos del mapa">
+        <div class="map-quick-actions">
+          <button class="button" type="button" id="btnCV">Centrar CV</button>
+          <button class="button" type="button" id="btnAll">Toda la red</button>
+          <a class="button" href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer">Caudales SAIH</a>
+          <a class="button" href="https://saih.chj.es/mapa-lluvias" target="_blank" rel="noopener noreferrer">Lluvia SAIH</a>
+          <a class="button primary" href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer">SAIH oficial</a>
+        </div>
+        <small class="map-safety">Cartografía de referencia · No utilizar como sistema de alerta de avenidas.</small>
+      </nav>
 
     </section>
     <aside class="sidebar" aria-label="Capas y estaciones">
-      <section class="section overview-section">
-        <p class="safety-notice">Cartografía de referencia · No utilizar como sistema de alerta de avenidas.</p>
-  <div class="toolbar">
-    <div class="stat"><b id="numAll">—</b><span>puntos</span></div>
-    <div class="stat"><b id="numEmb">—</b><span>embalses</span></div>
-    <div class="stat"><b id="numAfo">—</b><span>aforos</span></div>
-    <div class="stat"><b id="numLlu">—</b><span>pluviómetros</span></div>
-    <div class="spacer"></div>
-    <button class="button" type="button" id="btnCV">Centrar CV</button>
-    <button class="button" type="button" id="btnAll">Toda la red</button>
-    <a class="button" href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Caudales SAIH</a>
-    <a class="button" href="https://saih.chj.es/mapa-lluvias" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Lluvia SAIH</a>
-    <a class="button primary" href="https://saih.chj.es/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">SAIH oficial</a>
-  </div>
-      </section>
       <section class="section">
         <h2>Hidrología</h2>
         <div class="filters">
@@ -183,7 +177,7 @@
         <div class="source-card" style="margin-top:7px">
           <div class="source-body" style="border-top:0">
             <div class="section-heading"><strong>Caudal · SAIH CHJ</strong><span class="unit">m³/s</span></div>
-            <a href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer">Abrir SAIH para descargar el PDF ↗</a>
+            <p class="flow-instructions">1. <a href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer">Abre el SAIH ↗</a> y descarga el PDF de caudales.<br>2. Importa aquí el archivo descargado.</p>
             <input id="flowFile" type="file" accept=".pdf,application/pdf" hidden>
             <button id="flowImport" class="button full" type="button" disabled>Importar PDF de caudales</button>
             <p id="flowPdfStatus" role="status" aria-live="polite">Ningún PDF importado.</p>
@@ -197,7 +191,6 @@
           <div class="hydro-status" id="weeklyStatus" role="status" aria-live="polite">Comprobando parte semanal de embalses CHJ…</div>
           <div id="dataStatus" role="status" aria-live="polite">Comprobando lecturas SAIH recientes…</div>
           <button id="btnData" class="button full" type="button">Cargar últimos datos publicados</button>
-          <p class="muted">El boletín PDF de caudales se importa de forma manual en este navegador.</p>
         </details>
       </section>
       <section class="section precipitation-section" id="rainControls">
@@ -862,7 +855,7 @@ async function loadRainCatalog(){
   el("countObs").textContent=rainCatalog.length;
   // La habilitación del servicio procede de un manifiesto local, nunca de consultas periódicas.
   try{var cfg=await fetch("datos/precipitacion_aemet_config.json",{cache:"no-store"}).then(function(x){if(!x.ok)throw Error();return x.json()});el("rainUpdate").disabled=cfg.enabled!==true;if(cfg.enabled!==true)el("rainMessage").textContent="Pendiente de configurar la clave AEMET y activar la actualización manual."}catch(e){el("rainMessage").textContent="Pendiente de configurar la clave AEMET y activar la actualización manual."}
-  el("numAll").textContent=all.length;draw();await reloadRain()
+  draw();await reloadRain()
 }
 async function reloadSiar(){
   try{
@@ -878,7 +871,7 @@ async function reloadSiar(){
     siarSnapshot=d;confirmUpdatePublication("siar",d.captured_at);
     catalog.forEach(function(s){all.push({type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"siar-"+s.code,tipo:"siar",nombre:s.name,network:"SIAR",code:s.code,related:(s.related||[]).map(function(r){return r.name+" ("+r.distance_km+" km)"}).join(", "),coordinate_source:"Catálogo oficial SiAR"}})});
     el("countSiar").textContent=catalog.length;
-    el("numAll").textContent=all.length;
+    
     el("siarStatus").textContent="SIAR · "+catalog.filter(function(s){return d.stations[s.code]}).length+"/"+catalog.length+" estaciones · Captura "+formatDate(d.captured_at)+(Date.now()-Date.parse(d.captured_at)>180*60000?" · Datos antiguos":" · Provisionales");
     draw();
   }catch(e){el("siarStatus").textContent="No se pudo cargar SIAR. "+(siarSnapshot?"Se conserva la captura anterior.":"Sin datos.")+" "+e.message;}
@@ -897,7 +890,7 @@ async function reloadEmbnet(){
     embSnapshot=d;confirmUpdatePublication("embnet",d.captured_at);
     catalog.forEach(function(s){all.push({type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"embnet-"+s.code,tipo:"embnet",nombre:s.name,network:"Embalses.net",code:s.code,related:(s.related||[]).map(function(r){return r.name+" ("+r.distance_km+" km)"}).join(", "),coordinate_source:"Embalses.net"}})});
     el("countEmbnet").textContent=catalog.length;
-    el("numAll").textContent=all.length;
+    
     el("embnetStatus").textContent="Embalses.net · "+catalog.filter(function(s){return d.stations[s.code]}).length+"/"+catalog.length+" estaciones · Captura "+formatDate(d.captured_at)+" · Fecha de medición no verificada";
     draw();
   }catch(e){el("embnetStatus").textContent="No se pudo cargar Embalses.net. "+(embSnapshot?"Se conserva la captura anterior.":"Sin datos.")+" "+e.message;}
@@ -931,7 +924,7 @@ async function reloadMetpif(){
     var newFeatures=catalog.map(function(s){return {type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"metpif-"+s.id,tipo:"metpif",nombre:s.name,municipio:s.municipality,code:s.id,network:"SIGIF",coordinate_source:"ICV"}}});
     all=all.concat(newFeatures);
     el("countMetpif").textContent=catalog.length;
-    el("numAll").textContent=all.length;
+    
     el("metpifStatus").textContent=newFeatures.filter(function(f){return rainNumber(f)!==null}).length+"/"+catalog.length+" estaciones · Captura "+formatDate(d.captured_at)+" · Acumulado del día";
     draw();
   }catch(e){el("metpifStatus").textContent="No se pudo cargar SIGIF. "+(metSnapshot?"Se conserva la captura anterior.":"Sin datos.")+" "+e.message;}
@@ -971,7 +964,7 @@ document.querySelectorAll("input[data-type]").forEach(function(input){input.addE
 el("stationSearch").addEventListener("input",function(e){search=normalize(e.target.value);draw()});
 fetch("../datos/comunitat_valenciana.geojson").then(function(r){if(!r.ok)throw Error("Sin contorno");return r.json()}).then(function(g){cvBoundary=L.geoJSON(g,{style:{color:"#334155",weight:2,fill:false,opacity:.8},interactive:false}).addTo(map)}).catch(function(){/* El mapa no depende del contorno */});
 fetch("datos/estaciones.geojson").then(function(r){if(!r.ok)throw Error("Catálogo no disponible ("+r.status+")");return r.json()}).then(function(g){if(g.type!=="FeatureCollection"||!Array.isArray(g.features))throw Error("Formato de estaciones inválido");all=g.features.filter(function(f){return f&&f.geometry&&f.geometry.type==="Point"&&f.properties&&types.includes(f.properties.tipo)&&Number.isFinite(f.geometry.coordinates[0])&&Number.isFinite(f.geometry.coordinates[1])});
-var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;flowInit();draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
+var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;flowInit();draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
 }).catch(function(e){el("listCount").textContent="Error de cartografía: "+e.message;status("No se puede utilizar el mapa sin catálogo de estaciones.","warn")});
 })();
 </script>
