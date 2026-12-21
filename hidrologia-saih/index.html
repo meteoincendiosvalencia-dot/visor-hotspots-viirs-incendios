@@ -184,6 +184,20 @@
               <a id="siarActions" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-precipitacion-siar-manual.yml" target="_blank" rel="noopener noreferrer">Primera captura SIAR (administrador)</a>
             </div>
           </div>
+          <div class="source-card" data-rain-source="metpif">
+            <label class="filter source-title"><input type="checkbox" data-type="metpif"><span class="dot" style="background:#b45309"></span>SIGIF · MetPif<small id="countMetpif">—</small></label>
+            <div class="source-body" hidden>
+              <label class="period-row" for="rainPeriodMetpif"><span>Acumulado</span><select id="rainPeriodMetpif" data-rain-period="metpif"><option value="day">Hoy</option></select></label>
+              <p id="metpifStatus" role="status" aria-live="polite">Comprobando SIGIF…</p>
+              <button id="metpifUpdate" class="button primary full" type="button">Actualizar SIGIF</button>
+              <p id="metpifMessage" role="status" aria-live="polite"></p>
+              <div class="update-wait" id="metpifWait" hidden>
+                <div class="wait-row"><span data-wait-status role="status" aria-live="polite"></span><strong data-wait-clock aria-hidden="true"></strong></div>
+                <progress max="180" value="0" aria-label="Tiempo de espera estimado"></progress>
+              </div>
+              <p>Fuente: ICV / Generalitat Valenciana · CC BY 4.0.</p>
+            </div>
+          </div>
           <div class="source-card" data-rain-source="embnet">
             <label class="filter source-title"><input type="checkbox" data-type="embnet"><span class="dot" style="background:#7c3aed"></span>Embalses.net<small id="countEmbnet">—</small></label>
             <div class="source-body" hidden>
@@ -255,24 +269,25 @@
 <script>
 (function(){
 "use strict";
-var COLORS={embalse:"#16856b",aforo:"#246cbd",pluviometro:"#c07c22",lluvia:"#2563eb",siar:"#0d9488",embnet:"#7c3aed"};
-var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro SAIH (inventario)",lluvia:"Precipitación AEMET",siar:"Precipitación SIAR",embnet:"Precipitación Embalses.net"};
-var types=["embalse","aforo","pluviometro","lluvia","siar","embnet"];
+var COLORS={embalse:"#16856b",aforo:"#246cbd",pluviometro:"#c07c22",lluvia:"#2563eb",siar:"#0d9488",embnet:"#7c3aed",metpif:"#b45309"};
+var LABELS={embalse:"Embalse",aforo:"Aforo",pluviometro:"Pluviómetro SAIH (inventario)",lluvia:"Precipitación AEMET",siar:"Precipitación SIAR",embnet:"Precipitación Embalses.net",metpif:"Precipitación SIGIF"};
+var types=["embalse","aforo","pluviometro","lluvia","siar","embnet","metpif"];
 var all=[],markers=new Map(),layers={},readings={},sourceInfo=null,weeklyByName=new Map(),weeklyReport=null,selected=new Set(["embalse"]),search="",cvBoundary=null;
-var rainCatalog=[],rainSnapshot=null,siarSnapshot=null,embSnapshot=null;
-var rainPeriods={lluvia:"1h",siar:"24h",embnet:"24h"};
-var sourcePeriods={lluvia:["1h","4h","8h","12h","24h","48h","72h","day"],siar:["1h","3h","4h","6h","8h","12h","24h","48h","72h","day"],embnet:["1h","6h","12h","24h"]};
+var rainCatalog=[],rainSnapshot=null,siarSnapshot=null,embSnapshot=null,metSnapshot=null;
+var rainPeriods={lluvia:"1h",siar:"24h",embnet:"24h",metpif:"day"};
+var sourcePeriods={lluvia:["1h","4h","8h","12h","24h","48h","72h","day"],siar:["1h","3h","4h","6h","8h","12h","24h","48h","72h","day"],embnet:["1h","6h","12h","24h"],metpif:["day"]};
 function periodFor(f){return rainPeriods[f.properties.tipo]}
- function isRain(f){return f.properties.tipo==="lluvia"||f.properties.tipo==="siar"||f.properties.tipo==="embnet"}
+ function isRain(f){return f.properties.tipo==="lluvia"||f.properties.tipo==="siar"||f.properties.tipo==="embnet"||f.properties.tipo==="metpif"}
 var rainLabels={"1h":"1 h","3h":"3 h","4h":"4 h","6h":"6 h","8h":"8 h","12h":"12 h","24h":"24 h","48h":"48 h","72h":"72 h",day:"Hoy"};
 var sourceRain="https://opendata.aemet.es/";
-function rainRecord(f){var d=f.properties.tipo==="embnet"?embSnapshot:f.properties.tipo==="siar"?siarSnapshot:rainSnapshot;return d&&d.stations&&d.stations[f.properties.code]||null}
-function rainValue(f,k){var r=rainRecord(f);if(k==="day"&&r&&new Date(r.measured_at_utc).toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"})!==new Date().toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"}))return null;var v=r&&r.totals&&r.totals[k];return typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null}
+function rainRecord(f){var d=f.properties.tipo==="metpif"?metSnapshot:f.properties.tipo==="embnet"?embSnapshot:f.properties.tipo==="siar"?siarSnapshot:rainSnapshot;return d&&d.stations&&d.stations[f.properties.code]||null}
+function rainValue(f,k){var r=rainRecord(f);if(k==="day"&&r&&new Date(r.measured_at_utc).toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"})!==new Date().toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"}))return null;var v=f.properties.tipo==="metpif"?(r&&r.quality==="recent"&&!rainOld(f)&&k==="day"?r.precipitacion_dia_mm:null):r&&r.totals&&r.totals[k];return typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null}
 function rainNumber(f){return rainValue(f,periodFor(f))}
 function rainOld(f){var r=rainRecord(f),stamp=r&&Date.parse(r.measured_at_utc);return !Number.isFinite(stamp)||Date.now()-stamp>(f.properties.tipo==="siar"?180:90)*60000||stamp>Date.now()+5*60000}
 function formatRain(v){return v===null?"—":v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1})}
 function formatDate(t){var d=new Date(t);return Number.isFinite(d.getTime())?d.toLocaleString("es-ES",{timeZone:"Europe/Madrid",dateStyle:"short",timeStyle:"short"}):"No indicada"}
 function rainContent(f){var p=f.properties,r=rainRecord(f),v=rainNumber(f);
+  if(p.tipo==="metpif"){return '<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">SIGIF · '+esc(p.municipio||"")+'</div><div class="popdata"><strong>'+esc(formatRain(v))+(v===null?"":" mm")+'</strong><div>Acumulado del día · '+(v===null?"Sin dato reciente":"Provisional")+'</div><div>Observación: '+esc(r&&r.measured_at_utc?formatDate(r.measured_at_utc):"No indicada")+'</div></div><div class="popmuted">ICV / Generalitat Valenciana · CC BY 4.0</div><a href="https://meteo.prevencionincendiosgva.es/DatosEstacion/Detalle/'+esc(p.code)+'" target="_blank" rel="noopener noreferrer">Ficha oficial SIGIF ↗</a>'}
   if(p.tipo==="embnet"){var b='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">Embalses.net · '+esc(p.related)+'</div><div class="popdata"><strong>'+esc(formatRain(v))+(v===null?"":" mm")+'</strong><div>'+esc(rainLabels[periodFor(f)])+' · '+(v===null?"Sin dato":"Provisional")+'</div><div>Fecha de medición no verificada</div></div><div class="rain-grid">';sourcePeriods.embnet.forEach(function(k){var n=rainValue(f,k);b+='<div>'+rainLabels[k]+': <b>'+esc(n===null?"—":formatRain(n)+" mm")+'</b></div>'});return b+'</div><a href="https://www.embalses.net/estacion-meteorologica-'+esc(p.code)+'.html" target="_blank" rel="noopener noreferrer">Consultar medición en Embalses.net ↗</a>'}
   var out='<div class="pophead"><strong>'+esc(p.nombre)+'</strong></div><div class="popline">'+esc(p.tipo==="siar"?"MAPA · SIAR":"AEMET OpenData")+' · '+esc(p.related)+'</div><div class="popmuted">Código '+esc(p.code)+' · '+esc(p.coordinate_source)+'</div><div class="popdata"><strong>'+esc(formatRain(v))+(v===null?"":" mm")+'</strong><div>'+esc(rainLabels[periodFor(f)])+' · '+(v===null?"Sin dato":rainOld(f)?"Dato antiguo / verificar":"Provisional")+'</div><div>Fin del último intervalo observado: '+esc(r?formatDate(r.measured_at_utc):"—")+'</div></div><div class="rain-grid">';
   sourcePeriods[p.tipo].forEach(function(k){var n=rainValue(f,k);out+='<div>'+esc(rainLabels[k])+': <b>'+esc(typeof n==="number"?formatRain(n)+" mm":"—")+'</b></div>'});
@@ -281,7 +296,7 @@ function rainContent(f){var p=f.properties,r=rainRecord(f),v=rainNumber(f);
 function el(id){return document.getElementById(id)}
 
 var updateWaits={},updateWaitSeconds=180;
-var updateWaitNames=["rain","siar","embnet","radar","forecast"];
+var updateWaitNames=["rain","siar","embnet","metpif","radar","forecast"];
 function updateWaitKey(name){return "metvlc-hydro-wait-v1:"+name}
 function saveUpdateWait(name,record){try{if(record)sessionStorage.setItem(updateWaitKey(name),JSON.stringify(record));else sessionStorage.removeItem(updateWaitKey(name))}catch(e){}}
 function updateWaitStatus(box,message){var status=box.querySelector("[data-wait-status]");if(status.textContent!==message)status.textContent=message}
@@ -535,7 +550,7 @@ shown.forEach(function(f){
   }else{m.setIcon(icon);m.setZIndexOffset(z)}
   m.bindPopup(function(){return forecastEnabled()?forecastContent(m.getLatLng(),p.nombre):content(f)});layers[p.tipo].addLayer(m);
 });
-var names={embalse:0,aforo:0,pluviometro:0,lluvia:0,siar:0,embnet:0};shown.forEach(function(f){names[f.properties.tipo]++});
+var names={embalse:0,aforo:0,pluviometro:0,lluvia:0,siar:0,embnet:0,metpif:0};shown.forEach(function(f){names[f.properties.tipo]++});
 el("listCount").textContent=shown.length+" puntos encontrados"+(shown.length>100?" · mostrando los primeros 100":"");
 var list=el("stationList");list.replaceChildren();if(!shown.length){var empty=document.createElement("p");empty.className="muted";empty.style.padding="12px";empty.textContent="No hay puntos con ese filtro.";list.appendChild(empty)}
 shown.slice(0,100).forEach(function(f){var p=f.properties,b=document.createElement("button");b.type="button";b.className="station";b.innerHTML='<strong><span class="dot" style="background:'+COLORS[p.tipo]+'"></span> '+esc(p.nombre)+'</strong><small>'+esc(LABELS[p.tipo])+" · "+esc(p.municipio||p.related||"Sin municipio")+'</small>';b.addEventListener("click",function(){var m=markers.get(p.id);if(!m)return;map.setView(m.getLatLng(),Math.max(map.getZoom(),11));m.openPopup()});list.appendChild(b)})
@@ -583,7 +598,7 @@ async function reloadWeekly(){
   }
 }
 function reloadPublished(){
-  return Promise.all([reloadReadings(),reloadWeekly(),reloadRain(),reloadSiar(),reloadEmbnet()]);
+  return Promise.all([reloadReadings(),reloadWeekly(),reloadRain(),reloadSiar(),reloadEmbnet(),reloadMetpif()]);
 }
 async function reloadRain(){
   el("rainLoad").disabled=true;
@@ -601,7 +616,7 @@ async function reloadRain(){
   finally{el("rainLoad").disabled=false}
 }
 document.querySelectorAll("select[data-rain-period]").forEach(function(input){input.addEventListener("change",function(){var type=input.dataset.rainPeriod;if(sourcePeriods[type].includes(input.value)){rainPeriods[type]=input.value;draw()}})});
-el("rainLoad").addEventListener("click",function(){Promise.all([reloadRain(),reloadSiar(),reloadEmbnet()])});
+el("rainLoad").addEventListener("click",function(){Promise.all([reloadRain(),reloadSiar(),reloadEmbnet(),reloadMetpif()])});
 el("rainUpdate").addEventListener("click",async function(){
   var b=this,m=el("rainMessage");if(b.disabled)return;var requestedAt=Date.now();
   b.disabled=true;m.textContent="Enviando solicitud…";
@@ -672,6 +687,40 @@ el("embnetUpdate").addEventListener("click",async function(){
     else m.textContent="No se inició la actualización ("+res.status+"). "+(typeof d.message==="string"?d.message:"");
   }catch(e){m.textContent="Servicio de actualización no disponible."}finally{b.disabled=false}
 });
+async function reloadMetpif(){
+  try{
+    var response=await fetch("https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-vegetacion/main/assets/metpif/observaciones.json?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    var d=await response.json();
+    if(d.version!==1||d.status!=="published"||!Array.isArray(d.catalog)||!d.stations||!Number.isFinite(Date.parse(d.captured_at)))throw Error("Captura no válida");
+    var ids=new Set();
+    var catalog=d.catalog.filter(function(s){
+      if(!s||typeof s.id!=="string"||!/^\d+$/.test(s.id)||ids.has(s.id)||!Array.isArray(s.coordinates)||s.coordinates.length!==2||!s.coordinates.every(Number.isFinite)||s.coordinates[0]<-2.5||s.coordinates[0]>1.8||s.coordinates[1]<37||s.coordinates[1]>41.5||!d.stations[s.id])return false;
+      ids.add(s.id);return true;
+    });
+    if(!catalog.length||catalog.length!==d.catalog.length)throw Error("Catálogo SIGIF no válido");
+    all.filter(function(f){return f.properties.tipo==="metpif"}).forEach(function(f){markers.delete(f.properties.id)});
+    all=all.filter(function(f){return f.properties.tipo!=="metpif"});
+    metSnapshot=d;confirmUpdatePublication("metpif",d.captured_at);
+    var newFeatures=catalog.map(function(s){return {type:"Feature",geometry:{type:"Point",coordinates:s.coordinates},properties:{id:"metpif-"+s.id,tipo:"metpif",nombre:s.name,municipio:s.municipality,code:s.id,network:"SIGIF",coordinate_source:"ICV"}}});
+    all=all.concat(newFeatures);
+    el("countMetpif").textContent=catalog.length;
+    el("numAll").textContent=all.length;
+    el("metpifStatus").textContent=newFeatures.filter(function(f){return rainNumber(f)!==null}).length+"/"+catalog.length+" estaciones · Captura "+formatDate(d.captured_at)+" · Acumulado del día";
+    draw();
+  }catch(e){el("metpifStatus").textContent="No se pudo cargar SIGIF. "+(metSnapshot?"Se conserva la captura anterior.":"Sin datos.")+" "+e.message;}
+}
+el("metpifUpdate").addEventListener("click",async function(){
+  var b=this,m=el("metpifMessage");if(b.disabled)return;var requestedAt=Date.now();
+  b.disabled=true;m.textContent="Enviando solicitud…";
+  try{
+    var res=await fetch("https://metvlc-avamet-update.miguegolas.workers.dev/api/update/metpif",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}",cache:"no-store"});
+    var d=await res.json().catch(function(){return {}});
+    if(res.status===202&&d.ok===true){m.textContent="";startUpdateWait("metpif",requestedAt);}
+    else if(res.status===429)m.textContent=d.retry_after_seconds?"Actualización reciente. Inténtalo en "+Math.ceil(d.retry_after_seconds/60)+" min.":"Límite diario alcanzado.";
+    else m.textContent="No se inició la actualización ("+res.status+"). "+(typeof d.message==="string"?d.message:"");
+  }catch(e){m.textContent="Servicio de actualización no disponible."}finally{b.disabled=false}
+});
 async function configureSiar(){
   try{var cfg=await fetch("datos/precipitacion_siar_config.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error();return r.json()});
     if(cfg.enabled===true){el("siarUpdate").disabled=false;el("siarMessage").textContent="";el("siarActions").hidden=true;}
@@ -696,7 +745,7 @@ document.querySelectorAll("input[data-type]").forEach(function(input){input.addE
 el("stationSearch").addEventListener("input",function(e){search=normalize(e.target.value);draw()});
 fetch("../datos/comunitat_valenciana.geojson").then(function(r){if(!r.ok)throw Error("Sin contorno");return r.json()}).then(function(g){cvBoundary=L.geoJSON(g,{style:{color:"#334155",weight:2,fill:false,opacity:.8},interactive:false}).addTo(map)}).catch(function(){/* El mapa no depende del contorno */});
 fetch("datos/estaciones.geojson").then(function(r){if(!r.ok)throw Error("Catálogo no disponible ("+r.status+")");return r.json()}).then(function(g){if(g.type!=="FeatureCollection"||!Array.isArray(g.features))throw Error("Formato de estaciones inválido");all=g.features.filter(function(f){return f&&f.geometry&&f.geometry.type==="Point"&&f.properties&&types.includes(f.properties.tipo)&&Number.isFinite(f.geometry.coordinates[0])&&Number.isFinite(f.geometry.coordinates[1])});
-var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();configureSiar();
+var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("numAll").textContent=all.length;el("numEmb").textContent=counts.embalse;el("numAfo").textContent=counts.aforo;el("numLlu").textContent=counts.pluviometro;el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
 }).catch(function(e){el("listCount").textContent="Error de cartografía: "+e.message;status("No se puede utilizar el mapa sin catálogo de estaciones.","warn")});
 })();
 </script>
