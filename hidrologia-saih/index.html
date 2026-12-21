@@ -247,6 +247,25 @@
         </div>
         <button id="rainLoad" class="button full" type="button">Cargar últimas capturas</button>
       </section>
+      <section class="section" id="floodSection">
+        <h2>Inundabilidad</h2>
+        <div class="source-card">
+          <div class="source-body">
+            <label class="period-row" for="floodProduct"><span>Cartografía</span><select id="floodProduct">
+              <option value="none" selected>Sin capa</option><option value="patricova">PATRICOVA · Niveles 1–6</option>
+              <option value="10">SNCZI · T=10 años</option><option value="50">SNCZI · T=50 años</option>
+              <option value="100">SNCZI · T=100 años</option><option value="500">SNCZI · T=500 años</option>
+            </select></label>
+            <div class="source-body" id="floodBody" hidden style="padding:5px 0 0;border-top:0">
+              <label class="period-row" for="floodOpacity"><span>Opacidad <span id="floodOpacityValue">65%</span></span><input id="floodOpacity" type="range" min="0" max="100" value="65" style="width:55%;accent-color:#155e86"></label>
+              <div id="floodLegend" class="radar-legend"></div>
+              <p id="floodStatus" role="status" aria-live="polite"></p>
+              <p>Cartografía potencial, no inundación en tiempo real. La falta de representación no garantiza ausencia de riesgo.</p>
+              <a id="floodSource" href="https://sig.miteco.gob.es/snczi/" target="_blank" rel="noopener noreferrer">Fuente oficial</a>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="section" id="radarSection">
         <h2>Radar meteorológico</h2>
         <div class="source-card" id="radarCard">
@@ -381,6 +400,53 @@ var map=L.map("map",{preferCanvas:true,zoomControl:true}).setView([39.3,-0.75],8
 var osm=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
 var topo=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap (CC-BY-SA)"});
 L.control.layers({"OpenStreetMap":osm,"Relieve OpenTopoMap":topo},null,{collapsed:true}).addTo(map);
+
+// Cartografía oficial de inundabilidad. Una sola capa seleccionable para
+// evitar la superposición de categorías y limitar las peticiones.
+map.createPane("floodPane");map.getPane("floodPane").style.zIndex="340";map.getPane("floodPane").style.pointerEvents="none";
+var floodActive=null;
+var floodIcv="https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer";
+var floodMiteco="https://gis.miteco.gob.es/geoserver/agua/";
+var floodClasses=[
+ ["#ffa1b2","1 · 25 años · calado alto"],["#fac2ff","2 · 100 años · calado alto"],
+ ["#c2fcff","3 · 25 años · calado bajo"],["#c2ffc2","4 · 100 años · calado bajo"],
+ ["#c8c2ff","5 · 500 años · calado alto"],["#fffbc2","6 · 500 años · calado bajo"]
+];
+var floodPatricova=L.TileLayer.extend({
+ getTileUrl:function(coords){
+  var half=20037508.342789244,span=2*half/Math.pow(2,coords.z);
+  var west=-half+coords.x*span,north=half-coords.y*span;
+  // Sólo subcapas 4–9 = niveles 1–6, sin geomorfología ni red de cauces.
+  return floodIcv+"/export?"+new URLSearchParams({bbox:[west,north-span,west+span,north].join(","),bboxSR:"3857",imageSR:"3857",size:"256,256",format:"png32",transparent:"true",layers:"show:4,5,6,7,8,9",f:"image"}).toString();
+ }
+});
+function updateFlood(){
+ if(floodActive){map.removeLayer(floodActive);floodActive=null}
+ var key=el("floodProduct").value,body=el("floodBody"),legend=el("floodLegend"),status=el("floodStatus"),source=el("floodSource");
+ body.hidden=key==="none";legend.replaceChildren();status.textContent="";
+ if(key==="none")return;
+ var opts={pane:"floodPane",opacity:Number(el("floodOpacity").value)/100,maxZoom:19,noWrap:true,updateWhenIdle:true,bounds:[[37.4,-1.9],[41.1,1.1]]};
+ var layer;
+ if(key==="patricova"){
+  layer=new floodPatricova("",Object.assign({},opts,{attribution:"© Institut Cartogràfic Valencià · PATRICOVA"}));
+  floodClasses.forEach(function(c){var row=document.createElement("span"),sw=document.createElement("i");sw.style.background=c[0];row.append(sw,document.createTextNode(c[1]));legend.append(row)});
+  var note=document.createElement("p");note.textContent="Calado alto > 0,8 m; bajo < 0,8 m.";legend.append(note);
+  source.href="https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer/2";source.textContent="Fuente: ICV · PATRICOVA";
+ }else if(["10","50","100","500"].includes(key)){
+  var name="Zi_laminas_q"+key,url=floodMiteco+name+"/wms";
+  layer=L.tileLayer.wms(url,Object.assign({},opts,{layers:name,format:"image/png",transparent:true,version:"1.3.0",attribution:"© MITECO · SNCZI (CC BY 4.0)"}));
+  var img=document.createElement("img");img.alt="Simbología oficial";img.style.maxWidth="100%";img.src=url+"?"+new URLSearchParams({service:"WMS",version:"1.3.0",request:"GetLegendGraphic",format:"image/png",width:"20",height:"20",layer:name}).toString();
+  img.onerror=function(){img.hidden=true}; legend.append(img);
+  var label=document.createElement("span");label.textContent="Periodo de retorno "+key+" años ("+(100/Number(key)).toLocaleString("es-ES")+" % anual)";legend.append(label);
+  source.href="https://sig.miteco.gob.es/snczi/";source.textContent="Fuente: MITECO · SNCZI";
+  status.textContent="Acerca el mapa si no se muestran zonas inundables.";
+ }else return;
+ floodActive=layer;
+ layer.on("tileerror",function(){if(floodActive===layer)status.textContent="No se han cargado todas las teselas de inundabilidad. No interpretes las zonas sin datos como seguras."});
+ layer.addTo(map);
+}
+el("floodProduct").addEventListener("change",updateFlood);
+el("floodOpacity").addEventListener("input",function(){var value=Number(this.value);el("floodOpacityValue").textContent=value+"%";if(floodActive)floodActive.setOpacity(value/100)});
 
 // Radar AEMET: loading a published capture is not a request to AEMET.
 map.createPane("radarPane");map.getPane("radarPane").style.zIndex="350";map.getPane("radarPane").style.pointerEvents="none";
