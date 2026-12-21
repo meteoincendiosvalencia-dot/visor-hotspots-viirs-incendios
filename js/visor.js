@@ -16,11 +16,13 @@ baseMaps.ortofoto.on('tileerror',()=>{if(activeBase===baseMaps.ortofoto){baseSta
 L.control.scale({imperial:false}).addTo(map);
 map.createPane('combustible');map.getPane('combustible').style.zIndex=410;map.getPane('combustible').style.pointerEvents='none';
 map.createPane('pendiente');map.getPane('pendiente').style.zIndex=420;map.getPane('pendiente').style.pointerEvents='none';
+map.createPane('ndmi');map.getPane('ndmi').style.zIndex=430;map.getPane('ndmi').style.pointerEvents='none';
 map.createPane('cv-outline');map.getPane('cv-outline').style.zIndex=610;map.getPane('cv-outline').style.pointerEvents='none';
 map.createPane('rayos');map.getPane('rayos').style.zIndex=650;
 const dots=L.layerGroup().addTo(map);
 const ageLegend=[['0–6 horas','#e7282a'],['6–24 horas','#f58b20'],['24–48 horas','#e8c43c'],['48–72 horas','#698ba4'],['72 horas–7 días','#80748c']];
 let points=[],manifest=null,fuel=null,fuelImages=new Map(),slopeManifest=null,slopeImages=new Map();
+let ndmiOverlay=null,ndmiManifest=null,ndmiRequest=0;
 let alpha=0.75,selected=[],rectangle=null,selectMode=false,firstCorner=null,fetchSeq=0;
 function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function status(t){$('status').textContent=t;}
@@ -123,7 +125,39 @@ function drawLegend(){
    markup+='<div class="legend-row"><i class="swatch" style="background:'+color+'"></i><span>'+label+'</span></div>';
   }
  }
+ if(ndmiManifest&&$('show-ndmi').checked){
+  markup+='<hr><div class="legend-title">NDMI · Humedad de la vegetación</div><p class="note">Sentinel-2 · Datos: '+escapeHtml(ndmiManifest.data_date||'Sin fecha')+' · '+escapeHtml(ndmiManifest.clip_scope||'Provincia de Valencia')+'</p>';
+  for(const item of ndmiManifest.legend){
+   markup+='<div class="legend-row"><i class="swatch" style="background:'+escapeHtml(item.color)+'"></i><span>'+escapeHtml(item.label)+'</span></div>';
+  }
+ }
  $('legend-contents').innerHTML=markup;
+}
+// El visor de vegetación es la fuente única: no se vuelven a calcular los índices.
+async function toggleNDMI(){
+ const seq=++ndmiRequest;
+ if(ndmiOverlay){map.removeLayer(ndmiOverlay);ndmiOverlay=null;}
+ ndmiManifest=null;drawLegend();
+ if(!$('show-ndmi').checked)return;
+ try{
+  const path='https://meteoincendiosvalencia-dot.github.io/visor-vegetacion/assets/indices/ndmi/';
+  const m=await getJSON(path+'manifest.json');
+  if(seq!==ndmiRequest||!$('show-ndmi').checked)return;
+  if(m.id!=='ndmi'||m.status!=='published'||m.image_crs!=='EPSG:3857'||!Array.isArray(m.bounds_wgs84)||m.bounds_wgs84.length!==4||!m.bounds_wgs84.every(Number.isFinite)||!Array.isArray(m.legend)||!m.legend.every(c=>/^#[0-9a-f]{6}$/i.test(c.color))||m.image!=='map.png')throw Error('Manifiesto NDMI no válido');
+  const [west,south,east,north]=m.bounds_wgs84;
+  if(west>=east||south>=north)throw Error('Extensión NDMI incorrecta');
+  const version=encodeURIComponent(m.generated_utc||((m.data_date||'1')+'-'+(m.style_version||'original')));
+  const overlay=L.imageOverlay(path+m.image+'?v='+version,[[south,west],[north,east]],{pane:'ndmi',opacity:alpha,interactive:false,alt:'NDMI · Humedad de la vegetación'});
+  overlay.on('error',()=>{
+   if(seq!==ndmiRequest)return;
+   map.removeLayer(overlay);ndmiOverlay=null;ndmiManifest=null;$('show-ndmi').checked=false;drawLegend();
+   status('No se pudo cargar la imagen NDMI.');
+  });
+  ndmiManifest=m;ndmiOverlay=overlay;overlay.addTo(map);drawLegend();
+ }catch(e){
+  if(seq!==ndmiRequest)return;
+  $('show-ndmi').checked=false;ndmiManifest=null;drawLegend();status('NDMI no disponible: '+e.message);
+ }
 }
 async function toggleFuel(){
  if(!$('show-fuel').checked){displayFuel();drawLegend();return;}
@@ -431,6 +465,7 @@ $('period').addEventListener('change',()=>{resetSelection();loadHotspots();});
 $('reload').addEventListener('click',()=>{resetSelection();loadHotspots();});
 $('show-hotspots').addEventListener('change',drawPoints);
 $('show-fuel').addEventListener('change',toggleFuel);
+$('show-ndmi').addEventListener('change',toggleNDMI);
 $('show-slope').addEventListener('change',updateSlope);
 $('basemap').addEventListener('change',()=>{
  baseStatus.hidden=true;baseStatus.textContent='';
@@ -440,6 +475,7 @@ $('opacity').addEventListener('input',()=>{
  alpha=Number($('opacity').value)/100;$('opacity-value').textContent=$('opacity').value+' %';
  for(const image of fuelImages.values())image.setOpacity(alpha);
  for(const image of slopeImages.values())image.setOpacity(alpha);
+ if(ndmiOverlay)ndmiOverlay.setOpacity(alpha);
 });
 $('download-all').addEventListener('click',()=>download(points,'hotspots_'+$('period').value+'.kml'));
 $('download-selected').addEventListener('click',()=>download(selected,'hotspots_seleccion_'+$('period').value+'.kml'));
