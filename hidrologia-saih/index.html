@@ -267,10 +267,11 @@ function radarStatus(message,stale){el("radarStatus").textContent=message;el("ra
 function renderRadar(){
   clearRadar();var legend=el("radarLegend");legend.replaceChildren();
   if(!el("radarEnabled").checked||!radarManifest)return;
-  var key=el("radarProduct").value,p=radarManifest.products[key];if(!p){radarStatus("Producto no disponible.",true);return}
+  var key=el("radarProduct").value,p=radarManifest.products[key],u=(radarManifest.updates||{})[key];
+  if(!p){radarStatus("Producto no disponible. "+(u&&u.reason?u.reason+".":""),true);return}
   var date=Date.parse(p.observed_at),age=(Date.now()-date)/60000;
   var stale=!Number.isFinite(date)||age>p.max_age_minutes||age< -5;
-  if(stale){radarStatus("Dato antiguo: "+formatDate(p.observed_at)+". Captura oculta; actualiza el radar.",true);return}
+  if(stale){radarStatus("Dato antiguo: "+formatDate(p.observed_at)+". Captura oculta; "+(u&&u.status==="retained"?"AEMET no ha entregado una captura reciente.":"actualiza el radar."),true);return}
   var bounds=radarManifest.bounds;if(!Array.isArray(bounds)||bounds.length!==2||bounds.some(function(b){return !Array.isArray(b)||b.length!==2||b.some(function(n){return !Number.isFinite(n)})})){radarStatus("Límites de radar no válidos.",true);return}
   if(p.image!==key+".png"){radarStatus("Imagen no válida.",true);return}
   (p.legend||[]).forEach(function(c){
@@ -279,7 +280,13 @@ function renderRadar(){
     sw.style.backgroundColor="rgb("+c.rgba.slice(0,3).join(",")+")";span.append(sw,document.createTextNode(String(c.min).replace(".",",")+(c.max===null?"+":"")));legend.append(span);
   });
   var unit=document.createElement("span");unit.textContent=p.unit;legend.append(unit);
-  radarStatus("Observación: "+formatDate(p.observed_at)+" · "+Math.max(0,Math.round(age))+" min antes"+(p.echo_pixels===0?" · sin ecos visibles":"")+".");
+  var dates=p.source_observed_at||{},sites=Object.keys(dates),partial=p.coverage==="partial",skew=p.skew_minutes>0;
+  var msg="Observación: "+formatDate(p.observed_at)+" · "+Math.max(0,Math.round(age))+" min antes.";
+  if(partial)msg+=" Cobertura parcial: solo "+sites.join(", ")+". Sin datos del otro radar en esta composición.";
+  if(skew)msg+=" Horas distintas: "+sites.map(function(s){return s+" "+formatDate(dates[s])}).join(" · ")+".";
+  if(u&&u.status==="retained")msg+=" Se mantiene la última imagen; "+u.reason+".";
+  if(p.echo_pixels===0)msg+=" Sin ecos visibles en la imagen disponible (no equivale a lluvia cero).";
+  radarStatus(msg,partial||skew||!!(u&&u.status==="retained"));
   var overlay=L.imageOverlay(radarBase+p.image+"?v="+encodeURIComponent(radarManifest.captured_at),bounds,{pane:"radarPane",opacity:Number(el("radarOpacity").value)/100,interactive:false,attribution:"Radar: © AEMET"});
   radarOverlay=overlay;overlay.on("error",function(){if(radarOverlay===overlay){clearRadar();radarStatus("Imagen radar no disponible. Carga la última captura de nuevo.",true)}});overlay.addTo(map);
 }
