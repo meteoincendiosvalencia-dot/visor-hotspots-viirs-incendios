@@ -78,6 +78,13 @@
     .source-body p:empty{display:none}
     .source-body a{font-size:11px}
     .radar-admin{text-align:center;text-decoration:none;display:block}
+    #map.forecast-point-mode{cursor:crosshair}
+    .forecast-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:9px 0}
+    .forecast-values>div{background:#edf4fc;border:1px solid #d1e0f0;border-radius:6px;padding:6px;min-width:0}
+    .forecast-values strong{font-size:17px;color:#133b71;display:block}
+    .forecast-values small{font-size:10px;color:#4e6272;display:block}
+    .forecast-note{color:#985018;font-size:11px;font-weight:650;margin:5px 0}
+    .forecast-pop .leaflet-popup-content{min-width:255px;max-width:320px}
     .radar-legend{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:10px}
     .radar-legend span{display:inline-flex;align-items:center;gap:3px;padding:2px 3px;white-space:nowrap}
     .radar-legend i{width:12px;height:12px;border:1px solid #8797a2;border-radius:2px;display:inline-block}
@@ -191,6 +198,19 @@
           </div>
         </div>
       </section>
+      <section class="section" id="forecastSection">
+        <h2>Precipitación prevista</h2>
+        <div class="source-card" id="forecastCard">
+          <label class="filter source-title"><input type="checkbox" id="forecastMode"><span class="dot" style="background:#174ea6"></span>Consultar punto · HARMONIE</label>
+          <div class="source-body" id="forecastBody" hidden>
+            <p>Pulsa sobre el mapa o una estación para consultar los acumulados de 1, 3, 6, 12, 24 y 48 h.</p>
+            <p id="forecastStatus" role="status" aria-live="polite">Sin predicción cargada.</p>
+            <button id="forecastLoad" class="button full" type="button">Cargar última predicción</button>
+            <a id="forecastAdmin" class="button primary full radar-admin" href="https://github.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/actions/workflows/actualizar-prediccion-harmonie-manual.yml" target="_blank" rel="noopener noreferrer">Actualizar predicción (administrador)</a>
+            <p>Fuente: AEMET OpenData · Malla 0,025°.</p>
+          </div>
+        </div>
+      </section>
       <section class="section station-section">
         <h2>Estaciones</h2>
         <input id="stationSearch" class="search" type="search" placeholder="Buscar estación o municipio..." aria-label="Buscar estación">
@@ -288,6 +308,71 @@ el("radarUpdate").addEventListener("click",async function(){
   }catch(e){m.textContent="Servicio de actualización no disponible.";el("radarAdmin").hidden=false;}
   finally{b.disabled=false}
 });
+
+
+// Consultas de la malla publicada: sin llamadas individuales a AEMET.
+var forecastData=null,forecastLoading=null,forecastPointPopup=null,forecastPoint=null,forecastPeriodKeys=["1","3","6","12","24","48"];
+var forecastURL="https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-hotspots-viirs-incendios/main/hidrologia-saih/datos/prediccion_harmonie.json";
+function forecastEnabled(){return el("forecastMode").checked}
+function forecastStatus(msg){el("forecastStatus").textContent=msg}
+function forecastValidate(d){
+  var g=d.grid;if(!g||d.encoding!=="uint16le_base64"||d.scale!==0.1||d.nodata!==65535||d.parameter!==61||d.unit!=="mm"||!d.periods)throw Error("Formato de predicción no válido");
+  if(![g.south,g.west,g.north,g.east,g.step,g.rows,g.cols].every(Number.isFinite)||g.step!==0.025||g.rows%1||g.cols%1||g.rows<=0||g.cols<=0||g.rows*g.cols>1000000||Math.abs(g.south+(g.rows-1)*g.step-g.north)>1e-5||Math.abs(g.west+(g.cols-1)*g.step-g.east)>1e-5)throw Error("Rejilla no válida");
+  if(![d.run_at,d.valid_from,d.captured_at].every(function(t){return Number.isFinite(Date.parse(t))}))throw Error("Fecha de predicción no válida");
+  var grids={};forecastPeriodKeys.forEach(function(k){
+    var p=d.periods[k];if(!p||Date.parse(p.end)!==Date.parse(d.valid_from)+Number(k)*3600000)throw Error("Horizonte de predicción no válido");
+    if(!p.data)return;
+    var str=atob(p.data);if(str.length!==2*g.rows*g.cols)throw Error("Tamaño de malla no válido");
+    var bytes=new Uint8Array(str.length);for(var i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);
+    grids[k]=new DataView(bytes.buffer);
+  });return {manifest:d,grids:grids};
+}
+async function loadForecast(){
+  if(forecastLoading)return forecastLoading;
+  el("forecastLoad").disabled=true;forecastStatus("Cargando malla publicada…");
+  forecastLoading=(async function(){
+    try{
+      var r=await fetch(forecastURL+"?t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw Error(r.status===404?"Primera captura pendiente.":"HTTP "+r.status);
+      forecastData=forecastValidate(await r.json());
+      var d=forecastData.manifest;
+      forecastStatus("Pasada: "+formatDate(d.run_at)+" · Inicio: "+formatDate(d.valid_from));
+      if(forecastEnabled()&&forecastPointPopup&&map.hasLayer(forecastPointPopup)&&forecastPoint)forecastPointPopup.setContent(forecastContent(forecastPoint.latlng,forecastPoint.name));
+    }catch(e){forecastStatus(e.message);if(!forecastData&&forecastEnabled()&&forecastPointPopup&&map.hasLayer(forecastPointPopup)&&forecastPoint)forecastPointPopup.setContent(forecastContent(forecastPoint.latlng,forecastPoint.name))}
+    finally{el("forecastLoad").disabled=false;forecastLoading=null}
+  })();return forecastLoading;
+}
+function forecastContent(latlng,name){
+  var point=latlng.lat.toFixed(4)+", "+latlng.lng.toFixed(4);
+  var title='<div class="pophead"><strong>Precipitación prevista</strong></div><div class="popline">'+esc(name||point)+'</div>';
+  if(name)title+='<div class="popmuted">'+esc(point)+'</div>';
+  if(!forecastData)return title+'<div class="popdata"><strong>'+esc(forecastLoading?"Cargando predicción…":"Sin predicción disponible")+'</strong><div>'+esc(el("forecastStatus").textContent)+'</div></div>';
+  var d=forecastData.manifest,g=d.grid;
+  var row=Math.round((latlng.lat-g.south)/g.step),col=Math.round((latlng.lng-g.west)/g.step);
+  if(row<0||row>=g.rows||col<0||col>=g.cols)return title+'<p>Fuera de la malla publicada.</p>';
+  var i=row*g.cols+col,now=Date.now(),start=Date.parse(d.valid_from);
+  var out=title+'<div class="popmuted">HARMONIE-AROME · Pasada '+esc(formatDate(d.run_at))+'</div><div class="popmuted">Celda '+(g.south+row*g.step).toFixed(3)+', '+(g.west+col*g.step).toFixed(3)+'</div><div class="popdata"><strong>Acumulado desde '+esc(formatDate(d.valid_from))+'</strong></div>';
+  if(now>start)out+='<div class="forecast-note">El inicio es anterior a la hora actual; no es un acumulado desde ahora.</div>';
+  if(now-Date.parse(d.captured_at)>6*3600000)out+='<div class="forecast-note">Captura antigua. Actualiza la predicción.</div>';
+  out+='<div class="forecast-values">';
+  forecastPeriodKeys.forEach(function(k){
+    var p=d.periods[k],grid=forecastData.grids[k],v=grid?grid.getUint16(i*2,true):65535;
+    var past=Date.parse(p.end)<=now;
+    out+='<div><small>'+esc(k)+' h'+(past?' · finalizado':'')+'</small><strong>'+esc(v===65535?"—":formatRain(v*d.scale)+" mm")+'</strong><small>Hasta '+esc(formatDate(p.end))+'</small></div>';
+  });
+  return out+'</div><div class="popmuted">Precipitación total en equivalente líquido. Es una predicción, no una observación. — sin datos.</div>';
+}
+map.on("click",function(e){
+  if(!forecastEnabled())return;
+  forecastPoint={latlng:e.latlng,name:null};
+  forecastPointPopup=L.popup({className:"forecast-pop",maxWidth:330}).setLatLng(e.latlng).setContent(forecastContent(e.latlng,null)).openOn(map);
+  if(!forecastData)loadForecast();
+});
+el("forecastMode").addEventListener("change",function(){
+  var on=this.checked;el("forecastBody").hidden=!on;el("forecastCard").classList.toggle("active",on);el("map").classList.toggle("forecast-point-mode",on);
+  map.closePopup();if(on&&!forecastData)loadForecast();
+});
+el("forecastLoad").addEventListener("click",loadForecast);
 
 var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos</div><div><span class="dot" style="background:#c07c22"></span>Inventario SAIH</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
 map.addControl(new Legend());
@@ -387,7 +472,7 @@ shown.forEach(function(f){
     m=L.marker([f.geometry.coordinates[1],f.geometry.coordinates[0]],{icon:icon,title:p.nombre,zIndexOffset:z,riseOnHover:true});
     markers.set(p.id,m);
   }else{m.setIcon(icon);m.setZIndexOffset(z)}
-  m.bindPopup(content(f));layers[p.tipo].addLayer(m);
+  m.bindPopup(function(){return forecastEnabled()?forecastContent(m.getLatLng(),p.nombre):content(f)});layers[p.tipo].addLayer(m);
 });
 var names={embalse:0,aforo:0,pluviometro:0,lluvia:0,siar:0,embnet:0};shown.forEach(function(f){names[f.properties.tipo]++});
 el("listCount").textContent=shown.length+" puntos encontrados"+(shown.length>100?" · mostrando los primeros 100":"");
