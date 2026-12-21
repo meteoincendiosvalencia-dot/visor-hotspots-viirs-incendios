@@ -172,12 +172,11 @@
         <h2>Hidrología</h2>
         <div class="filters">
           <label class="filter"><input type="checkbox" data-type="embalse" checked><span class="dot" style="background:#16856b"></span>Embalses<small id="countEmb">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="aforo"><span class="dot" style="background:#246cbd"></span>Aforos de ríos<small id="countAfo">—</small></label>
-          <label class="filter"><input type="checkbox" data-type="pluviometro"><span class="dot" style="background:#c07c22"></span>Inventario SAIH<small id="countLlu">—</small></label>
+          <label class="filter"><input type="checkbox" data-type="aforo"><span class="dot" style="background:#246cbd"></span>Caudales SAIH<small id="countAfo">—</small></label>
         </div>
         <div class="source-card" style="margin-top:7px">
           <div class="source-body" style="border-top:0">
-            <div class="section-heading"><strong>Caudal · SAIH CHJ</strong><span class="unit">m³/s</span></div>
+            <div class="section-heading"><strong>Importación del PDF</strong><span class="unit">m³/s</span></div>
             <p class="flow-instructions">1. <a href="https://saih.chj.es/aforos" target="_blank" rel="noopener noreferrer">Abre el SAIH ↗</a> y descarga el PDF de caudales.<br>2. Importa aquí el archivo descargado.</p>
             <input id="flowFile" type="file" accept=".pdf,application/pdf" hidden>
             <button id="flowImport" class="button full" type="button" disabled>Importar PDF de caudales</button>
@@ -195,7 +194,7 @@
         </details>
       </section>
       <section class="section precipitation-section" id="rainControls">
-        <div class="section-heading"><h2>Precipitación</h2><span class="unit">mm</span></div>
+        <div class="section-heading"><h2>Precipitación observada</h2><span class="unit">mm</span></div>
         <div class="source-stack">
           <div class="source-card" data-rain-source="lluvia">
             <label class="filter source-title"><input type="checkbox" data-type="lluvia"><span class="dot" style="background:#2563eb"></span>AEMET<small id="countObs">—</small></label>
@@ -594,7 +593,7 @@ el("forecastUpdate").addEventListener("click",async function(){
   finally{b.disabled=false}
 });
 
-var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Aforos (m³/s)</div><div><span class="dot" style="background:#c07c22"></span>Inventario SAIH</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
+var Legend=L.Control.extend({options:{position:"bottomleft"},onAdd:function(){var x=L.DomUtil.create("div","maplegend");x.innerHTML='<div><span class="legend-value">%</span>Llenado semanal</div><div><span class="dot" style="background:#16856b"></span>Embalses</div><div><span class="dot" style="background:#246cbd"></span>Caudales SAIH (m³/s)</div><div><span class="dot" style="background:#2563eb"></span>Lluvia (mm)</div>';return x}});
 map.addControl(new Legend());
 types.forEach(function(t){layers[t]=L.layerGroup().addTo(map)});
 function asDate(iso){var t=Date.parse(iso||"");return Number.isFinite(t)?t:NaN}
@@ -996,7 +995,7 @@ document.querySelectorAll("input[data-type]").forEach(function(input){input.addE
 el("stationSearch").addEventListener("input",function(e){search=normalize(e.target.value);draw()});
 fetch("../datos/comunitat_valenciana.geojson").then(function(r){if(!r.ok)throw Error("Sin contorno");return r.json()}).then(function(g){cvBoundary=L.geoJSON(g,{style:{color:"#334155",weight:2,fill:false,opacity:.8},interactive:false}).addTo(map)}).catch(function(){/* El mapa no depende del contorno */});
 fetch("datos/estaciones.geojson").then(function(r){if(!r.ok)throw Error("Catálogo no disponible ("+r.status+")");return r.json()}).then(function(g){if(g.type!=="FeatureCollection"||!Array.isArray(g.features))throw Error("Formato de estaciones inválido");all=g.features.filter(function(f){return f&&f.geometry&&f.geometry.type==="Point"&&f.properties&&types.includes(f.properties.tipo)&&Number.isFinite(f.geometry.coordinates[0])&&Number.isFinite(f.geometry.coordinates[1])});
-var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;el("countLlu").textContent=counts.pluviometro;flowInit();draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
+var counts={embalse:0,aforo:0,pluviometro:0};all.forEach(function(f){counts[f.properties.tipo]++});el("countEmb").textContent=counts.embalse;el("countAfo").textContent=counts.aforo;flowInit();draw();reloadReadings();reloadWeekly();loadRainCatalog().catch(function(e){el("rainStatus").textContent=e.message});reloadSiar();reloadEmbnet();reloadMetpif();configureSiar();
 }).catch(function(e){el("listCount").textContent="Error de cartografía: "+e.message;status("No se puede utilizar el mapa sin catálogo de estaciones.","warn")});
 })();
 </script>
