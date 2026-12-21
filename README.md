@@ -50,3 +50,21 @@ Una detección térmica puede corresponder a un incendio, una fuente industrial 
 **Cómo se calcula:** la superficie es el área geodésica aproximada de un polígono manual sobre una esfera terrestre (radio medio 6.371.008,8 m). Se informa como superficie **planimétrica**, sin pendiente topográfica. El perímetro usa la fórmula Haversine. No requiere clave ni llamadas al servidor, y funciona incluso si se consultan detecciones VIIRS publicadas anteriormente.
 
 **Interpretación:** los puntos calientes VIIRS (375 m) localizan anomalías térmicas durante pasadas del satélite; no representan los bordes de un incendio. La medida reflejará *exclusivamente el contorno elegido por el usuario*, que puede incluir áreas no quemadas o excluir áreas afectadas. No se debe presentar como cartografía oficial de perímetro ni estimación validada de superficie quemada.
+
+## Captación meteorológica SIGIF compartida
+
+El único workflow de captación de estaciones SIGIF/MetPif es [actualizar-metpif-manual.yml](https://github.com/meteoincendiosvalencia-dot/visor-vegetacion/actions/workflows/actualizar-metpif-manual.yml), del repositorio `visor-vegetacion`. Hace una consulta puntual al WFS del ICV (`0508_METPIF`), valida la respuesta y publica `assets/metpif/observaciones.json`. El script evita nuevas descargas si la captura anterior tiene menos de 15 minutos. No hay cron SIGIF.
+
+Vegetación (incluido DPV), puntos calientes e hidrología leen la misma [captura JSON](https://raw.githubusercontent.com/meteoincendiosvalencia-dot/visor-vegetacion/main/assets/metpif/observaciones.json). Sus botones de actualización apuntan a la misma ruta del Worker, `POST /api/update/metpif`, que debe despachar exclusivamente ese workflow. «Cargar última captura» relee el JSON, no consulta el WFS. Los rayos SIGIF constituyen otro producto (KMZ/KML) y mantienen su workflow independiente.
+
+No trasladar la captura ni crear otro workflow WFS para nuevos visores: reutilizar el JSON y la misma ruta de actualización. La configuración desplegada del Worker no se modifica al editar estas instrucciones.
+
+
+## Workflows de diagnóstico archivados (21/12/2026)
+
+Los siguientes YAML se conservan en [`.github/workflow-archive/`](.github/workflow-archive/) fuera de la ruta que activa GitHub Actions:
+
+- `diagnostico-harmonie-precipitacion-manual.yml`
+- `diagnostico-radar-aemet-manual.yml`
+
+Son pruebas iniciales ya sustituidas por captaciones validadas. No se eliminan sus scripts ni sus datos. Para recuperar un diagnóstico, revisar su contenido y mover el YAML a `.github/workflows/` mediante un commit. La restauración no implica activar actualizaciones periódicas.
