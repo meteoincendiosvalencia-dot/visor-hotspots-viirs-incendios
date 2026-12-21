@@ -7,7 +7,6 @@
  const inventory=root+'0509_InfraestructurasPIF?language=spa';
  const definitions=[
   {id:'infra-depositos',title:'Depósitos de agua',url:inventory,name:'Depositos',z:490},
-  {id:'infra-recarga',title:'Puntos de agua / recarga',url:plans,name:'Hidrica.PuntosAgua',z:480},
   {id:'infra-cortafuegos',title:'Áreas cortafuegos',url:plans,name:'Cortafuegos.AreasCortafuegos',z:460},
   {id:'infra-viales',title:'Red viaria forestal',url:plans,name:'Viales.VialesActual',z:470}
  ];
