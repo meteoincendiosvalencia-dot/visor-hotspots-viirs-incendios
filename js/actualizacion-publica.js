@@ -5,7 +5,8 @@
  const WORKER='https://metvlc-avamet-update.miguegolas.workers.dev';
  const operations=[
   {id:'public-update-avamet',statusId:'public-update-avamet-status',type:'avamet'},
-  {id:'public-update-viirs',statusId:'public-update-viirs-status',type:'viirs'}
+  {id:'public-update-viirs',statusId:'public-update-viirs-status',type:'viirs'},
+  {id:'public-update-metpif',statusId:'public-update-metpif-status',type:'metpif'}
  ];
 // Cuenta atrás local: no consulta el estado de GitHub ni solicita datos.
  function setupUpdateTimers(ops){

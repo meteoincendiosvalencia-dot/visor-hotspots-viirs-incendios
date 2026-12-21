@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MetVlc · Últimos puntos calientes VIIRS</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=metpif1">
 </head>
 <body>
 <header><h1>Últimos puntos calientes VIIRS</h1></header>
@@ -25,6 +25,17 @@
 <label class="check"><input id="show-hotspots" type="checkbox" checked> Puntos calientes VIIRS</label>
 <label class="check"><input id="show-fuel" type="checkbox"> Modelos de combustible Scott-Burgan</label>
 <label class="check"><input id="show-slope" type="checkbox" disabled> Pendiente ICV 2018 <small id="slope-note" class="visually-hidden">(validando la georreferenciación)</small></label>
+<label class="check"><input id="metpif" type="checkbox"> SIGIF · Estaciones CV</label>
+<div id="metpif-controls" class="metpif-controls">
+<label class="control-label" for="metpif-variable">Variable meteorológica</label>
+<select id="metpif-variable"><option value="temperatura_c">Temperatura (°C)</option><option value="humedad_pct">Humedad relativa (%)</option><option value="viento_kmh">Viento (km/h)</option><option value="racha_max_kmh">Racha máxima (km/h)</option><option value="dpv_kpa">DPV (kPa)</option><option value="precipitacion_dia_mm">Precipitación de hoy (mm)</option><option value="presion_hpa">Presión (hPa)</option></select>
+<p class="tiny" id="metpif-info" role="status">Sin captura cargada.</p>
+<div class="button-grid">
+<button id="public-update-metpif" type="button">Actualizar SIGIF</button>
+<button id="metpif-reload" type="button">Cargar última captura</button>
+</div>
+<p class="tiny" id="public-update-metpif-status" role="status" hidden></p>
+</div>
 <label class="control-label" for="basemap">Mapa base</label>
 <select id="basemap"><option value="osm">OpenStreetMap</option>
 <option value="imagery">Satélite Esri</option><option value="terrain">Relieve Esri</option></select>
@@ -74,5 +85,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="js/perimetro-utils.js"></script>
 <script src="js/visor.js"></script>
-<script src="js/actualizacion-publica.js"></script>
+<script src="js/metpif.js?v=1"></script>
+<script src="js/actualizacion-publica.js?v=metpif1"></script>
 </body></html>
